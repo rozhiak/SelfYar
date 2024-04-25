@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="Green">#003C43</color>
+    <color name="teal_blue">#135D66</color>
+    <color name="smoke_blue">#77B0AA</color>
+    <color name="winter_wizard">#E3FEF7</color>
+
 </resources>
