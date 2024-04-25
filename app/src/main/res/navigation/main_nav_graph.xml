@@ -3,12 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/home_fragment">
 
     <fragment
-        android:id="@+id/homeFragment"
+        android:id="@+id/home_fragment"
         android:name="com.rmblack.selfyar.fragments.HomeFragment"
         android:label="nav_home"
         tools:layout="@layout/fragment_home" />
+    <fragment
+        android:id="@+id/profile_fragment"
+        android:name="com.rmblack.selfyar.fragments.ProfileFragment"
+        android:label="nav_profile"
+        tools:layout="@layout/fragment_profile" />
 
 </navigation>
