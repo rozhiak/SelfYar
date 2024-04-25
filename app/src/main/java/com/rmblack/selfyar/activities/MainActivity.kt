@@ -1,7 +1,6 @@
 package com.rmblack.selfyar.activities
 
 import android.os.Bundle
-import android.view.Gravity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -25,22 +24,17 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initializations
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
+
         preConfigurations()
-
-        val navHostFragment =
-            supportFragmentManager.findFragmentById(R.id.main_nav_host) as NavHostFragment
-        navController = navHostFragment.navController
-
-        // Rest of the code
+        setUpNavigation()
         setUpToolbar()
-        setNavigationView()
         setUpOnBackPressed()
     }
 
     private fun preConfigurations() {
         enableEdgeToEdge()
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -48,14 +42,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun setUpNavigation() {
+        val navHostFragment =
+            supportFragmentManager
+                .findFragmentById(R.id.main_nav_host)
+                    as NavHostFragment
+        navController = navHostFragment.navController
+        binding.navigationView.setupWithNavController(navController)
+    }
 
     private fun setUpToolbar() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
-        setToggleOnDrawer()
+        setToggleForDrawer()
     }
 
-    private fun setToggleOnDrawer() {
+    private fun setToggleForDrawer() {
         val toggle = ActionBarDrawerToggle(
             this,
             binding.drawerLayout,
@@ -65,10 +67,6 @@ class MainActivity : AppCompatActivity() {
         )
         binding.drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
-    }
-
-    private fun setNavigationView() {
-        binding.navigationView.setupWithNavController(navController)
     }
 
     private fun setUpOnBackPressed() {
