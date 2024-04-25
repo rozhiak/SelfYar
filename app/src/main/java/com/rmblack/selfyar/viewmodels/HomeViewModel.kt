@@ -1,4 +1,4 @@
-package com.rmblack.selfyar.fragments
+package com.rmblack.selfyar.viewmodels
 
 import androidx.lifecycle.ViewModel
 
