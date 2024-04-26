@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/buy_fragment"
+        android:icon="@drawable/ic_buy"
+        android:title="@string/buy"/>
+
+    <item
+        android:id="@+id/exchange_fragment"
+        android:icon="@drawable/ic_exchange"
+        android:title="@string/exchange"/>
+
+    <item
+        android:id="@+id/sell_fragment"
+        android:icon="@drawable/ic_sell"
+        android:title="@string/sell"/>
+
+
+</menu>
