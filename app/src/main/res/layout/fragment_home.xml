@@ -1,14 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".fragments.HomeFragment">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <TextView
-        android:gravity="center"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="Home Fragment" />
+        android:layoutDirection="rtl"
+        tools:context=".fragments.HomeFragment">
 
-</FrameLayout>
+        <me.ibrahimsn.lib.SmoothBottomBar
+            android:id="@+id/home_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            app:backgroundColor="?attr/colorPrimary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:menu="@menu/home_navigation_menu"
+            app:indicatorRadius="8dp"
+            app:cornerRadius="8dp"
+            app:corners="top_right|top_left"
+            app:iconSize="21dp"
+            app:duration="500"
+            app:textSize="14sp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
