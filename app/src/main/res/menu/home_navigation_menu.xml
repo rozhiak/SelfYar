@@ -16,5 +16,4 @@
         android:icon="@drawable/ic_sell"
         android:title="@string/sell"/>
 
-
 </menu>
