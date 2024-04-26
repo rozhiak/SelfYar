@@ -61,10 +61,12 @@ dependencies {
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
 
-
     // Hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
+
+    // Smooth Bottom Sheet
+    implementation(libs.smoothBottomSheet)
 
 }
 
