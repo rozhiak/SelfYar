@@ -4,5 +4,8 @@
     <string name="profile">پروفایل</string>
     <string name="navigation_drawer_open">Navigation drawer is open.</string>
     <string name="navigation_drawer_close">Navigation drawer is close.</string>
+    <string name="buy">خرید</string>
+    <string name="sell">فروش</string>
+    <string name="exchange">مبادله</string>
 
 </resources>
