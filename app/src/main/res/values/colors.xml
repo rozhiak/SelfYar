@@ -8,5 +8,4 @@
     <color name="winter_wizard">#E3FEF7</color>
 
     <color name="navigation_view_color">@color/winter_wizard</color>
-
 </resources>
