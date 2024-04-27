@@ -1,14 +1,12 @@
 package com.rmblack.selfyar.activities
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -27,22 +25,10 @@ class MainActivity : AppCompatActivity() {
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
 
-        preConfigurations()
         setUpNavigation()
         setUpToolbar()
         setUpOnBackPressed()
-    }
-
-    private fun preConfigurations() {
-        enableEdgeToEdge()
-
-        window.navigationBarColor = ContextCompat.getColor(this, R.color.green)
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        setNavigationBarColor()
     }
 
     private fun setUpNavigation() {
@@ -82,6 +68,24 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    private fun setNavigationBarColor() {
+        when (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
+            Configuration.UI_MODE_NIGHT_YES -> {
+                // TODO
+            }
+
+            Configuration.UI_MODE_NIGHT_NO -> {
+                window.statusBarColor = ContextCompat.getColor(this, R.color.winter_wizard)
+                window.navigationBarColor = ContextCompat.getColor(this, R.color.green)
+            }
+
+            Configuration.UI_MODE_NIGHT_UNDEFINED -> {
+                window.statusBarColor = ContextCompat.getColor(this, R.color.winter_wizard)
+                window.navigationBarColor = ContextCompat.getColor(this, R.color.green)
+            }
+        }
     }
 
 }
