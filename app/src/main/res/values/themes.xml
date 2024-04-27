@@ -10,6 +10,9 @@
         <item name="android:textColorSecondary">@color/green</item>
 
         <item name="android:windowBackground">@color/winter_wizard</item>
+
+        <item name="android:navigationBarColor">@color/green</item>
+        <item name="android:statusBarColor">@color/winter_wizard</item>
     </style>
 
     <style name="Theme.SelfYar" parent="Base.Theme.SelfYar" />

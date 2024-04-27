@@ -28,7 +28,6 @@ class MainActivity : AppCompatActivity() {
         setUpNavigation()
         setUpToolbar()
         setUpOnBackPressed()
-        setNavigationBarColor()
     }
 
     private fun setUpNavigation() {
@@ -68,24 +67,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
-    }
-
-    private fun setNavigationBarColor() {
-        when (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
-            Configuration.UI_MODE_NIGHT_YES -> {
-                // TODO
-            }
-
-            Configuration.UI_MODE_NIGHT_NO -> {
-                window.statusBarColor = ContextCompat.getColor(this, R.color.winter_wizard)
-                window.navigationBarColor = ContextCompat.getColor(this, R.color.green)
-            }
-
-            Configuration.UI_MODE_NIGHT_UNDEFINED -> {
-                window.statusBarColor = ContextCompat.getColor(this, R.color.winter_wizard)
-                window.navigationBarColor = ContextCompat.getColor(this, R.color.green)
-            }
-        }
     }
 
 }
