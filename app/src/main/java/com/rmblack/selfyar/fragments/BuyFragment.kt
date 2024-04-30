@@ -15,13 +15,18 @@ class BuyFragment : Fragment() {
 
     private val viewModel: BuyViewModel by viewModels()
 
-    private lateinit var binding: FragmentBuyBinding
+    private var _binding: FragmentBuyBinding? = null
+
+    private val binding: FragmentBuyBinding
+        get() = checkNotNull(_binding) {
+            "Binding is null, is view visible?"
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = DataBindingUtil.inflate(
+        _binding = DataBindingUtil.inflate(
             layoutInflater,
             R.layout.fragment_buy,
             container,
@@ -34,5 +39,10 @@ class BuyFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.vm = viewModel
         binding.lifecycleOwner = this
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class BuyViewModel : ViewModel() {
-    private val _selectedDay = MutableStateFlow("شنیه")
+
+    private val _selectedDay = MutableStateFlow("شنبه")
+
     val selectedDay = _selectedDay.asStateFlow()
 
     fun onRightBtnClicked() {
