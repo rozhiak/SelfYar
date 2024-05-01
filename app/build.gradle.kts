@@ -68,6 +68,9 @@ dependencies {
     // Smooth Bottom Sheet
     implementation(libs.smoothBottomSheet)
 
+    // Swipe Refresh Layout
+    implementation(libs.swipeRefreshLayout)
+
 }
 
 kapt {

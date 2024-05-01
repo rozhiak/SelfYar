@@ -39,6 +39,12 @@ class BuyFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.vm = viewModel
         binding.lifecycleOwner = this
+        setUpRefreshLayout()
+    }
+
+    private fun setUpRefreshLayout() {
+        binding.refreshLayout.setColorSchemeResources(R.color.winter_wizard)
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
     }
 
     override fun onDestroyView() {
