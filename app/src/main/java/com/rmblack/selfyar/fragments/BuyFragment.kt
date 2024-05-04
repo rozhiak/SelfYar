@@ -10,7 +10,9 @@ import androidx.databinding.DataBindingUtil
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.viewmodels.BuyViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class BuyFragment : Fragment() {
 
     private val viewModel: BuyViewModel by viewModels()
