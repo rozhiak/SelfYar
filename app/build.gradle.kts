@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
-    alias(libs.plugins.hilt) apply false
-    kotlin("kapt")
+    alias(libs.plugins.hilt)
     id("kotlin-kapt")
 }
 
