@@ -12,7 +12,7 @@ class BuyViewModel : ViewModel() {
 
     val isLoading = MutableLiveData(false)
 
-    fun onRefresh() {
+    fun onRefreshSwiped() {
         isLoading.value = true
 
         // TO Delete : Just for test

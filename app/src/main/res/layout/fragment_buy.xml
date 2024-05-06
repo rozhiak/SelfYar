@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
-        app:onRefreshListener="@{() -> vm.onRefresh()}"
+        app:onRefreshListener="@{() -> vm.onRefreshSwiped()}"
         app:refreshing="@{vm.isLoading}"
         tools:context=".fragments.BuyFragment">
 
