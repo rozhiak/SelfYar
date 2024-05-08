@@ -1,22 +1,23 @@
 [versions]
 agp = "8.3.2"
 kotlin = "1.9.0"
-coreKtx = "1.13.0"
+coreKtx = "1.13.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
 espressoCore = "3.5.1"
 appcompat = "1.6.1"
-material = "1.11.0"
+material = "1.12.0"
 activity = "1.9.0"
 constraintlayout = "2.1.4"
 navigation = "2.7.7"
 legacySupportV4 = "1.0.0"
 lifecycleLivedataKtx = "2.7.0"
 lifecycleViewmodelKtx = "2.7.0"
-fragmentKtx = "1.6.2"
+fragmentKtx = "1.7.0"
 hilt = "2.50"
 smoothBottomSheet= "1.7.9"
 swipeRefreshLayout = "1.1.0"
+pressButton = "2.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -37,6 +38,7 @@ hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 smoothBottomSheet = { group = "com.github.ibrahimsn98", name = "SmoothBottomBar", version.ref = "smoothBottomSheet" }
 swipeRefreshLayout = { group= "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swipeRefreshLayout" }
+pressButton = { group = "com.github.razir.progressbutton", name = "progressbutton", version.ref = "pressButton" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
