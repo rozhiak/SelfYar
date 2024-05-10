@@ -23,7 +23,6 @@ import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 import kotlin.random.Random
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack {
@@ -58,10 +57,12 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         setUpSalableFoodRec()
 
 
+        //  just for test
         viewLifecycleOwner.lifecycleScope.launch {
             delay(3000)
             viewModel.salableFoods.value = generateDummyFoodList(12)
         }
+        //
     }
 
     private fun setUpSalableFoodRec() {
@@ -72,7 +73,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.salableFoods.observe(this@SaleFragment.viewLifecycleOwner) { foods ->
+                viewModel.salableFoods.collect { foods ->
                     if (foods != null) {
                         saleAdapter.submitList(foods)
                     } else {
@@ -123,5 +124,6 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
             else -> FoodStatus.FINDING_BUYER
         }
     }
+    //
 
 }
