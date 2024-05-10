@@ -71,7 +71,7 @@
                 app:layout_constraintTop_toBottomOf="@id/tv_day" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-ُشمث
+
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </layout>
