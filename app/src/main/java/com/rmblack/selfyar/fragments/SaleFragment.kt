@@ -59,7 +59,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
 
         //  just for test
         viewLifecycleOwner.lifecycleScope.launch {
-            delay(3000)
+            delay(1000)
             viewModel.salableFoods.value = generateDummyFoodList(12)
         }
         //
