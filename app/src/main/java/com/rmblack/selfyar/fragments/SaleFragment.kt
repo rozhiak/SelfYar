@@ -1,17 +1,18 @@
 package com.rmblack.selfyar.fragments
 
-import androidx.fragment.app.viewModels
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.adapters.SaleAdapter
@@ -70,6 +71,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
             LinearLayoutManager(requireContext(), HORIZONTAL, false)
         val saleAdapter = SaleAdapter(this)
         binding.rvSalableFoods.adapter = saleAdapter
+        LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
