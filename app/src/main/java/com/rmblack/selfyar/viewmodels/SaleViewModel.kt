@@ -18,7 +18,6 @@ class SaleViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val salableFoods = MutableStateFlow<List<Food>?>(null)
     val isLoading = MutableLiveData(false)
 
     val salableFoods = MutableLiveData<List<Food>?>(null)
