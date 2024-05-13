@@ -8,9 +8,6 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
@@ -19,12 +16,7 @@ import com.rmblack.selfyar.adapters.SaleAdapter
 import com.rmblack.selfyar.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
-import com.rmblack.selfyar.models.FoodStatus
-import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.viewmodels.SaleViewModel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack {
 
@@ -56,14 +48,11 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         binding.lifecycleOwner = this
         setUpRefreshLayout()
         setUpSalableFoodRec()
+    }
 
-
-        //  just for test
-        viewLifecycleOwner.lifecycleScope.launch {
-            delay(1000)
-            viewModel.salableFoods.value = generateDummyFoodList(12)
-        }
-        //
+    private fun setUpRefreshLayout() {
+        binding.refreshLayout.setColorSchemeResources(R.color.winter_wizard)
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
     }
 
     private fun setUpSalableFoodRec() {
@@ -73,23 +62,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         binding.rvSalableFoods.adapter = saleAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.salableFoods.collect { foods ->
-                    if (foods != null) {
-                        saleAdapter.submitList(foods)
-                    } else {
-                        // TODO show shimmer
-                        Log.e("show shimmer", "shimmer")
-                    }
-                }
+        viewModel.salableFoods.observe(viewLifecycleOwner) { foods ->
+            if (foods != null) {
+                saleAdapter.submitList(foods)
+            } else {
+                // TODO show shimmer
+                Log.e("show shimmer", "shimmer")
             }
         }
-    }
-
-    private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.winter_wizard)
-        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
     }
 
     override fun onDestroyView() {
@@ -100,32 +80,5 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
     override fun onClick(food: Food) {
         Log.e("sale call back", food.name)
     }
-
-
-    // Just for tests
-    private fun generateDummyFoodList(size: Int): List<Food> {
-        val dummyFoodList = mutableListOf<Food>()
-
-        for (i in 0 until size) {
-            val name = "Food ${i + 1}"
-            val selfName = "Self Name ${i + 1}"
-            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = generateRandomFoodStatus()
-            val food = Food(name, selfName, meal, status)
-            dummyFoodList.add(food)
-        }
-
-        return dummyFoodList
-    }
-
-    private fun generateRandomFoodStatus(): FoodStatus {
-        return when (Random.nextInt(4)) {
-            0 -> FoodStatus.READY_TO_SALE
-            1 -> FoodStatus.LOADING
-            2 -> FoodStatus.SOLED
-            else -> FoodStatus.FINDING_BUYER
-        }
-    }
-    //
 
 }

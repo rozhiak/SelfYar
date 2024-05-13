@@ -1,16 +1,16 @@
 package com.rmblack.selfyar.viewmodels
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class BuyViewModel : ViewModel() {
 
-    val selectedDay = MutableStateFlow("شنبه")
+    val selectedDay = MutableLiveData("شنبه")
 
-    val isLoading = MutableStateFlow(false)
+    val isLoading = MutableLiveData(false)
 
     fun onRefreshSwiped() {
         isLoading.value = true
