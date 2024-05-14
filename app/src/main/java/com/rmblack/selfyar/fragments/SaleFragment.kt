@@ -70,7 +70,6 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
                 }
                 is DataState.Loading -> {
                     // TODO show shimmer
-                    Log.e("show shimmer", "shimmer")
                 }
             }
         }
