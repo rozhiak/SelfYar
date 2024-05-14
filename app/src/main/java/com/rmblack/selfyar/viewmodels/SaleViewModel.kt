@@ -26,21 +26,11 @@ class SaleViewModel : ViewModel() {
     val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     fun onRefreshSwiped() {
-        // TO Delete : Just for test
-        viewModelScope.launch {
-            delay(2500)
-            isLoading.value = false
-        }
-        //
+
     }
 
     private fun fetchData() {
-        // TO Delete : Just for test
-        viewModelScope.launch {
-            delay(1000)
-            salableFoods.value = DataState.Success(generateDummyFoodList(5))
-        }
-        //
+
     }
 
     fun onRightBtnClicked() {
