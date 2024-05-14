@@ -2,13 +2,10 @@ package com.rmblack.selfyar.viewmodels
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.viewmodels.data.DataState
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 class SaleViewModel : ViewModel() {
