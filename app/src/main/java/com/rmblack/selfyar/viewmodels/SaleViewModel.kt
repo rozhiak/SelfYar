@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.models.SaleFragmentContent
+import com.rmblack.selfyar.network.data.NetworkResult
 import com.rmblack.selfyar.viewmodels.data.DataState
 import kotlin.random.Random
 
@@ -14,11 +16,14 @@ class SaleViewModel : ViewModel() {
         fetchData()
     }
 
-    // TODO define a property named page content which comes from server and contains information of all page and refreshing is based on this
+    // TODO define a property named saleFragmentContent which comes from server and contains information of all page and refreshing is based on this
+    val saleFragmentContent = MutableLiveData<NetworkResult<SaleFragmentContent>>()
 
     val selectedDay = MutableLiveData("شنبه")
 
     val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
+
+    val solingFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     fun onRefreshSwiped() {
 
