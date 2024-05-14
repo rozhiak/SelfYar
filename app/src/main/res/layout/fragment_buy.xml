@@ -15,7 +15,6 @@
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
         app:onRefreshListener="@{() -> vm.onRefreshSwiped()}"
-        app:refreshing="@{vm.isLoading}"
         tools:context=".fragments.BuyFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout

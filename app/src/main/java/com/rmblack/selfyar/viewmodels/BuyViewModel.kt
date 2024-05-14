@@ -10,16 +10,8 @@ class BuyViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val isLoading = MutableLiveData(false)
-
     fun onRefreshSwiped() {
 
-        // TO Delete : Just for test
-        viewModelScope.launch {
-            delay(2500)
-            isLoading.value = false
-        }
-        //
     }
 
     fun onRightBtnClicked() {
