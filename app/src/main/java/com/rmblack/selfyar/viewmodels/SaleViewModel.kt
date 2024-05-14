@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.viewmodels.data.DataState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
@@ -20,11 +21,9 @@ class SaleViewModel : ViewModel() {
 
     val isLoading = MutableLiveData(false)
 
-    val salableFoods = MutableLiveData<List<Food>?>(null)
+    val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     fun onRefreshSwiped() {
-        isLoading.value = true
-
         // TO Delete : Just for test
         viewModelScope.launch {
             delay(2500)
@@ -37,7 +36,7 @@ class SaleViewModel : ViewModel() {
         // TO Delete : Just for test
         viewModelScope.launch {
             delay(1000)
-            salableFoods.value = generateDummyFoodList(5)
+            salableFoods.value = DataState.Success(generateDummyFoodList(5))
         }
         //
     }

@@ -17,6 +17,7 @@ import com.rmblack.selfyar.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.viewmodels.SaleViewModel
+import com.rmblack.selfyar.viewmodels.data.DataState
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack {
 
@@ -63,11 +64,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
         viewModel.salableFoods.observe(viewLifecycleOwner) { foods ->
-            if (foods != null) {
-                saleAdapter.submitList(foods)
-            } else {
-                // TODO show shimmer
-                Log.e("show shimmer", "shimmer")
+            when(foods) {
+                is DataState.Success -> {
+                    saleAdapter.submitList(foods.data)
+                }
+                is DataState.Loading -> {
+                    // TODO show shimmer
+                    Log.e("show shimmer", "shimmer")
+                }
             }
         }
     }
