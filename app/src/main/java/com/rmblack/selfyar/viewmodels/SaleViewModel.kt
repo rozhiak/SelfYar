@@ -18,8 +18,6 @@ class SaleViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val isLoading = MutableLiveData(false)
-
     val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     fun onRefreshSwiped() {
