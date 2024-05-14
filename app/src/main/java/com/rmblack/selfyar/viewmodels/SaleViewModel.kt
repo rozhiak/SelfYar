@@ -14,7 +14,7 @@ class SaleViewModel : ViewModel() {
         fetchData()
     }
 
-    // TODO define a property named page content which comes from server and contains information of all page
+    // TODO define a property named page content which comes from server and contains information of all page and refreshing is based on this
 
     val selectedDay = MutableLiveData("شنبه")
 
