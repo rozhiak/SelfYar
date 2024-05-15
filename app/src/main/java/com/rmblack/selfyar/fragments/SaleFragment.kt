@@ -49,6 +49,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         binding.lifecycleOwner = this
         setUpRefreshLayout()
         setUpSalableFoodRec()
+        observeSelectedDayContent()
     }
 
     private fun setUpRefreshLayout() {
@@ -63,13 +64,30 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         binding.rvSalableFoods.adapter = saleAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
-        viewModel.salableFoods.observe(viewLifecycleOwner) { foods ->
-            when(foods) {
+        viewModel.salableFoods.observe(viewLifecycleOwner) { dataState ->
+            when (dataState) {
                 is DataState.Success -> {
-                    saleAdapter.submitList(foods.data)
+                    saleAdapter.submitList(dataState.data)
                 }
+
                 is DataState.Loading -> {
                     // TODO show shimmer
+                }
+            }
+        }
+    }
+
+    private fun observeSelectedDayContent() {
+        viewModel.selectedDayContents.observe(viewLifecycleOwner) { dataState ->
+            when (dataState) {
+                is DataState.Success -> {
+                    viewModel.salableFoods.value = DataState.Success(dataState.data.salableFoods)
+                    viewModel.foodsOnSale.value = DataState.Success(dataState.data.foodsOnSale)
+                }
+
+                is DataState.Loading -> {
+                    viewModel.salableFoods.value = DataState.Loading()
+                    viewModel.foodsOnSale.value = DataState.Loading()
                 }
             }
         }
