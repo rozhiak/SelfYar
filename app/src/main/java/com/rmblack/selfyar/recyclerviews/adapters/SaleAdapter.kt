@@ -1,4 +1,4 @@
-package com.rmblack.selfyar.adapters
+package com.rmblack.selfyar.recyclerviews.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

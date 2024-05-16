@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import com.rmblack.selfyar.R
-import com.rmblack.selfyar.adapters.SaleAdapter
-import com.rmblack.selfyar.adapters.SaleBtnClickCallBack
+import com.rmblack.selfyar.recyclerviews.adapters.SaleAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.viewmodels.SaleViewModel
