@@ -8,14 +8,13 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
-import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.recyclerviews.adapters.SaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 
@@ -59,7 +58,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
 
     private fun setUpSalableFoodRec() {
         binding.rvSalableFoods.layoutManager =
-            LinearLayoutManager(requireContext(), HORIZONTAL, false)
+            ProminentLayoutManager(requireContext(), 1f, 0.15f)
         val saleAdapter = SaleAdapter(this)
         binding.rvSalableFoods.adapter = saleAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
