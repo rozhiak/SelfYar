@@ -6,7 +6,7 @@
         <item name="colorOnPrimary">@color/winter_wizard</item>
 
         <item name="colorSecondary">@color/teal_blue</item>
-        <item name="colorOnSecondary">@color/winter_wizard</item>
+        <item name="colorOnSecondary">@color/white</item>
 
         <item name="android:textColorSecondary">@color/green</item>
 
