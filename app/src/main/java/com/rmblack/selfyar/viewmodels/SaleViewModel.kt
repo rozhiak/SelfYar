@@ -36,7 +36,7 @@ class SaleViewModel : ViewModel() {
         // Just for test
         viewModelScope.launch {
             delay(500)
-            salableFoods.value = DataState.Success(generateDummyFoodList(10))
+//            selectedDayContents.value = set the value for testing
         }
         //
     }
