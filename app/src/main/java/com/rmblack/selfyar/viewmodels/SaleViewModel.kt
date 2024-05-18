@@ -18,7 +18,7 @@ class SaleViewModel : ViewModel() {
         fetchData()
     }
 
-//    val saleFragmentData = MutableLiveData<NetworkResult<>>()
+//    val saleServerData = MutableLiveData<NetworkResult<>>()
 
     val selectedDayContents = MutableLiveData<DataState<SaleFragmentContent>>(DataState.Loading())
 
