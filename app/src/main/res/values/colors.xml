@@ -8,6 +8,6 @@
     <color name="smoke_blue">#77B0AA</color>
     <color name="winter_wizard">#E3FEF7</color>
 
-    // Content colors
+    // Component colors
     <color name="navigation_view_color">@color/winter_wizard</color>
 </resources>
