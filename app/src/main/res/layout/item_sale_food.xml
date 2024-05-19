@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+
         <variable
             name="food"
             type="com.rmblack.selfyar.models.Food" />
@@ -11,8 +12,8 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layoutDirection="rtl"
         android:layout_marginHorizontal="8dp"
+        android:layoutDirection="rtl"
         app:cardCornerRadius="16dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -34,6 +35,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="40dp"
+                android:fontFamily="@font/irsans"
                 android:text="@{food.name}"
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="42sp"
@@ -49,6 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="32dp"
+                android:fontFamily="@font/irsans"
                 android:text="@{food.selfName}"
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="24sp"
@@ -64,6 +67,8 @@
                 android:layout_marginHorizontal="32dp"
                 android:layout_marginBottom="20dp"
                 android:backgroundTint="?attr/colorOnPrimary"
+                android:fontFamily="@font/irsans"
+                android:paddingTop="8dp"
                 android:text="@string/sale"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="22sp"

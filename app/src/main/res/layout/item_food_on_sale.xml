@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="8dp"
     android:backgroundTint="?attr/colorSecondary"
     android:layoutDirection="rtl"
     app:cardCornerRadius="8dp">
@@ -11,26 +12,52 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <View
+            android:id="@+id/view_rect"
+            android:layout_width="10dp"
+            android:layout_height="0dp"
+            android:background="@color/rect_color"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tv_food_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
+            android:fontFamily="@font/irsans"
             android:text="خاویار پلو"
             android:textColor="?attr/colorOnSecondary"
             android:textSize="20sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/tv_self_name"
+            app:layout_constraintStart_toStartOf="@id/tv_self_name"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_self_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="@font/irsans"
+            android:text="پردیس برق و کامپیوتر سید خندان"
+            android:textColor="@color/self_name_color"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/view_rect"
+            app:layout_constraintTop_toBottomOf="@id/tv_food_title" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tv_food_state"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
-            android:lineSpacingExtra="-4dp"
-            android:text="فروخته \n  شـــد"
+            android:fontFamily="@font/irsans"
+            android:lineSpacingExtra="4dp"
+            android:text="فروخته\nشـــد"
+            android:textAlignment="center"
             android:textColor="?attr/colorOnSecondary"
             android:textSize="15sp"
             android:textStyle="bold"
