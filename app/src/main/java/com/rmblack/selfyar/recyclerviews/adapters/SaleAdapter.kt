@@ -2,17 +2,16 @@ package com.rmblack.selfyar.recyclerviews.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.databinding.ItemSaleFoodBinding
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.recyclerviews.diffutils.FoodDiffCallBack
 
 class SaleFoodVH(
     private val binding: ItemSaleFoodBinding,
     private val saleBtnClickCallBack: SaleBtnClickCallBack
-) :
-    RecyclerView.ViewHolder(binding.root) {
+) : RecyclerView.ViewHolder(binding.root) {
     fun bind(food: Food) {
         binding.food = food
         binding.btnSale.setOnClickListener {
@@ -23,8 +22,7 @@ class SaleFoodVH(
 
 class SaleAdapter(
     private val saleBtnClickCallBack: SaleBtnClickCallBack
-) :
-    ListAdapter<Food, SaleFoodVH>(FoodDiffCallBack()) {
+) : ListAdapter<Food, SaleFoodVH>(FoodDiffCallBack()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SaleFoodVH {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemSaleFoodBinding.inflate(inflater, parent, false)
@@ -33,16 +31,6 @@ class SaleAdapter(
 
     override fun onBindViewHolder(holder: SaleFoodVH, position: Int) {
         holder.bind(getItem(position))
-    }
-}
-
-private class FoodDiffCallBack : DiffUtil.ItemCallback<Food>() {
-    override fun areItemsTheSame(oldItem: Food, newItem: Food): Boolean {
-        return oldItem == newItem
-    }
-
-    override fun areContentsTheSame(oldItem: Food, newItem: Food): Boolean {
-        return oldItem == newItem
     }
 }
 
