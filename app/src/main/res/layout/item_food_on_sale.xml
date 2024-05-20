@@ -13,8 +13,8 @@
         android:id="@+id/root_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="8dp"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="8dp"
         android:backgroundTint="?attr/colorSecondary"
         android:layoutDirection="rtl"
         app:cardCornerRadius="8dp">
@@ -36,7 +36,7 @@
                 android:id="@+id/tv_food_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.name}"
                 android:textColor="?attr/colorOnSecondary"
@@ -50,9 +50,9 @@
                 android:id="@+id/tv_self_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="4dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.selfName}"
                 android:textColor="@color/self_name_color"
@@ -63,12 +63,12 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_food_state"
+                food_status="@{food.status}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:fontFamily="@font/irsans"
                 android:lineSpacingExtra="4dp"
-                food_status="@{food.status}"
                 android:textAlignment="center"
                 android:textColor="?attr/colorOnSecondary"
                 android:textSize="15sp"
@@ -79,13 +79,13 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_meal"
+                meal="@{food.meal}"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:layout_marginEnd="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                meal="@{food.meal}" />
+                app:layout_constraintTop_toTopOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
