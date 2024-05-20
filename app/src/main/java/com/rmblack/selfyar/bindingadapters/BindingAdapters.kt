@@ -7,7 +7,7 @@ import com.rmblack.selfyar.models.Meal
 
 object BindingAdapters {
 
-    @BindingAdapter("meal_icon")
+    @BindingAdapter("meal")
     @JvmStatic
     fun ShapeableImageView.setMealIcon(meal: Meal) {
         val drawableRes = when (meal) {

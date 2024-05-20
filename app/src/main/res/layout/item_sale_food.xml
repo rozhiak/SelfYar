@@ -23,7 +23,7 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_meal"
-                meal_icon="@{food.meal}"
+                meal="@{food.meal}"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:layout_margin="16dp"

@@ -11,6 +11,6 @@
 
     // Component colors
     <color name="navigation_view_color">@color/winter_wizard</color>
-    <color name="rect_color">@color/light_green</color>
+    <color name="item_rect_color">@color/light_green</color>
     <color name="self_name_color">@color/winter_wizard</color>
 </resources>

@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.databinding.ItemSaleFoodBinding
 import com.rmblack.selfyar.models.Food
 
-class SaleFoodViewHolder(
+class SaleFoodVH(
     private val binding: ItemSaleFoodBinding,
     private val saleBtnClickCallBack: SaleBtnClickCallBack
 ) :
@@ -24,14 +24,14 @@ class SaleFoodViewHolder(
 class SaleAdapter(
     private val saleBtnClickCallBack: SaleBtnClickCallBack
 ) :
-    ListAdapter<Food, SaleFoodViewHolder>(FoodDiffCallBack()) {
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SaleFoodViewHolder {
+    ListAdapter<Food, SaleFoodVH>(FoodDiffCallBack()) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SaleFoodVH {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemSaleFoodBinding.inflate(inflater, parent, false)
-        return SaleFoodViewHolder(binding, saleBtnClickCallBack)
+        return SaleFoodVH(binding, saleBtnClickCallBack)
     }
 
-    override fun onBindViewHolder(holder: SaleFoodViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: SaleFoodVH, position: Int) {
         holder.bind(getItem(position))
     }
 }
