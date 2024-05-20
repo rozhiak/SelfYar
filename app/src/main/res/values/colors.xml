@@ -7,10 +7,9 @@
     <color name="teal_blue">#135D66</color>
     <color name="smoke_blue">#77B0AA</color>
     <color name="winter_wizard">#E3FEF7</color>
-    <color name="light_green">#DCFFDC</color>
 
     // Component colors
     <color name="navigation_view_color">@color/winter_wizard</color>
-    <color name="item_rect_color">@color/light_green</color>
+    <color name="item_rect_color">@color/green</color>
     <color name="self_name_color">@color/winter_wizard</color>
 </resources>

@@ -2,7 +2,9 @@ package com.rmblack.selfyar.bindingadapters
 
 import androidx.databinding.BindingAdapter
 import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 
 object BindingAdapters {
@@ -13,8 +15,20 @@ object BindingAdapters {
         val drawableRes = when (meal) {
             Meal.LAUNCH -> R.drawable.ic_sun
             Meal.DINNER -> R.drawable.ic_moon
-         }
-        this.setImageResource(drawableRes)
+        }
+        setImageResource(drawableRes)
+    }
+
+    @BindingAdapter("food_status")
+    @JvmStatic
+    fun MaterialTextView.setMealStatus(status: FoodStatus) {
+        val statusString = when (status) {
+            FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
+            FoodStatus.LOADING -> "در حال\nانجام"
+            FoodStatus.READY_TO_SALE -> "آماده\nفروش"
+            FoodStatus.SOLED -> "فروخته\nشد"
+        }
+        text = statusString
     }
 
 }
