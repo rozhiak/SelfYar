@@ -36,7 +36,7 @@ class SaleViewModel : ViewModel() {
         // Just for test
         viewModelScope.launch {
             delay(500)
-//            selectedDayContents.value = set the value for testing
+            selectedDayContents.value = DataState.Success(generateDummySaleContent())
         }
         //
     }
@@ -50,6 +50,15 @@ class SaleViewModel : ViewModel() {
     }
 
     // Just for tests
+    private fun generateDummySaleContent(): SaleFragmentContent {
+        val salableFoods = generateDummyFoodList(5)
+        val onSaleFood = generateDummyFoodList(5)
+        return SaleFragmentContent(
+            salableFoods,
+            onSaleFood
+        )
+    }
+
     private fun generateDummyFoodList(size: Int): List<Food> {
         val dummyFoodList = mutableListOf<Food>()
 

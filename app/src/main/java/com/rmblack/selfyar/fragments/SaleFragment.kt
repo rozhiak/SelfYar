@@ -1,24 +1,26 @@
 package com.rmblack.selfyar.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.recyclerviews.adapters.SaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 
-class SaleFragment : Fragment(), SaleBtnClickCallBack {
+class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
     private val viewModel: SaleViewModel by viewModels()
 
@@ -48,6 +50,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
         setUpSalableFoodRec()
+        setUpFoodsOnSaleRec()
         observeSelectedDayContent()
     }
 
@@ -67,6 +70,25 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
             when (dataState) {
                 is DataState.Success -> {
                     saleAdapter.submitList(dataState.data)
+                }
+
+                is DataState.Loading -> {
+                    // TODO show shimmer
+                }
+            }
+        }
+    }
+
+    private fun setUpFoodsOnSaleRec() {
+        binding.rvFoodsOnSale.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val onSaleAdapter = OnSaleAdapter(this)
+        binding.rvFoodsOnSale.adapter = onSaleAdapter
+
+        viewModel.foodsOnSale.observe(viewLifecycleOwner) { dataState ->
+            when (dataState) {
+                is DataState.Success -> {
+                    onSaleAdapter.submitList(dataState.data)
                 }
 
                 is DataState.Loading -> {
@@ -97,8 +119,12 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack {
         _binding = null
     }
 
-    override fun onClick(food: Food) {
-        Log.e("sale call back", food.name)
+    override fun onSaleBtnClicked(food: Food) {
+        // TODO("Not yet implemented")
+    }
+
+    override fun onOnSaleFoodClicked(food: Food) {
+        // TODO("Not yet implemented")
     }
 
 }

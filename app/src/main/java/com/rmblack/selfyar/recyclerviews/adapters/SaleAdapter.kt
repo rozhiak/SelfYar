@@ -15,7 +15,7 @@ class SaleFoodVH(
     fun bind(food: Food) {
         binding.food = food
         binding.btnSale.setOnClickListener {
-            saleBtnClickCallBack.onClick(food)
+            saleBtnClickCallBack.onSaleBtnClicked(food)
         }
     }
 }
@@ -35,5 +35,5 @@ class SaleAdapter(
 }
 
 interface SaleBtnClickCallBack {
-    fun onClick(food: Food)
+    fun onSaleBtnClicked(food: Food)
 }
