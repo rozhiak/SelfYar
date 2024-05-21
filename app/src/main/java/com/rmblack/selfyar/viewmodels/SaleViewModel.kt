@@ -28,6 +28,8 @@ class SaleViewModel : ViewModel() {
 
     val foodsOnSale = MutableLiveData<DataState<List<Food>>>()
 
+    val isRefreshing = MutableLiveData(false)
+
     fun onRefreshSwiped() {
 
     }

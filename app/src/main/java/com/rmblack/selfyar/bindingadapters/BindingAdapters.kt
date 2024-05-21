@@ -1,6 +1,7 @@
 package com.rmblack.selfyar.bindingadapters
 
 import androidx.databinding.BindingAdapter
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
@@ -29,6 +30,12 @@ object BindingAdapters {
             FoodStatus.SOLED -> "فروخته\nشد"
         }
         text = statusString
+    }
+
+    @BindingAdapter("is_refreshing")
+    @JvmStatic
+    fun SwipeRefreshLayout.setRefreshingState(isRefreshing: Boolean) {
+        this.isRefreshing = isRefreshing
     }
 
 }
