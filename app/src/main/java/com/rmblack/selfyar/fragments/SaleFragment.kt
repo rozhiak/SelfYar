@@ -69,11 +69,16 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         viewModel.salableFoods.observe(viewLifecycleOwner) { dataState ->
             when (dataState) {
                 is DataState.Success -> {
+                    binding.rvSalableFoodsShimmer.stopShimmer()
+                    binding.rvSalableFoodsShimmer.visibility = View.GONE
+                    binding.rvSalableFoods.visibility = View.VISIBLE
                     saleAdapter.submitList(dataState.data)
                 }
 
                 is DataState.Loading -> {
-                    // TODO show shimmer
+                    binding.rvSalableFoodsShimmer.startShimmer()
+                    binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
+                    binding.rvSalableFoods.visibility = View.GONE
                 }
             }
         }

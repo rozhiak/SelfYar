@@ -37,7 +37,7 @@ class SaleViewModel : ViewModel() {
     private fun fetchData() {
         // Just for test
         viewModelScope.launch {
-            delay(500)
+            delay(3000)
             selectedDayContents.value = DataState.Success(generateDummySaleContent())
         }
         //
