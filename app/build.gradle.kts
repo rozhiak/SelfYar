@@ -73,6 +73,9 @@ dependencies {
     // Press button
     implementation(libs.pressButton)
 
+    //Shimmer
+    implementation(libs.shimmer)
+
 }
 
 kapt {
