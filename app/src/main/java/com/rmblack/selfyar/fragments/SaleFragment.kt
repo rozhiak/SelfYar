@@ -79,8 +79,6 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                     binding.rvSalableFoods.visibility = View.GONE
                     binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
                     binding.rvSalableFoodsShimmer.startShimmer()
-                    binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
-                    binding.rvSalableFoods.visibility = View.GONE
                 }
             }
         }
