@@ -103,7 +103,18 @@
                 app:layout_constraintTop_toBottomOf="@id/rv_salable_foods_shimmer"
                 app:shimmer_direction="right_to_left">
 
-                <include layout="@layout/item_food_on_sale_shimmer" />
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <include layout="@layout/item_food_on_sale_shimmer" />
+
+                    <include layout="@layout/item_food_on_sale_shimmer" />
+
+                    <include layout="@layout/item_food_on_sale_shimmer" />
+
+                </LinearLayout>
 
             </com.facebook.shimmer.ShimmerFrameLayout>
 
