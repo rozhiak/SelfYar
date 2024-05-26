@@ -94,6 +94,19 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/rv_salable_foods" />
 
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/rv_foods_on_sale_shimmer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="58dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rv_salable_foods_shimmer"
+                app:shimmer_direction="right_to_left">
+
+                <include layout="@layout/item_food_on_sale_shimmer" />
+
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
