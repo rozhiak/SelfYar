@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.recyclerviews.adapters.SaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.SaleBtnClickCallBack
@@ -82,6 +83,18 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                 }
             }
         }
+
+        disableRefreshOnScrolling()
+    }
+
+    private fun disableRefreshOnScrolling() {
+        binding.rvSalableFoods.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                // State 1 is when recycler view is scrolling.
+                binding.refreshLayout.isEnabled = newState != 1
+            }
+        })
     }
 
     private fun setUpFoodsOnSaleRec() {
