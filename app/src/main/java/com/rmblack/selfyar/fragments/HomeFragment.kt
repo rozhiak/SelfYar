@@ -43,4 +43,5 @@ class HomeFragment : Fragment() {
             binding.homeBottomBar.setupWithNavController(popupMenu.menu, navController)
         }
     }
+
 }
