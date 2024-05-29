@@ -81,11 +81,8 @@ class MainActivity : AppCompatActivity() {
     private fun anchorMainToNavView() {
         binding.drawerLayout.addDrawerListener(object : DrawerListener {
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                val scaleFactor = 1 - slideOffset * 0.1f
                 binding.main.apply {
                     translationX = -drawerView.width * slideOffset
-                    scaleX = scaleFactor
-                    scaleY = scaleFactor
                 }
             }
 
