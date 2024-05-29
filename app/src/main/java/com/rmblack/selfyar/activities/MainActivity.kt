@@ -1,11 +1,14 @@
 package com.rmblack.selfyar.activities
 
+import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.databinding.DataBindingUtil
+import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
@@ -28,6 +31,7 @@ class MainActivity : AppCompatActivity() {
         setUpNavigation()
         setUpToolbar()
         setUpOnBackPressed()
+        setUpDrawerLayout()
     }
 
     private fun setUpNavigation() {
@@ -66,6 +70,31 @@ class MainActivity : AppCompatActivity() {
                     finish()
                 }
             }
+        })
+    }
+
+    private fun setUpDrawerLayout() {
+        binding.drawerLayout.setScrimColor(Color.TRANSPARENT)
+        anchorMainToNavView()
+    }
+
+    private fun anchorMainToNavView() {
+        binding.drawerLayout.addDrawerListener(object : DrawerListener {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                val scaleFactor = 1 - slideOffset * 0.1f
+                binding.main.apply {
+                    translationX = -drawerView.width * slideOffset
+                    scaleX = scaleFactor
+                    scaleY = scaleFactor
+                }
+            }
+
+            override fun onDrawerOpened(drawerView: View) {}
+
+            override fun onDrawerClosed(drawerView: View) {}
+
+            override fun onDrawerStateChanged(newState: Int) {}
+
         })
     }
 
