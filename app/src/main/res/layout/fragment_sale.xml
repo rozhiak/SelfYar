@@ -104,11 +104,9 @@
                 app:shimmer_direction="right_to_left">
 
                 <LinearLayout
-                    android:orientation="vertical"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <include layout="@layout/item_food_on_sale_shimmer" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
 
                     <include layout="@layout/item_food_on_sale_shimmer" />
 
