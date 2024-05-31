@@ -76,8 +76,6 @@ dependencies {
     //Shimmer
     implementation(libs.shimmer)
 
-    // Spinner
-    implementation(libs.spinner)
 }
 
 kapt {

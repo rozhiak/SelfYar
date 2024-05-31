@@ -19,7 +19,6 @@ smoothBottomSheet= "1.7.9"
 swipeRefreshLayout = "1.1.0"
 pressButton = "2.1.0"
 shimmer = "0.5.0"
-spinner = "1.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -42,7 +41,6 @@ smoothBottomSheet = { group = "com.github.ibrahimsn98", name = "SmoothBottomBar"
 swipeRefreshLayout = { group= "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swipeRefreshLayout" }
 pressButton = { group = "com.github.razir.progressbutton", name = "progressbutton", version.ref = "pressButton" }
 shimmer = { group = "com.facebook.shimmer", name = "shimmer", version.ref = "shimmer" }
-spinner = { group = "com.github.qandeelabbassi", name = "Dropsy", version.ref = "spinner" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
