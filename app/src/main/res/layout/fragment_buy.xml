@@ -75,7 +75,9 @@
 
                 <androidx.appcompat.widget.AppCompatSpinner
                     android:layout_width="match_parent"
-                    android:layout_height="45dp" />
+                    android:layout_height="45dp"
+                    android:spinnerMode="dropdown"
+                    data="@{vm.selfNames}" />
 
             </androidx.cardview.widget.CardView>
 
