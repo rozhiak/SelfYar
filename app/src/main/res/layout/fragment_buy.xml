@@ -74,10 +74,11 @@
                 app:layout_constraintTop_toBottomOf="@id/btn_right">
 
                 <androidx.appcompat.widget.AppCompatSpinner
+                    data="@{vm.selfNames}"
+                    selected_item_pos="@={vm.selectedSelfPos}"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:spinnerMode="dropdown"
-                    data="@{vm.selfNames}" />
+                    android:spinnerMode="dropdown" />
 
             </androidx.cardview.widget.CardView>
 

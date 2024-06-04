@@ -1,8 +1,12 @@
 package com.rmblack.selfyar.bindingadapters
 
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.appcompat.widget.AppCompatSpinner
 import androidx.databinding.BindingAdapter
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
 import androidx.lifecycle.MutableLiveData
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.imageview.ShapeableImageView
@@ -50,7 +54,7 @@ object SpinnerBindingAdapters {
     @JvmStatic
     fun AppCompatSpinner.setEntries(dataState: MutableLiveData<SpinnerDataState<List<String>>>) {
         dataState.value?.let {
-            when(it) {
+            when (it) {
                 is SpinnerDataState.Success -> {
                     isEnabled = true
                     val adapter =
@@ -68,6 +72,34 @@ object SpinnerBindingAdapters {
                 }
 
                 is SpinnerDataState.Loading -> {}
+            }
+        }
+    }
+
+    @BindingAdapter("selected_item_pos")
+    @JvmStatic
+    fun AppCompatSpinner.setSelectedItemPos(newPosition: Int) {
+        if (selectedItemPosition != newPosition) {
+            setSelection(newPosition, true)
+        }
+    }
+
+    @InverseBindingAdapter(attribute = "selected_item_pos", event = "selected_item_pos_changed")
+    @JvmStatic
+    fun AppCompatSpinner.getSelectedItemPos(): Int {
+        return selectedItemPosition
+    }
+
+    @BindingAdapter("selected_item_pos_changed")
+    @JvmStatic
+    fun AppCompatSpinner.setSpinnerListeners(inverseBindingListener: InverseBindingListener) {
+        onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p0: AdapterView<*>?, p1: View?, p2: Int, p3: Long) {
+                inverseBindingListener.onChange()
+            }
+
+            override fun onNothingSelected(p0: AdapterView<*>?) {
+                inverseBindingListener.onChange()
             }
         }
     }
