@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import com.rmblack.selfyar.R
 
-class SpinnerAdapter<String>(spinnerTitle: String, context: Context, resource: Int, data: List<String>) :
+class SpinnerAdapter<String>(private val spinnerTitle: String, context: Context, resource: Int, data: List<String>) :
     ArrayAdapter<String>(context, resource, data) {
 
     private val layoutInflater: LayoutInflater = LayoutInflater.from(context)
