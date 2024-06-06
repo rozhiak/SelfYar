@@ -16,7 +16,7 @@
     <color name="item_self_name_color">@color/winter_wizard</color>
     <color name="shimmer_color">@color/winter_wizard</color>
     <color name="spinner_background_color">@color/wight_winter</color>
-    <color name="item_spinner_self_title_color">@color/dark_grey</color>
-    <color name="item_spinner_self_text_color">@color/black</color>
+    <color name="item_spinner_title_color">@color/dark_grey</color>
+    <color name="item_spinner_text_color">@color/black</color>
 
 </resources>

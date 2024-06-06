@@ -5,10 +5,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import androidx.appcompat.widget.AppCompatTextView
 import com.rmblack.selfyar.R
 
-class SpinnerAdapter<String>(private val spinnerTitle: String, context: Context, resource: Int, data: List<String>) :
-    ArrayAdapter<String>(context, resource, data) {
+class SpinnerAdapter(
+    private val spinnerTitle: String,
+    context: Context,
+    resource: Int,
+    data: List<String>
+) : ArrayAdapter<String>(context, resource, data) {
 
     private val layoutInflater: LayoutInflater = LayoutInflater.from(context)
 
@@ -24,8 +29,12 @@ class SpinnerAdapter<String>(private val spinnerTitle: String, context: Context,
         return view
     }
 
-    private fun setItemView(view: View, text: String) {
+    private fun setItemView(view: View, itemText: String) {
+        val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
+        val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
 
+        tvTitle.text = spinnerTitle
+        tvItemText.text = itemText
     }
 
     private fun setDropDownItemView(view: View, text: String) {
