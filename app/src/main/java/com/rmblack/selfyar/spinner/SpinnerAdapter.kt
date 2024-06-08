@@ -30,6 +30,13 @@ class SpinnerAdapter(
         return view
     }
 
+    private fun setItemView(view: View, itemText: String) {
+        val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
+        val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
+        tvTitle.text = spinnerTitle
+        tvItemText.text = itemText
+    }
+
     override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view: View
 
@@ -48,13 +55,6 @@ class SpinnerAdapter(
         }
 
         return view
-    }
-
-    private fun setItemView(view: View, itemText: String) {
-        val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
-        val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
-        tvTitle.text = spinnerTitle
-        tvItemText.text = itemText
     }
 
     private fun setDropDownItemView(view: View, text: String) {
