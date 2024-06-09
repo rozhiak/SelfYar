@@ -12,7 +12,7 @@
         android:layout_marginStart="16dp"
         android:fontFamily="@font/irsans"
         android:textColor="@color/item_spinner_title_color"
-        android:textSize="24sp"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,7 +25,7 @@
         android:fontFamily="@font/irsans"
         android:textAlignment="center"
         android:textColor="@color/item_spinner_text_color"
-        android:textSize="24sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/tv_title"
         app:layout_constraintEnd_toEndOf="parent"
