@@ -10,10 +10,10 @@ import androidx.appcompat.widget.AppCompatTextView
 import com.rmblack.selfyar.R
 
 class SpinnerAdapter(
-    private val spinnerTitle: String,
     context: Context,
     resource: Int,
-    data: List<String>
+    data: List<String>,
+    private val spinnerTitle: String
 ) : ArrayAdapter<String>(context, resource, data) {
 
     private val layoutInflater: LayoutInflater = LayoutInflater.from(context)
@@ -23,8 +23,12 @@ class SpinnerAdapter(
         val view: View =
             convertView ?: layoutInflater.inflate(R.layout.item_spinner, parent, false)
 
-        getItem(position)?.let {
-            setItemView(view, it)
+        val item = getItem(position)
+        if (item == null) {
+            val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
+            tvTitle.text = spinnerTitle
+        } else {
+            setItemView(view, item)
         }
 
         return view
@@ -61,5 +65,14 @@ class SpinnerAdapter(
         val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
         tvItemText.text = text
     }
+
+    override fun getItem(position: Int): String? {
+        if (position == 0) return null
+        return super.getItem(position - 1)
+    }
+
+    override fun getCount() = super.getCount() + 1
+
+    override fun isEnabled(position: Int) = position != 0
 
 }
