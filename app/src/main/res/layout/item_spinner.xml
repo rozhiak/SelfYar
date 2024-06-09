@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:fontFamily="@font/irsans"
-        android:textAlignment="center"
+        android:textAlignment="textStart"
         android:textColor="@color/item_spinner_text_color"
         android:textSize="16sp"
         android:textStyle="bold"

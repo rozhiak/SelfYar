@@ -4,11 +4,13 @@
     android:layout_height="match_parent">
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tv_text"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginHorizontal="16dp"
         android:fontFamily="@font/irsans"
-        android:text="@string/choose_one_item"
+        android:paddingTop="12dp"
+        android:paddingBottom="6dp"
         android:textColor="@color/item_spinner_text_color"
         android:textSize="16sp"
         android:textStyle="bold" />
