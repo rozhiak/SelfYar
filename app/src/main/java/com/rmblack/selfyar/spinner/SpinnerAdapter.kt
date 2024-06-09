@@ -46,6 +46,7 @@ class SpinnerAdapter(
 
         if (position == 0) {
             view = layoutInflater.inflate(R.layout.header_spinner, parent, false)
+            setHeaderView(view)
             view.setOnClickListener {
                 val root = parent.rootView
                 root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
@@ -59,6 +60,11 @@ class SpinnerAdapter(
         }
 
         return view
+    }
+
+    private fun setHeaderView(view: View) {
+        val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_text)
+        tvTitle.text = spinnerTitle
     }
 
     private fun setDropDownItemView(view: View, text: String) {
