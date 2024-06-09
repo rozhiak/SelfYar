@@ -15,6 +15,15 @@ class BuyViewModel : ViewModel() {
 
     val selectedSelfPos = MutableLiveData<Int>()
 
+    // Just for test
+    init {
+        viewModelScope.launch {
+            delay(1000)
+            selfNames.value = SpinnerDataState.Success(listOf("سلف اول", "سلف دوم", "سلف سوم"))
+        }
+    }
+    //
+
     fun onRefreshSwiped() {
 
     }
