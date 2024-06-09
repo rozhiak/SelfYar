@@ -9,6 +9,7 @@
     <color name="winter_wizard">#E3FEF7</color>
     <color name="wight_winter">#F1FEFA</color>
     <color name="dark_grey">#6C6C6C</color>
+    <color name="light_black">#2B2B2B</color>
 
     // Component colors
     <color name="navigation_view_color">@color/winter_wizard</color>
@@ -17,6 +18,6 @@
     <color name="shimmer_color">@color/winter_wizard</color>
     <color name="spinner_background_color">@color/wight_winter</color>
     <color name="item_spinner_title_color">@color/dark_grey</color>
-    <color name="item_spinner_text_color">@color/black</color>
+    <color name="item_spinner_text_color">@color/light_black</color>
 
 </resources>
