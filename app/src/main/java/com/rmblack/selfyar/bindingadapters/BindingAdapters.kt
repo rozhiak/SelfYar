@@ -53,7 +53,8 @@ object SpinnerBindingAdapters {
     @BindingAdapter("data")
     @JvmStatic
     fun AppCompatSpinner.setEntries(
-        data: MutableLiveData<SpinnerDataState<List<String>>>) {
+        data: MutableLiveData<SpinnerDataState<List<String>>>
+    ) {
         data.value?.let {
             when (it) {
                 is SpinnerDataState.Success -> {
@@ -65,7 +66,6 @@ object SpinnerBindingAdapters {
                             it.data,
                             tag as String
                         )
-                    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     this.adapter = adapter
                 }
 
