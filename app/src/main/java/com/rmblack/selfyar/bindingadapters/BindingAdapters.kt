@@ -2,7 +2,6 @@ package com.rmblack.selfyar.bindingadapters
 
 import android.view.View
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import androidx.appcompat.widget.AppCompatSpinner
 import androidx.databinding.BindingAdapter
 import androidx.databinding.InverseBindingAdapter
@@ -14,6 +13,7 @@ import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.spinner.SpinnerAdapter
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
 
 object BindingAdapters {
@@ -52,16 +52,18 @@ object SpinnerBindingAdapters {
 
     @BindingAdapter("data")
     @JvmStatic
-    fun AppCompatSpinner.setEntries(dataState: MutableLiveData<SpinnerDataState<List<String>>>) {
-        dataState.value?.let {
+    fun AppCompatSpinner.setEntries(
+        data: MutableLiveData<SpinnerDataState<List<String>>>) {
+        data.value?.let {
             when (it) {
                 is SpinnerDataState.Success -> {
                     isEnabled = true
                     val adapter =
-                        ArrayAdapter(
+                        SpinnerAdapter(
                             context,
                             android.R.layout.simple_spinner_item,
-                            it.data
+                            it.data,
+                            tag as String
                         )
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     this.adapter = adapter
