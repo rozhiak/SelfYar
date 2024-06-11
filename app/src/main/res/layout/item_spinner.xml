@@ -32,7 +32,7 @@
         android:layout_marginStart="-4dp"
         android:fontFamily="@font/irsans"
         android:rotation="-90"
-        android:textColor="@color/item_spinner_title_color"
+        android:textColor="?attr/colorPrimary"
         android:textSize="11sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

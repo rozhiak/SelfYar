@@ -69,7 +69,8 @@ class SpinnerAdapter(
 
     private fun setDropDownHeaderView(view: View, parent: ViewGroup) {
         val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_text)
-        tvTitle.text = spinnerTitle
+        val title = "$spinnerTitle: "
+        tvTitle.text = title
         view.setOnClickListener {
             val root = parent.rootView
             root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
