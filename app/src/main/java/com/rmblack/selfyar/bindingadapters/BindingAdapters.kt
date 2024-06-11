@@ -50,10 +50,11 @@ object BindingAdapters {
 
 object SpinnerBindingAdapters {
 
-    @BindingAdapter("data")
+    @BindingAdapter("data", "icon")
     @JvmStatic
     fun AppCompatSpinner.setEntries(
-        data: MutableLiveData<SpinnerDataState<List<String>>>
+        data: MutableLiveData<SpinnerDataState<List<String>>>,
+        icon: Int
     ) {
         data.value?.let {
             when (it) {
@@ -64,7 +65,8 @@ object SpinnerBindingAdapters {
                             context,
                             android.R.layout.simple_spinner_item,
                             it.data,
-                            tag as String
+                            tag as String,
+                            icon
                         )
                     this.adapter = adapter
                 }

@@ -75,6 +75,7 @@
 
                 <androidx.appcompat.widget.AppCompatSpinner
                     data="@{vm.selfNames}"
+                    icon="@{vm.selfIcon}"
                     selected_item_pos="@={vm.selectedSelfPos}"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"

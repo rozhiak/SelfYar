@@ -7,13 +7,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.appcompat.widget.AppCompatTextView
+import com.google.android.material.imageview.ShapeableImageView
 import com.rmblack.selfyar.R
 
 class SpinnerAdapter(
     context: Context,
     resource: Int,
     data: List<String>,
-    private val spinnerTitle: String
+    private val spinnerTitle: String,
+    private val spinnerIcon: Int
 ) : ArrayAdapter<String>(context, resource, data) {
 
     private val layoutInflater: LayoutInflater = LayoutInflater.from(context)
@@ -25,8 +27,7 @@ class SpinnerAdapter(
 
         val item = getItem(position)
         if (item == null) {
-            val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
-            tvTitle.text = spinnerTitle
+            setHeaderView(view)
         } else {
             setItemView(view, item)
         }
@@ -34,11 +35,20 @@ class SpinnerAdapter(
         return view
     }
 
+    private fun setHeaderView(view: View) {
+        val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
+        tvTitle.text = spinnerTitle
+        val ivIcon = view.findViewById<ShapeableImageView>(R.id.iv_icon)
+        ivIcon.setImageResource(spinnerIcon)
+    }
+
     private fun setItemView(view: View, itemText: String) {
         val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
         val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
+        val ivIcon = view.findViewById<ShapeableImageView>(R.id.iv_icon)
         tvTitle.text = spinnerTitle
         tvItemText.text = itemText
+        ivIcon.setImageResource(spinnerIcon)
     }
 
     override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -46,12 +56,7 @@ class SpinnerAdapter(
 
         if (position == 0) {
             view = layoutInflater.inflate(R.layout.header_spinner, parent, false)
-            setHeaderView(view)
-            view.setOnClickListener {
-                val root = parent.rootView
-                root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
-                root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK))
-            }
+            setDropDownHeaderView(view, parent)
         } else {
             view = layoutInflater.inflate(R.layout.item_spinner_dropdown, parent, false)
             getItem(position)?.let {
@@ -62,9 +67,14 @@ class SpinnerAdapter(
         return view
     }
 
-    private fun setHeaderView(view: View) {
+    private fun setDropDownHeaderView(view: View, parent: ViewGroup) {
         val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_text)
         tvTitle.text = spinnerTitle
+        view.setOnClickListener {
+            val root = parent.rootView
+            root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
+            root.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK))
+        }
     }
 
     private fun setDropDownItemView(view: View, text: String) {
