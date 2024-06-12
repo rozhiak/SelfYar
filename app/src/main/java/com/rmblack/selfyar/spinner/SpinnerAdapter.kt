@@ -55,7 +55,7 @@ class SpinnerAdapter(
         val view: View
 
         if (position == 0) {
-            view = layoutInflater.inflate(R.layout.header_spinner, parent, false)
+            view = layoutInflater.inflate(R.layout.item_spinner_dropdown_header, parent, false)
             setDropDownHeaderView(view, parent)
         } else {
             view = layoutInflater.inflate(R.layout.item_spinner_dropdown, parent, false)
