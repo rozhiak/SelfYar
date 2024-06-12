@@ -60,15 +60,7 @@ object SpinnerBindingAdapters {
             when (it) {
                 is SpinnerDataState.Success -> {
                     isEnabled = true
-                    val adapter =
-                        SpinnerAdapter(
-                            context,
-                            android.R.layout.simple_spinner_item,
-                            it.data,
-                            tag as String,
-                            icon
-                        )
-                    this.adapter = adapter
+                    setSpinnerAdapter(it, icon)
                 }
 
                 is SpinnerDataState.NotDefined -> {
@@ -78,6 +70,22 @@ object SpinnerBindingAdapters {
                 is SpinnerDataState.Loading -> {}
             }
         }
+    }
+
+    private fun AppCompatSpinner.setSpinnerAdapter(
+        it: SpinnerDataState.Success<List<String>>,
+        icon: Int
+    ) {
+        val adapter =
+            SpinnerAdapter(
+                context,
+                android.R.layout.simple_spinner_item,
+                it.data,
+                tag as String,
+                icon
+            )
+        this.adapter = adapter
+        if (it.data.isNotEmpty()) setSelectedItemPos(1) // Default selected item
     }
 
     @BindingAdapter("selected_item_pos")
