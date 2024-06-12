@@ -52,7 +52,7 @@ object SpinnerBindingAdapters {
 
     @BindingAdapter("data", "icon")
     @JvmStatic
-    fun AppCompatSpinner.setEntries(
+    fun AppCompatSpinner.setEntriesAndIcon(
         data: MutableLiveData<SpinnerDataState<List<String>>>,
         icon: Int
     ) {
@@ -60,7 +60,7 @@ object SpinnerBindingAdapters {
             when (it) {
                 is SpinnerDataState.Success -> {
                     isEnabled = true
-                    setSpinnerAdapter(it, icon)
+                    setSpinnerAdapter(it.data, icon)
                 }
 
                 is SpinnerDataState.NotDefined -> {
@@ -73,19 +73,19 @@ object SpinnerBindingAdapters {
     }
 
     private fun AppCompatSpinner.setSpinnerAdapter(
-        it: SpinnerDataState.Success<List<String>>,
+        data: List<String>,
         icon: Int
     ) {
         val adapter =
             SpinnerAdapter(
                 context,
                 android.R.layout.simple_spinner_item,
-                it.data,
+                data,
                 tag as String,
                 icon
             )
         this.adapter = adapter
-        if (it.data.isNotEmpty()) setSelectedItemPos(1) // Default selected item
+        if (data.isNotEmpty()) setSelectedItemPos(1) // Default selected item
     }
 
     @BindingAdapter("selected_item_pos")
