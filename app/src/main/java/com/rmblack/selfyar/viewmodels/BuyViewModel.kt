@@ -12,14 +12,14 @@ class BuyViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
 
-    //Self properties
+    // Self properties
     val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
 
     val selectedSelfPos = MutableLiveData<Int>()
 
     val selfIcon: Int = R.drawable.ic_self
 
-    //Meal properties
+    // Meal properties
     val mealNames = MutableLiveData<SpinnerDataState<List<String>>>(
         SpinnerDataState.Success(
             listOf(
@@ -33,11 +33,21 @@ class BuyViewModel : ViewModel() {
 
     val mealIcon: Int = R.drawable.ic_sun_moon
 
+    // Food properties
+    val foodNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
+
+    val selectedFoodPos = MutableLiveData<Int>()
+
+    val foodIcon: Int = R.drawable.ic_food
+
     // Just for test
     init {
         viewModelScope.launch {
             selfNames.value =
                 SpinnerDataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
+
+            foodNames.value =
+                SpinnerDataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
         }
     }
     //
