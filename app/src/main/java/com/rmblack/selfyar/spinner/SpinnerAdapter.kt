@@ -44,10 +44,10 @@ class SpinnerAdapter(
 
     private fun setItemView(view: View, itemText: String) {
         val tvTitle = view.findViewById<AppCompatTextView>(R.id.tv_title)
-        val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
-        val ivIcon = view.findViewById<ShapeableImageView>(R.id.iv_icon)
         tvTitle.text = spinnerTitle
+        val tvItemText = view.findViewById<AppCompatTextView>(R.id.tv_item_text)
         tvItemText.text = itemText
+        val ivIcon = view.findViewById<ShapeableImageView>(R.id.iv_icon)
         ivIcon.setImageResource(spinnerIcon)
     }
 
