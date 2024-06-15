@@ -77,10 +77,9 @@ class SaleViewModel : ViewModel() {
     }
 
     private fun generateRandomFoodStatus(): FoodStatus {
-        return when (Random.nextInt(4)) {
+        return when (Random.nextInt(3)) {
             0 -> FoodStatus.READY_TO_SALE
-            1 -> FoodStatus.LOADING
-            2 -> FoodStatus.SOLED
+            1 -> FoodStatus.SOLED
             else -> FoodStatus.FINDING_BUYER
         }
     }

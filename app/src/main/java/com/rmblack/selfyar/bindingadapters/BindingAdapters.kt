@@ -33,7 +33,6 @@ object BindingAdapters {
     fun MaterialTextView.setMealStatus(status: FoodStatus) {
         val statusString = when (status) {
             FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
-            FoodStatus.LOADING -> "در حال\nانجام"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
             FoodStatus.SOLED -> "فروخته\nشد"
         }
