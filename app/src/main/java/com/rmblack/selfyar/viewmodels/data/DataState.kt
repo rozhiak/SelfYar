@@ -10,3 +10,8 @@ sealed class SpinnerDataState<T> {
     class Loading<T> : SpinnerDataState<T>()
     class NotDefined<T> : SpinnerDataState<T>()
 }
+
+sealed class ButtonState {
+    data object Normal : ButtonState()
+    data object Loading : ButtonState()
+}

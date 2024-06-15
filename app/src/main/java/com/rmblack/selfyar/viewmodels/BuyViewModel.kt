@@ -4,12 +4,15 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
 import kotlinx.coroutines.launch
 
 class BuyViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
+
+    val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Normal)
 
     // Self properties
     val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
