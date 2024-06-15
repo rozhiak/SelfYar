@@ -5,6 +5,8 @@
     android:layout_height="match_parent"
     tools:context=".fragments.ExchangeFragment">
 
+<!-- TODO Don't forget to make root layout as swipe to refresh layout -->
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
