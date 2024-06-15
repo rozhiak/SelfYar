@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class BuyViewModel : ViewModel() {
@@ -63,4 +62,9 @@ class BuyViewModel : ViewModel() {
     fun onLeftBtnClicked() {
 
     }
+
+    fun onBuyBtnClicked() {
+
+    }
+
 }
