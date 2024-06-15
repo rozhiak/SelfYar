@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.viewmodels.BuyViewModel
@@ -42,6 +43,7 @@ class BuyFragment : Fragment() {
         binding.vm = viewModel
         binding.lifecycleOwner = this
         setUpRefreshLayout()
+        bindProgressButton(binding.btnBuy)
     }
 
     private fun setUpRefreshLayout() {
