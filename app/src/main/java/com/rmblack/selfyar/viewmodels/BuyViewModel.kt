@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class BuyViewModel : ViewModel() {
@@ -67,7 +68,14 @@ class BuyViewModel : ViewModel() {
     }
 
     fun onBuyBtnClicked() {
+        buyBtnState.value = ButtonState.Loading
 
+        // Delete this code
+        viewModelScope.launch {
+            delay(3000)
+            buyBtnState.value = ButtonState.Normal
+        }
+        //
     }
 
 }
