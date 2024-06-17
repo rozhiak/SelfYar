@@ -12,6 +12,6 @@ sealed class SpinnerDataState<T> {
 }
 
 sealed class ButtonState {
-    data object Normal : ButtonState()
+    data object Enabled : ButtonState()
     data object Loading : ButtonState()
 }

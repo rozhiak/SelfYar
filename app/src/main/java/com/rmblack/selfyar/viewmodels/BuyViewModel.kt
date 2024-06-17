@@ -13,7 +13,7 @@ class BuyViewModel : ViewModel() {
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Normal)
+    val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled)
 
     // Self properties
     val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
@@ -73,7 +73,7 @@ class BuyViewModel : ViewModel() {
         // Delete this code
         viewModelScope.launch {
             delay(3000)
-            buyBtnState.value = ButtonState.Normal
+            buyBtnState.value = ButtonState.Enabled
         }
         //
     }
