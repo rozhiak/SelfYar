@@ -64,13 +64,11 @@ object BindingAdapters {
 
             is ButtonState.Loading -> {
                 isClickable = false
-                if (!isProgressActive()) {
-                    val colorOnPrimary =
-                        getThemeColor(com.google.android.material.R.attr.colorOnPrimary, context)
-                    showProgress {
-                        buttonText = state.text
-                        progressColor = colorOnPrimary
-                    }
+                val colorOnPrimary =
+                    getThemeColor(com.google.android.material.R.attr.colorOnPrimary, context)
+                showProgress {
+                    buttonText = state.text
+                    progressColor = colorOnPrimary
                 }
             }
         }
