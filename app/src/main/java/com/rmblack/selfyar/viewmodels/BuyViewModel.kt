@@ -15,11 +15,6 @@ import javax.inject.Inject
 @HiltViewModel
 class BuyViewModel @Inject constructor(application: Application) : AndroidViewModel(application) {
 
-    enum class BuyButtonText(val text: String) {
-        BUY("خرید"),
-        LOADING("کمی صبر... ")
-    }
-
     val selectedDay = MutableLiveData("شنبه")
 
     val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(BuyButtonText.BUY.text))
@@ -87,4 +82,9 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
         //
     }
 
+}
+
+enum class BuyButtonText(val text: String) {
+    BUY("خرید"),
+    LOADING("کمی صبر... ")
 }
