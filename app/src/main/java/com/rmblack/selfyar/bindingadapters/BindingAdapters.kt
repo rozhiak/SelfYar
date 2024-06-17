@@ -8,12 +8,18 @@ import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.lifecycle.MutableLiveData
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.github.razir.progressbutton.hideProgress
+import com.github.razir.progressbutton.isProgressActive
+import com.github.razir.progressbutton.showProgress
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.spinner.SpinnerAdapter
+import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
 
 object BindingAdapters {
@@ -43,6 +49,31 @@ object BindingAdapters {
     @JvmStatic
     fun SwipeRefreshLayout.setRefreshingState(isRefreshing: Boolean) {
         this.isRefreshing = isRefreshing
+    }
+
+    @BindingAdapter("btn_state")
+    @JvmStatic
+    fun MaterialButton.setBtnState(state: ButtonState) {
+        when (state) {
+            is ButtonState.Enabled -> {
+                isClickable = true
+                hideProgress(
+                    state.text
+                )
+            }
+
+            is ButtonState.Loading -> {
+                isClickable = false
+                if (!isProgressActive()) {
+                    val colorOnPrimary =
+                        getThemeColor(com.google.android.material.R.attr.colorOnPrimary, context)
+                    showProgress {
+                        buttonText = state.text
+                        progressColor = colorOnPrimary
+                    }
+                }
+            }
+        }
     }
 
 }
