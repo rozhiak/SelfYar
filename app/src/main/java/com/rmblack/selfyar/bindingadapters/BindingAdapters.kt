@@ -9,7 +9,6 @@ import androidx.databinding.InverseBindingListener
 import androidx.lifecycle.MutableLiveData
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.github.razir.progressbutton.hideProgress
-import com.github.razir.progressbutton.isProgressActive
 import com.github.razir.progressbutton.showProgress
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
