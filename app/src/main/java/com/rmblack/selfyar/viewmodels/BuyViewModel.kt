@@ -11,9 +11,14 @@ import kotlinx.coroutines.launch
 
 class BuyViewModel : ViewModel() {
 
+    enum class BuyButtonText(val text: String) {
+        BUY("خرید"),
+        LOADING("کمی صبر...   ")
+    }
+
     val selectedDay = MutableLiveData("شنبه")
 
-    val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled)
+    val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(BuyButtonText.BUY.text))
 
     // Self properties
     val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
@@ -68,12 +73,12 @@ class BuyViewModel : ViewModel() {
     }
 
     fun onBuyBtnClicked() {
-        buyBtnState.value = ButtonState.Loading
+        buyBtnState.value = ButtonState.Loading(BuyButtonText.LOADING.text)
 
         // Delete this code
         viewModelScope.launch {
             delay(3000)
-            buyBtnState.value = ButtonState.Enabled
+            buyBtnState.value = ButtonState.Enabled(BuyButtonText.BUY.text)
         }
         //
     }

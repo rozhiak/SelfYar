@@ -11,7 +11,7 @@ sealed class SpinnerDataState<T> {
     class NotDefined<T> : SpinnerDataState<T>()
 }
 
-sealed class ButtonState {
-    data object Enabled : ButtonState()
-    data object Loading : ButtonState()
+sealed class ButtonState(val text: String) {
+    class Enabled(text: String) : ButtonState(text)
+    class Loading(text: String) : ButtonState(text)
 }

@@ -7,6 +7,7 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.SaleFragmentContent
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -69,7 +70,7 @@ class SaleViewModel : ViewModel() {
             val selfName = "Self Name ${i + 1}"
             val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
             val status = generateRandomFoodStatus()
-            val food = Food(name, selfName, meal, status)
+            val food = Food(name, selfName, meal, status, ButtonState.Enabled("فروش"))
             dummyFoodList.add(food)
         }
 

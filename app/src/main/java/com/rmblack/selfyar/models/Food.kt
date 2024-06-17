@@ -7,7 +7,7 @@ data class Food(
     val selfName: String,
     val meal: Meal,
     val status: FoodStatus,
-    val btnState: ButtonState = ButtonState.Enabled
+    val btnState: ButtonState? = null
 )
 
 enum class Meal {
