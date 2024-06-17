@@ -1,7 +1,8 @@
 package com.rmblack.selfyar.viewmodels
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
@@ -9,11 +10,14 @@ import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.SaleFragmentContent
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.random.Random
 
-class SaleViewModel : ViewModel() {
+@HiltViewModel
+class SaleViewModel @Inject constructor(application: Application) : AndroidViewModel(application) {
 
     init {
         fetchData()

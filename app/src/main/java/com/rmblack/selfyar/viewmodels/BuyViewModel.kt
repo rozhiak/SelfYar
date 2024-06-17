@@ -1,15 +1,19 @@
 package com.rmblack.selfyar.viewmodels
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class BuyViewModel : ViewModel() {
+@HiltViewModel
+class BuyViewModel @Inject constructor(application: Application) : AndroidViewModel(application) {
 
     enum class BuyButtonText(val text: String) {
         BUY("خرید"),

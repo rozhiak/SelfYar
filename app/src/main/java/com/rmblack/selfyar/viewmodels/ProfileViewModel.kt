@@ -1,7 +1,12 @@
 package com.rmblack.selfyar.viewmodels
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class ProfileViewModel : ViewModel() {
+@HiltViewModel
+class ProfileViewModel @Inject constructor(application: Application) :
+    AndroidViewModel(application) {
     // TODO: Implement the ViewModel
 }
