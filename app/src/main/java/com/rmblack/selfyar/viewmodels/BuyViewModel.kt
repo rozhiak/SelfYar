@@ -13,7 +13,7 @@ class BuyViewModel : ViewModel() {
 
     enum class BuyButtonText(val text: String) {
         BUY("خرید"),
-        LOADING("کمی صبر...   ")
+        LOADING("کمی صبر... ")
     }
 
     val selectedDay = MutableLiveData("شنبه")
