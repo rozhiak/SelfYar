@@ -108,9 +108,9 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical">
 
-                    <include layout="@layout/item_food_on_sale_shimmer" />
+                    <include layout="@layout/item_food_shimmer" />
 
-                    <include layout="@layout/item_food_on_sale_shimmer" />
+                    <include layout="@layout/item_food_shimmer" />
 
                 </LinearLayout>
 
