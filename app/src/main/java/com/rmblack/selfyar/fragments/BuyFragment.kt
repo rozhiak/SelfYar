@@ -7,14 +7,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
+import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
+import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
 import com.rmblack.selfyar.viewmodels.BuyViewModel
+import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class BuyFragment : Fragment() {
+class BuyFragment : Fragment(), OnBuyFoodClickCallback {
 
     private val viewModel: BuyViewModel by viewModels()
 
@@ -44,6 +50,7 @@ class BuyFragment : Fragment() {
         binding.lifecycleOwner = this
         setUpRefreshLayout()
         bindProgressButton(binding.btnBuy)
+        setUpFoodsOnBuyRec()
     }
 
     private fun setUpRefreshLayout() {
@@ -51,8 +58,32 @@ class BuyFragment : Fragment() {
         binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
     }
 
+    private fun setUpFoodsOnBuyRec() {
+        binding.rvFoodsOnBuy.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val onSaleAdapter = OnBuyAdapter(this)
+        binding.rvFoodsOnBuy.adapter = onSaleAdapter
+
+        viewModel.foodsOnBuy.observe(viewLifecycleOwner) { dataState ->
+            when (dataState) {
+                is DataState.Success -> {
+                    // Hide shimmer and show rv and submit new data.
+                }
+
+                is DataState.Loading -> {
+                    // Show shimmer and hide rv.
+                }
+            }
+        }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
+
+    override fun onOnSaleFoodClicked(food: Food) {
+        // TODO("Not yet implemented")
+    }
+
 }

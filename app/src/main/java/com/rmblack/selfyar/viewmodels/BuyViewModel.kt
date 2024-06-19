@@ -5,7 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.viewmodels.data.ButtonState
+import com.rmblack.selfyar.viewmodels.data.DataState
 import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -18,6 +20,8 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     val selectedDay = MutableLiveData("شنبه")
 
     val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(BuyButtonText.BUY.text))
+
+    val foodsOnBuy = MutableLiveData<DataState<List<Food>>>()
 
     // Self properties
     val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
