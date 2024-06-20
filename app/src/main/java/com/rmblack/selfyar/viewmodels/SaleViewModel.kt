@@ -53,26 +53,28 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
     }
 
     // Just for tests
-    private fun generateDummyFoodList(size: Int): List<Food> {
-        val dummyFoodList = mutableListOf<Food>()
+    companion object {
+        fun generateDummyFoodList(size: Int): List<Food> {
+            val dummyFoodList = mutableListOf<Food>()
 
-        for (i in 0 until size) {
-            val name = "Food ${i + 1}"
-            val selfName = "Self Name ${i + 1}"
-            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = generateRandomFoodStatus()
-            val food = Food(name, selfName, meal, status, ButtonState.Enabled("فروش"))
-            dummyFoodList.add(food)
+            for (i in 0 until size) {
+                val name = "Food ${i + 1}"
+                val selfName = "Self Name ${i + 1}"
+                val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
+                val status = generateRandomFoodStatus()
+                val food = Food(name, selfName, meal, status, ButtonState.Enabled("فروش"))
+                dummyFoodList.add(food)
+            }
+
+            return dummyFoodList
         }
 
-        return dummyFoodList
-    }
-
-    private fun generateRandomFoodStatus(): FoodStatus {
-        return when (Random.nextInt(3)) {
-            0 -> FoodStatus.READY_TO_SALE
-            1 -> FoodStatus.SOLED
-            else -> FoodStatus.FINDING_BUYER
+        private fun generateRandomFoodStatus(): FoodStatus {
+            return when (Random.nextInt(3)) {
+                0 -> FoodStatus.READY_TO_SALE
+                1 -> FoodStatus.SOLED
+                else -> FoodStatus.FINDING_BUYER
+            }
         }
     }
     //
