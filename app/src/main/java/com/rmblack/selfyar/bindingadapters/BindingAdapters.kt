@@ -8,6 +8,7 @@ import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.lifecycle.MutableLiveData
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.facebook.shimmer.ShimmerFrameLayout
 import com.github.razir.progressbutton.hideProgress
 import com.github.razir.progressbutton.showProgress
 import com.google.android.material.button.MaterialButton
@@ -19,7 +20,7 @@ import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.spinner.SpinnerAdapter
 import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
 import com.rmblack.selfyar.viewmodels.data.ButtonState
-import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
+import com.rmblack.selfyar.viewmodels.data.DataState
 
 object BindingAdapters {
 
@@ -73,6 +74,26 @@ object BindingAdapters {
         }
     }
 
+    @BindingAdapter("data_state")
+    @JvmStatic
+    fun <T> ShimmerFrameLayout.setDataState(state: MutableLiveData<DataState<T>>) {
+        state.value?.let {
+            when (it) {
+                is DataState.Loading -> {
+                    startShimmer()
+                    showShimmer(true)
+                }
+
+                is DataState.Success -> {
+                    stopShimmer()
+                    hideShimmer()
+                }
+
+                is DataState.NotDefined -> {}
+            }
+        }
+    }
+
 }
 
 object SpinnerBindingAdapters {
@@ -80,21 +101,21 @@ object SpinnerBindingAdapters {
     @BindingAdapter("data", "icon")
     @JvmStatic
     fun AppCompatSpinner.setEntriesAndIcon(
-        data: MutableLiveData<SpinnerDataState<List<String>>>,
+        data: MutableLiveData<DataState<List<String>>>,
         icon: Int
     ) {
         data.value?.let {
             when (it) {
-                is SpinnerDataState.Success -> {
+                is DataState.Success -> {
                     isEnabled = true
                     setSpinnerAdapter(it.data, icon)
                 }
 
-                is SpinnerDataState.NotDefined -> {
+                is DataState.NotDefined -> {
                     isEnabled = false
                 }
 
-                is SpinnerDataState.Loading -> {}
+                is DataState.Loading -> {}
             }
         }
     }
