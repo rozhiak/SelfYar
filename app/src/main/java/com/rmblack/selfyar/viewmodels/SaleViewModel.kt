@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
-import com.rmblack.selfyar.models.SaleFragmentContent
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,15 +22,11 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         fetchData()
     }
 
-//    val saleServerData = MutableLiveData<NetworkResult<>>()
-
-    val selectedDayContents = MutableLiveData<DataState<SaleFragmentContent>>(DataState.Loading())
-
     val selectedDay = MutableLiveData("شنبه")
 
-    val salableFoods = MutableLiveData<DataState<List<Food>>>()
+    val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
-    val foodsOnSale = MutableLiveData<DataState<List<Food>>>()
+    val foodsOnSale = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     val isRefreshing = MutableLiveData(false)
 
@@ -43,7 +38,8 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         // Just for test
         viewModelScope.launch {
             delay(3000)
-            selectedDayContents.value = DataState.Success(generateDummySaleContent())
+            foodsOnSale.value = DataState.Success(generateDummyFoodList(5))
+            salableFoods.value = DataState.Success(generateDummyFoodList(5))
         }
         //
     }
@@ -57,15 +53,6 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
     }
 
     // Just for tests
-    private fun generateDummySaleContent(): SaleFragmentContent {
-        val salableFoods = generateDummyFoodList(5)
-        val onSaleFood = generateDummyFoodList(5)
-        return SaleFragmentContent(
-            salableFoods,
-            onSaleFood
-        )
-    }
-
     private fun generateDummyFoodList(size: Int): List<Food> {
         val dummyFoodList = mutableListOf<Food>()
 

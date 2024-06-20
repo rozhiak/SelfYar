@@ -52,7 +52,6 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         setUpRefreshLayout()
         setUpSalableFoodRec()
         setUpFoodsOnSaleRec()
-        observeSelectedDayContent()
     }
 
     private fun setUpRefreshLayout() {
@@ -116,22 +115,6 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                     binding.rvFoodsOnSale.visibility = View.GONE
                     binding.rvFoodsOnSaleShimmer.visibility = View.VISIBLE
                     binding.rvFoodsOnSaleShimmer.startShimmer()
-                }
-            }
-        }
-    }
-
-    private fun observeSelectedDayContent() {
-        viewModel.selectedDayContents.observe(viewLifecycleOwner) { dataState ->
-            when (dataState) {
-                is DataState.Success -> {
-                    viewModel.salableFoods.value = DataState.Success(dataState.data.salableFoods)
-                    viewModel.foodsOnSale.value = DataState.Success(dataState.data.foodsOnSale)
-                }
-
-                is DataState.Loading -> {
-                    viewModel.salableFoods.value = DataState.Loading()
-                    viewModel.foodsOnSale.value = DataState.Loading()
                 }
             }
         }
