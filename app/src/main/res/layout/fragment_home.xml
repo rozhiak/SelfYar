@@ -26,7 +26,7 @@
             app:backgroundColor="?attr/colorPrimary"
             app:cornerRadius="8dp"
             app:corners="top_right|top_left"
-            app:duration="500"
+            app:duration="800"
             app:iconSize="20dp"
             app:indicatorRadius="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
