@@ -41,6 +41,7 @@ object BindingAdapters {
             FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
             FoodStatus.SOLD -> "فروخته\nشد"
+            FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
         }
         text = statusString
     }
