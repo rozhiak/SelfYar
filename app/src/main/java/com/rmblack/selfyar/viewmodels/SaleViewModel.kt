@@ -72,7 +72,7 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         private fun generateRandomFoodStatus(): FoodStatus {
             return when (Random.nextInt(3)) {
                 0 -> FoodStatus.READY_TO_SALE
-                1 -> FoodStatus.SOLED
+                1 -> FoodStatus.SOLD
                 else -> FoodStatus.FINDING_BUYER
             }
         }

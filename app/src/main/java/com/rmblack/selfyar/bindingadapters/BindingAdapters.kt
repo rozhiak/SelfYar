@@ -40,7 +40,7 @@ object BindingAdapters {
         val statusString = when (status) {
             FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
-            FoodStatus.SOLED -> "فروخته\nشد"
+            FoodStatus.SOLD -> "فروخته\nشد"
         }
         text = statusString
     }

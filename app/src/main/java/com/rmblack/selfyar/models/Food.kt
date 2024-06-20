@@ -17,6 +17,6 @@ enum class Meal {
 
 enum class FoodStatus {
     READY_TO_SALE,
-    SOLED,
+    SOLD,
     FINDING_BUYER
 }
