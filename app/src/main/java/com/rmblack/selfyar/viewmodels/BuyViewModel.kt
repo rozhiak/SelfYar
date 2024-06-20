@@ -8,7 +8,6 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
-import com.rmblack.selfyar.viewmodels.data.SpinnerDataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -24,15 +23,15 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     val foodsOnBuy = MutableLiveData<DataState<List<Food>>>()
 
     // Self properties
-    val selfNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
+    val selfNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
 
     val selectedSelfPos = MutableLiveData<Int>()
 
     val selfIcon: Int = R.drawable.ic_self
 
     // Meal properties
-    val mealNames = MutableLiveData<SpinnerDataState<List<String>>>(
-        SpinnerDataState.Success(
+    val mealNames = MutableLiveData<DataState<List<String>>>(
+        DataState.Success(
             listOf(
                 "ناهار",
                 "شام"
@@ -45,7 +44,7 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     val mealIcon: Int = R.drawable.ic_sun_moon
 
     // Food properties
-    val foodNames = MutableLiveData<SpinnerDataState<List<String>>>(SpinnerDataState.Loading())
+    val foodNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
 
     val selectedFoodPos = MutableLiveData<Int>()
 
@@ -54,11 +53,13 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     // Just for test
     init {
         viewModelScope.launch {
+            delay(5000)
+
             selfNames.value =
-                SpinnerDataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
+                DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
 
             foodNames.value =
-                SpinnerDataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
+                DataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
         }
     }
     //
