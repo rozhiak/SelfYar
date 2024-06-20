@@ -67,10 +67,15 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         viewModel.foodsOnBuy.observe(viewLifecycleOwner) { dataState ->
             when (dataState) {
                 is DataState.Success -> {
-                    // submit new data.
+                    binding.rvFoodsOnBuy.visibility = View.VISIBLE
+                    binding.foodsOnBuyShimmer.visibility = View.GONE
+                    onSaleAdapter.submitList(dataState.data)
                 }
 
-                is DataState.Loading -> {}
+                is DataState.Loading -> {
+                    binding.rvFoodsOnBuy.visibility = View.GONE
+                    binding.foodsOnBuyShimmer.visibility = View.VISIBLE
+                }
 
                 is DataState.NotDefined -> {}
             }

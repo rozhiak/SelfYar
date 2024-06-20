@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.viewmodels.SaleViewModel.Companion.generateDummyFoodList
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,7 +21,7 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
 
     val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(BuyButtonText.BUY.text))
 
-    val foodsOnBuy = MutableLiveData<DataState<List<Food>>>()
+    val foodsOnBuy = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     // Self properties
     val selfNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
@@ -60,6 +61,8 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
 
             foodNames.value =
                 DataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
+
+            foodsOnBuy.value = DataState.Success(generateDummyFoodList(5))
         }
     }
     //
