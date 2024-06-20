@@ -67,12 +67,12 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         viewModel.foodsOnBuy.observe(viewLifecycleOwner) { dataState ->
             when (dataState) {
                 is DataState.Success -> {
-                    // Hide shimmer and show rv and submit new data.
+                    // submit new data.
                 }
 
-                is DataState.Loading -> {
-                    // Show shimmer and hide rv.
-                }
+                is DataState.Loading -> {}
+
+                is DataState.NotDefined -> {}
             }
         }
     }

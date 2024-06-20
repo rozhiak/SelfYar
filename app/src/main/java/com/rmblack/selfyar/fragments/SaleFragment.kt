@@ -80,6 +80,8 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                     binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
                     binding.rvSalableFoodsShimmer.startShimmer()
                 }
+
+                is DataState.NotDefined -> {}
             }
         }
 
@@ -116,6 +118,8 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                     binding.rvFoodsOnSaleShimmer.visibility = View.VISIBLE
                     binding.rvFoodsOnSaleShimmer.startShimmer()
                 }
+
+                is DataState.NotDefined -> {}
             }
         }
     }
