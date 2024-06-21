@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".fragments.ExchangeFragment">
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-<!-- TODO Don't forget to make root layout as swipe to refresh layout -->
+    <data>
 
-    <TextView
+        <variable
+            name="vm"
+            type="com.rmblack.selfyar.viewmodels.ExchangeViewModel" />
+    </data>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Exchange Fragment"
-        android:textStyle="bold"
-        android:textSize="20sp"
-        android:gravity="center"/>
+        android:layout_height="match_parent">
 
-</FrameLayout>
+
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</layout>
