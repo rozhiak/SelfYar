@@ -9,8 +9,8 @@ import javax.inject.Inject
 class ExchangeViewModel @Inject constructor(application: Application) :
     AndroidViewModel(application) {
 
-        fun onLeftBtnClicked() {
+    fun onLeftBtnClicked() {
 
-        }
+    }
 
 }
