@@ -14,7 +14,6 @@ import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
-import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
 import com.rmblack.selfyar.viewmodels.BuyViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
