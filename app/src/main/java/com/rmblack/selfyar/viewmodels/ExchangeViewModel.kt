@@ -8,5 +8,9 @@ import javax.inject.Inject
 @HiltViewModel
 class ExchangeViewModel @Inject constructor(application: Application) :
     AndroidViewModel(application) {
-    // TODO: Implement the ViewModel
+
+        fun onLeftBtnClicked() {
+
+        }
+
 }
