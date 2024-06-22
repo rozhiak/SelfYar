@@ -62,13 +62,15 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         val onSaleAdapter = OnBuyAdapter(this)
         binding.rvFoodsOnBuy.adapter = onSaleAdapter
+        val onBuyAdapter = OnBuyAdapter(this)
+        binding.rvFoodsOnBuy.adapter = onBuyAdapter
 
         viewModel.foodsOnBuy.observe(viewLifecycleOwner) { dataState ->
             when (dataState) {
                 is DataState.Success -> {
                     binding.rvFoodsOnBuy.visibility = View.VISIBLE
                     binding.foodsOnBuyShimmer.visibility = View.GONE
-                    onSaleAdapter.submitList(dataState.data)
+                    onBuyAdapter.submitList(dataState.data)
                 }
 
                 is DataState.Loading -> {
