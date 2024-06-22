@@ -85,6 +85,7 @@
                     app:shimmer_highlight_color="?attr/colorPrimary">
 
                     <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/self_spinner"
                         data="@{vm.selfNames}"
                         icon="@{vm.selfIcon}"
                         selected_item_pos="@={vm.selectedSelfPos}"
@@ -121,6 +122,7 @@
                     app:shimmer_highlight_color="?attr/colorPrimary">
 
                     <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/meal_spinner"
                         data="@{vm.mealNames}"
                         icon="@{vm.mealIcon}"
                         selected_item_pos="@={vm.selectedMealPos}"
@@ -157,6 +159,7 @@
                     app:shimmer_highlight_color="?attr/colorPrimary">
 
                     <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/foods_spinner"
                         data="@{vm.foodNames}"
                         icon="@{vm.foodIcon}"
                         selected_item_pos="@={vm.selectedFoodPos}"
