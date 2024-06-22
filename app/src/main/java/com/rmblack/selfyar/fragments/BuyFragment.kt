@@ -60,8 +60,6 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     private fun setUpFoodsOnBuyRec() {
         binding.rvFoodsOnBuy.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-        val onSaleAdapter = OnBuyAdapter(this)
-        binding.rvFoodsOnBuy.adapter = onSaleAdapter
         val onBuyAdapter = OnBuyAdapter(this)
         binding.rvFoodsOnBuy.adapter = onBuyAdapter
 
