@@ -102,22 +102,20 @@ object SpinnerBindingAdapters {
     @BindingAdapter("data", "icon")
     @JvmStatic
     fun AppCompatSpinner.setEntriesAndIcon(
-        data: MutableLiveData<DataState<List<String>>>,
+        dataState: DataState<List<String>>,
         icon: Int
     ) {
-        data.value?.let {
-            when (it) {
-                is DataState.Success -> {
-                    isEnabled = true
-                    setSpinnerAdapter(it.data, icon)
-                }
-
-                is DataState.NotDefined -> {
-                    isEnabled = false
-                }
-
-                is DataState.Loading -> {}
+        when (dataState) {
+            is DataState.Success -> {
+                isEnabled = true
+                setSpinnerAdapter(dataState.data, icon)
             }
+
+            is DataState.NotDefined -> {
+                isEnabled = false
+            }
+
+            is DataState.Loading -> {}
         }
     }
 
