@@ -132,7 +132,6 @@ object SpinnerBindingAdapters {
                 icon
             )
         this.adapter = adapter
-        if (data.isNotEmpty()) setSelectedItemPos(1) // Default selected item
     }
 
     @BindingAdapter("selected_item_pos")
