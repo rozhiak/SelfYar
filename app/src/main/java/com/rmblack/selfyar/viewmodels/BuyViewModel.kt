@@ -47,7 +47,7 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
         )
     )
 
-    val selectedMealPos = MutableLiveData<Int>()
+    val selectedMealPos = MutableLiveData(1)
 
     val mealIcon: Int = R.drawable.ic_sun_moon
 
