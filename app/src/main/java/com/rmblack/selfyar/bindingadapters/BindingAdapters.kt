@@ -109,6 +109,7 @@ object SpinnerBindingAdapters {
             is DataState.Success -> {
                 isEnabled = true
                 setSpinnerAdapter(dataState.data, icon)
+                setSelectedItemPos(1) // Default value
             }
 
             is DataState.NotDefined -> {
