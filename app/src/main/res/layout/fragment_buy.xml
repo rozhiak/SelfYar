@@ -113,7 +113,7 @@
 
                 <com.facebook.shimmer.ShimmerFrameLayout
                     android:id="@+id/meal_shimmer"
-                    data_state="@{vm.selfNames}"
+                    data_state="@{vm.mealNames}"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     app:shimmer_base_color="?attr/colorPrimary"
