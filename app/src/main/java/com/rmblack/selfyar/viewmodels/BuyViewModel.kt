@@ -38,16 +38,9 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     val selfIcon: Int = R.drawable.ic_self
 
     // Meal properties
-    val mealNames = MutableLiveData<DataState<List<String>>>(
-        DataState.Success(
-            listOf(
-                "ناهار",
-                "شام"
-            )
-        )
-    )
+    val mealNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
 
-    val selectedMealPos = MutableLiveData(1)
+    val selectedMealPos = MutableLiveData<Int>()
 
     val mealIcon: Int = R.drawable.ic_sun_moon
 
@@ -61,13 +54,20 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     // Just for test
     init {
         viewModelScope.launch {
-            delay(5000)
+            delay(2500)
 
             selfNames.value =
                 DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
 
             foodNames.value =
                 DataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
+
+            mealNames.value = DataState.Success(
+                listOf(
+                    "ناهار",
+                    "شام"
+                )
+            )
 
             foodsOnBuy.value = DataState.Success(generateDummyFoodList(5))
         }
