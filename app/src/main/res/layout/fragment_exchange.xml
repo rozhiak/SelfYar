@@ -34,6 +34,18 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:strokeWidth="0dp" />
 
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{vm.selectedDay}"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/btn_right"
+                app:layout_constraintEnd_toStartOf="@id/btn_left"
+                app:layout_constraintStart_toEndOf="@id/btn_right"
+                app:layout_constraintTop_toTopOf="@id/btn_right" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_right"
                 style="@style/Widget.Material3.Button.IconButton.Outlined"
