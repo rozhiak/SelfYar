@@ -44,12 +44,18 @@ class ExchangeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
+        setUpRefreshLayout()
         setUpExchangeableFoodsRV()
+    }
+
+    private fun setUpRefreshLayout() {
+        binding.refreshLayout.setColorSchemeResources(R.color.winter_wizard)
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
     }
 
     private fun setUpExchangeableFoodsRV() {
         binding.rvExchangableFoods.layoutManager =
-            ProminentLayoutManager(requireContext(), 1f, 0.15f)
+            ProminentLayoutManager(requireContext(), 1f, 0.25f)
         val exchangeAdapter = ExchangeFoodAdapter()
         binding.rvExchangableFoods.adapter = exchangeAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
