@@ -81,7 +81,6 @@ object BindingAdapters {
         state.value?.let {
             when (it) {
                 is DataState.Loading -> {
-                    startShimmer()
                     showShimmer(true)
                 }
 

@@ -59,10 +59,14 @@ class ExchangeFragment : Fragment() {
                 is DataState.Success -> {
                     binding.rvExchangableFoods.visibility = View.VISIBLE
                     exchangeAdapter.submitList(dataState.data)
+                    binding.exchableFoodsShimmer.stopShimmer()
+                    binding.exchableFoodsShimmer.visibility = View.GONE
                 }
 
                 is DataState.Loading -> {
                     binding.rvExchangableFoods.visibility = View.GONE
+                    binding.exchableFoodsShimmer.visibility = View.VISIBLE
+                    binding.exchableFoodsShimmer.startShimmer()
                 }
 
                 is DataState.NotDefined -> {}
