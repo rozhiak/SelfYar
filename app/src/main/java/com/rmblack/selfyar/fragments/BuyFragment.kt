@@ -53,8 +53,8 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     }
 
     private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.winter_wizard)
-        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.green)
+        binding.refreshLayout.setColorSchemeResources(R.color.refreshing_color)
+        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
     }
 
     private fun setUpFoodsOnBuyRec() {
