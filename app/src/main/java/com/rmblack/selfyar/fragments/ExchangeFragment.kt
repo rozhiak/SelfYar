@@ -7,9 +7,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentExchangeBinding
+import com.rmblack.selfyar.recyclerviews.adapters.ExchangeFoodAdapter
+import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
+import com.rmblack.selfyar.viewmodels.data.DataState
 
 class ExchangeFragment : Fragment() {
 
@@ -39,6 +44,42 @@ class ExchangeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
+        setUpExchangeableFoodsRV()
+    }
+
+    private fun setUpExchangeableFoodsRV() {
+        binding.rvExchangableFoods.layoutManager =
+            ProminentLayoutManager(requireContext(), 1f, 0.15f)
+        val exchangeAdapter = ExchangeFoodAdapter()
+        binding.rvExchangableFoods.adapter = exchangeAdapter
+        LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
+
+        viewModel.exchangeableFoods.observe(viewLifecycleOwner) { dataState ->
+            when (dataState) {
+                is DataState.Success -> {
+                    binding.rvExchangableFoods.visibility = View.VISIBLE
+                    exchangeAdapter.submitList(dataState.data)
+                }
+
+                is DataState.Loading -> {
+                    binding.rvExchangableFoods.visibility = View.GONE
+                }
+
+                is DataState.NotDefined -> {}
+            }
+        }
+
+        disableRefreshOnScrolling()
+    }
+
+    private fun disableRefreshOnScrolling() {
+        binding.rvExchangableFoods.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                // State 1 is when recycler view is scrolling.
+                binding.refreshLayout.isEnabled = newState != 1
+            }
+        })
     }
 
     override fun onDestroy() {
