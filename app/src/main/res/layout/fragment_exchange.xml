@@ -121,6 +121,43 @@
 
             </androidx.cardview.widget.CardView>
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cv_food"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/spinner_background_color"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="8dp"
+                app:layout_constraintTop_toBottomOf="@id/cv_self">
+
+                <com.facebook.shimmer.ShimmerFrameLayout
+                    android:id="@+id/food_shimmer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    data_state="@{vm.foodNames}"
+                    app:shimmer_base_color="?attr/colorPrimary"
+                    app:shimmer_colored="true"
+                    app:shimmer_direction="right_to_left"
+                    app:shimmer_highlight_color="?attr/colorPrimary">
+
+                    <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/food_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        data="@{vm.foodNames}"
+                        icon="@{vm.foodIcon}"
+                        selected_item_pos="@={vm.selectedFoodPos}"
+                        android:background="@drawable/spinner_background"
+                        android:popupBackground="@drawable/spinner_background"
+                        android:spinnerMode="dropdown"
+                        android:tag="@string/food" />
+
+                </com.facebook.shimmer.ShimmerFrameLayout>
+
+            </androidx.cardview.widget.CardView>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

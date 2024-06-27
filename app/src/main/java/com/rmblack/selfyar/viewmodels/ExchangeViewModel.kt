@@ -30,6 +30,13 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val selfIcon: Int = R.drawable.ic_self
 
+    // Food properties
+    val foodNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
+
+    val selectedFoodPos = MutableLiveData<Int>()
+
+    val foodIcon: Int = R.drawable.ic_food
+
     fun onLeftBtnClicked() {
 
     }
@@ -47,6 +54,9 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
             selfNames.value =
                 DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
+
+            foodNames.value =
+                DataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
         }
     }
 
