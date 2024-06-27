@@ -76,11 +76,46 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_exchangable_foods"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="32dp"
+                android:layout_height="100dp"
                 android:clipToPadding="false"
                 android:padding="16dp"
-                app:layout_constraintTop_toBottomOf="@id/btn_right" />
+                android:paddingHorizontal="32dp"
+                app:layout_constraintTop_toBottomOf="@id/btn_right"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_exchangeable_food" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cv_self"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="8dp"
+                app:cardBackgroundColor="@color/spinner_background_color"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="8dp"
+                app:layout_constraintTop_toBottomOf="@id/rv_exchangable_foods">
+
+                <com.facebook.shimmer.ShimmerFrameLayout
+                    android:id="@+id/self_shimmer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:shimmer_base_color="?attr/colorPrimary"
+                    app:shimmer_colored="true"
+                    app:shimmer_direction="right_to_left"
+                    app:shimmer_highlight_color="?attr/colorPrimary">
+
+                    <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/self_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:background="@drawable/spinner_background"
+                        android:popupBackground="@drawable/spinner_background"
+                        android:spinnerMode="dropdown"
+                        android:tag="@string/self" />
+
+                </com.facebook.shimmer.ShimmerFrameLayout>
+
+            </androidx.cardview.widget.CardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
