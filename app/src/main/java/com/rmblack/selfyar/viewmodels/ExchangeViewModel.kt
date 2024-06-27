@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
@@ -22,6 +23,13 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val exchangeableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
+    // Self properties
+    val selfNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
+
+    val selectedSelfPos = MutableLiveData<Int>()
+
+    val selfIcon: Int = R.drawable.ic_self
+
     fun onLeftBtnClicked() {
 
     }
@@ -35,7 +43,10 @@ class ExchangeViewModel @Inject constructor(application: Application) :
     init {
         viewModelScope.launch {
             delay(3000)
-            exchangeableFoods.value = DataState.Success(generateDummyFoodList(5))
+            exchangeableFoods.value = DataState.Success(generateDummyFoodList(3))
+
+            selfNames.value =
+                DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
         }
     }
 
