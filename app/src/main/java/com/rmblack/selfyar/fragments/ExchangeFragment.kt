@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentExchangeBinding
 import com.rmblack.selfyar.recyclerviews.adapters.ExchangeFoodAdapter
@@ -46,6 +47,7 @@ class ExchangeFragment : Fragment() {
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
         setUpExchangeableFoodsRV()
+        bindProgressButton(binding.btnExchange)
     }
 
     private fun setUpRefreshLayout() {

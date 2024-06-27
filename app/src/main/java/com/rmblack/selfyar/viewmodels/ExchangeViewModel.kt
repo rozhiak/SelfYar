@@ -8,6 +8,7 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -19,9 +20,17 @@ import kotlin.random.Random
 class ExchangeViewModel @Inject constructor(application: Application) :
     AndroidViewModel(application) {
 
+    enum class ExchangeButtonText(val text: String) {
+        EXCHANGE("تعویض"),
+        LOADING("کمی صبر... ")
+    }
+
     val selectedDay = MutableLiveData("شنبه")
 
     val exchangeableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
+
+    val exchangeBtnState =
+        MutableLiveData<ButtonState>(ButtonState.Enabled(ExchangeButtonText.EXCHANGE.text))
 
     // Self properties
     val selfNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
@@ -45,8 +54,18 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     }
 
-    // Just for test
+    fun onExchangeBtnClicked() {
+        exchangeBtnState.value = ButtonState.Loading(ExchangeButtonText.LOADING.text)
 
+        // Delete this code
+        viewModelScope.launch {
+            delay(3000)
+            exchangeBtnState.value = ButtonState.Enabled(ExchangeButtonText.EXCHANGE.text)
+        }
+        //
+    }
+
+    // Just for test
     init {
         viewModelScope.launch {
             delay(3000)
