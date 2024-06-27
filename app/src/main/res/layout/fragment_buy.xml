@@ -94,7 +94,7 @@
                         android:background="@drawable/spinner_background"
                         android:popupBackground="@drawable/spinner_background"
                         android:spinnerMode="dropdown"
-                        android:tag="سلف" />
+                        android:tag="@string/self" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
 
@@ -131,7 +131,7 @@
                         android:background="@drawable/spinner_background"
                         android:popupBackground="@drawable/spinner_background"
                         android:spinnerMode="dropdown"
-                        android:tag="وعده" />
+                        android:tag="@string/meal" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
 
@@ -168,7 +168,7 @@
                         android:background="@drawable/spinner_background"
                         android:popupBackground="@drawable/spinner_background"
                         android:spinnerMode="dropdown"
-                        android:tag="غــذا" />
+                        android:tag="@string/food" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
 
