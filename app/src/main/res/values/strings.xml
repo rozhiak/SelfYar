@@ -9,4 +9,7 @@
     <string name="exchange">مبادله</string>
     <string name="sale">فروش</string>
     <string name="choose_one_item">یک گزینه را انتخاب کنید.</string>
+    <string name="self">سلف</string>
+    <string name="meal">وعده</string>
+    <string name="food">غــذا</string>
 </resources>
