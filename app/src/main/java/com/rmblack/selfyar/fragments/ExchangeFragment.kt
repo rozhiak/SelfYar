@@ -70,7 +70,7 @@ class ExchangeFragment : Fragment() {
                 }
 
                 is DataState.Loading -> {
-                    binding.rvExchangableFoods.visibility = View.GONE
+                    binding.rvExchangableFoods.visibility = View.INVISIBLE
                     binding.exchableFoodsShimmer.visibility = View.VISIBLE
                     binding.exchableFoodsShimmer.startShimmer()
                 }
