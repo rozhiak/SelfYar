@@ -15,6 +15,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.models.ExchangingFoodsStatus
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.spinner.SpinnerAdapter
@@ -42,6 +43,16 @@ object BindingAdapters {
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
             FoodStatus.SOLD -> "فروخته\nشد"
             FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
+        }
+        text = statusString
+    }
+
+    @BindingAdapter("exchanging_foods_status")
+    @JvmStatic
+    fun MaterialTextView.setExchangingFoodsStatus(status: ExchangingFoodsStatus) {
+        val statusString = when (status) {
+            ExchangingFoodsStatus.ON_EXCHANGE -> "در حال\nمبادله"
+            ExchangingFoodsStatus.EXCHANGED -> "مبادله\nشد"
         }
         text = statusString
     }
