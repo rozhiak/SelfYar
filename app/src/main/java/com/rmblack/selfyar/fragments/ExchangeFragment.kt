@@ -2,22 +2,29 @@ package com.rmblack.selfyar.fragments
 
 import androidx.fragment.app.viewModels
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentExchangeBinding
+import com.rmblack.selfyar.models.OnExchangeFoods
 import com.rmblack.selfyar.recyclerviews.adapters.ExchangeFoodAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
+import dagger.hilt.android.AndroidEntryPoint
 
-class ExchangeFragment : Fragment() {
+@AndroidEntryPoint
+class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
 
     private val viewModel: ExchangeViewModel by viewModels()
 
@@ -48,6 +55,7 @@ class ExchangeFragment : Fragment() {
         setUpRefreshLayout()
         setUpExchangeableFoodsRV()
         bindProgressButton(binding.btnExchange)
+        setUpOnExchangeFoodsRec()
     }
 
     private fun setUpRefreshLayout() {
@@ -94,8 +102,42 @@ class ExchangeFragment : Fragment() {
         })
     }
 
+    private fun setUpOnExchangeFoodsRec() {
+        binding.rvOnExchangeFoods.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val onExchangeAdapter = OnExchangeFoodsAdapter(this)
+        binding.rvOnExchangeFoods.adapter = onExchangeAdapter
+
+        viewModel.onExchangeFoods.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is DataState.Success -> {
+                    // TODO hide shimmer
+                    binding.rvOnExchangeFoods.visibility = View.VISIBLE
+                    onExchangeAdapter.submitList(state.data)
+                }
+
+                is DataState.Loading -> {
+                    // TODO show shimmer
+                    binding.rvOnExchangeFoods.visibility = View.GONE
+                }
+
+                is DataState.NotDefined -> {}
+            }
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
     }
+
+    override fun onClick(onExchangeFoods: OnExchangeFoods) {
+        // For test
+        Log.e(
+            "ExchangeFragment",
+            onExchangeFoods.firstFoodName + " " + onExchangeFoods.secondFoodName
+        )
+        //
+    }
+
 }

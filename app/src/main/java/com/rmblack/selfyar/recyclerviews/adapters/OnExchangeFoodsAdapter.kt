@@ -15,7 +15,9 @@ class OnExchangeFoodsVH(
 
     fun bind(onExchangeFoods: OnExchangeFoods) {
         binding.oefs = onExchangeFoods
-        binding.itemClickListener = onExchangeFoodsItemClickCallBack
+        binding.cvRoot.setOnClickListener {
+            onExchangeFoodsItemClickCallBack.onClick(onExchangeFoods)
+        }
     }
 
 }
@@ -34,5 +36,5 @@ class OnExchangeFoodsAdapter(private val onExchangeFoodsItemClickCallBack: OnExc
 }
 
 interface OnExchangeFoodsItemClickCallBack {
-    fun onClick()
+    fun onClick(onExchangeFoods: OnExchangeFoods)
 }

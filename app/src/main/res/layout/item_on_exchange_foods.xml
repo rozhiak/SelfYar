@@ -7,18 +7,14 @@
         <variable
             name="oefs"
             type="com.rmblack.selfyar.models.OnExchangeFoods" />
-
-        <variable
-            name="itemClickListener"
-            type="com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack" />
     </data>
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cv_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginVertical="8dp"
-        android:onClick="@{() -> itemClickListener.onClick()}"
         app:cardCornerRadius="8dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout

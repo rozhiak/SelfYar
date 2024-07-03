@@ -8,6 +8,8 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.models.OnExchangeFoods
+import com.rmblack.selfyar.models.OnExchangeFoodsStatus
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,7 +29,8 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val exchangeableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
+    val exchangeableFoods =
+        MutableLiveData<DataState<List<Food>>>(DataState.Loading()) // For recycler view
 
     val exchangeBtnState =
         MutableLiveData<ButtonState>(ButtonState.Enabled(ExchangeButtonText.EXCHANGE.text))
@@ -39,12 +42,14 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val selfIcon: Int = R.drawable.ic_self
 
-    // Food properties
+    // Exchangeable Foods properties (For spinner)
     val foodNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
 
     val selectedFoodPos = MutableLiveData<Int>()
 
     val foodIcon: Int = R.drawable.ic_food
+
+    val onExchangeFoods = MutableLiveData<DataState<List<OnExchangeFoods>>>(DataState.Loading())
 
     fun onLeftBtnClicked() {
 
@@ -76,6 +81,9 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
             foodNames.value =
                 DataState.Success(listOf("چلو ماهیچه", "خوراک گردن", "دنده کبابی"))
+
+            onExchangeFoods.value =
+                DataState.Success(generateDummyOnExchangeFoodsList(5))
         }
     }
 
@@ -92,6 +100,32 @@ class ExchangeViewModel @Inject constructor(application: Application) :
         }
 
         return dummyFoodList
+    }
+
+    private fun generateDummyOnExchangeFoodsList(size: Int): List<OnExchangeFoods> {
+        val dummyOnExchangeFoodsList = mutableListOf<OnExchangeFoods>()
+
+        for (i in 0 until size) {
+            val firstFoodName = "Food ${i * 2 + 1}"
+            val secondFoodName = "Food ${i * 2 + 2}"
+            val firstSelfName = "Self Name ${i * 2 + 1}"
+            val secondSelfName = "Self Name ${i * 2 + 2}"
+            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
+            val status = if (Random.nextBoolean()) OnExchangeFoodsStatus.ON_EXCHANGE else OnExchangeFoodsStatus.EXCHANGED
+
+            val onExchangeFood = OnExchangeFoods(
+                firstFoodName = firstFoodName,
+                secondFoodName = secondFoodName,
+                firstSelfName = firstSelfName,
+                secondSelfName = secondSelfName,
+                status = status,
+                meal = meal
+            )
+
+            dummyOnExchangeFoodsList.add(onExchangeFood)
+        }
+
+        return dummyOnExchangeFoodsList
     }
     //
 
