@@ -5,8 +5,8 @@
     <data>
 
         <variable
-            name="ef"
-            type="com.rmblack.selfyar.models.ExchangingFoods" />
+            name="oefs"
+            type="com.rmblack.selfyar.models.OnExchangeFoods" />
     </data>
 
     <androidx.cardview.widget.CardView
@@ -38,7 +38,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/irsans"
-                android:text="@{ef.firstFoodName}"
+                android:text="@{oefs.firstFoodName}"
                 android:textColor="?attr/colorOnSecondary"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -53,7 +53,7 @@
                 android:layout_marginBottom="16dp"
                 android:fontFamily="@font/irsans"
                 android:lineSpacingExtra="4dp"
-                android:text="@{ef.firstSelfName}"
+                android:text="@{oefs.firstSelfName}"
                 android:textAlignment="center"
                 android:textColor="@color/item_self_name_color"
                 android:textSize="11sp"
@@ -80,7 +80,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/irsans"
-                android:text="@{ef.secondFoodName}"
+                android:text="@{oefs.secondFoodName}"
                 android:textColor="?attr/colorOnSecondary"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -95,7 +95,7 @@
                 android:layout_marginBottom="16dp"
                 android:fontFamily="@font/irsans"
                 android:lineSpacingExtra="4dp"
-                android:text="@{ef.firstSelfName}"
+                android:text="@{oefs.firstSelfName}"
                 android:textAlignment="center"
                 android:textColor="@color/item_self_name_color"
                 android:textSize="11sp"
@@ -106,7 +106,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_food_state"
-                exchanging_foods_status="@{ef.status}"
+                exchanging_foods_status="@{oefs.status}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
@@ -122,7 +122,7 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_meal"
-                meal="@{ef.meal}"
+                meal="@{oefs.meal}"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:layout_marginEnd="16dp"
