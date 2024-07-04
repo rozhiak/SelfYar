@@ -43,6 +43,7 @@
             app:drawerLayoutCornerSize="0dp"
             app:itemBackground="@drawable/drawer_item_background_selector"
             app:itemIconTint="?attr/colorPrimary"
+            app:itemTextAppearance="@style/DrawerItemTextStyle"
             app:itemTextColor="?attr/colorPrimary"
             app:menu="@menu/main_navigation_menu" />
         <!-- TODO make icon and text selector -->
