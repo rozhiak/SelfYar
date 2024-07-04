@@ -15,13 +15,13 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginVertical="8dp"
+        android:layoutDirection="rtl"
         app:cardCornerRadius="8dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="?attr/colorSecondary"
-            android:layoutDirection="rtl">
+            android:background="?attr/colorSecondary">
 
             <View
                 android:id="@+id/view_rect"
