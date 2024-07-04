@@ -111,13 +111,15 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         viewModel.onExchangeFoods.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is DataState.Success -> {
-                    // TODO hide shimmer
+                    binding.shimmerOnExchangeFoods.visibility = View.INVISIBLE
+                    binding.shimmerOnExchangeFoods.hideShimmer()
                     binding.rvOnExchangeFoods.visibility = View.VISIBLE
                     onExchangeAdapter.submitList(state.data)
                 }
 
                 is DataState.Loading -> {
-                    // TODO show shimmer
+                    binding.shimmerOnExchangeFoods.visibility = View.VISIBLE
+                    binding.shimmerOnExchangeFoods.showShimmer(true)
                     binding.rvOnExchangeFoods.visibility = View.GONE
                 }
 

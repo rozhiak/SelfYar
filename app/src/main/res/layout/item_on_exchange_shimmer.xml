@@ -120,7 +120,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_food_state"
-                android:layout_width="60dp"
+                android:layout_width="50dp"
                 android:layout_height="wrap_content"
                 android:background="@color/shimmer_color"
                 android:minLines="2"
