@@ -42,7 +42,10 @@
             android:backgroundTint="@color/navigation_view_color"
             app:drawerLayoutCornerSize="0dp"
             app:itemBackground="@drawable/drawer_item_background_selector"
-            app:menu="@menu/main_navigation_menu" />
+            app:menu="@menu/main_navigation_menu"
+            app:itemTextColor="?attr/colorPrimary"
+            app:itemIconTint="?attr/colorPrimary"/>
+            <!-- TODO make icon and text selector -->
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
