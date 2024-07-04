@@ -37,15 +37,15 @@
             android:id="@+id/navigation_view"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:padding="8dp"
             android:layout_gravity="start"
             android:backgroundTint="@color/navigation_view_color"
+            android:padding="8dp"
             app:drawerLayoutCornerSize="0dp"
             app:itemBackground="@drawable/drawer_item_background_selector"
-            app:menu="@menu/main_navigation_menu"
+            app:itemIconTint="?attr/colorPrimary"
             app:itemTextColor="?attr/colorPrimary"
-            app:itemIconTint="?attr/colorPrimary"/>
-            <!-- TODO make icon and text selector -->
+            app:menu="@menu/main_navigation_menu" />
+        <!-- TODO make icon and text selector -->
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
