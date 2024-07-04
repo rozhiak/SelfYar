@@ -37,9 +37,11 @@
             android:id="@+id/navigation_view"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
+            android:padding="8dp"
             android:layout_gravity="start"
             android:backgroundTint="@color/navigation_view_color"
             app:drawerLayoutCornerSize="0dp"
+            app:itemBackground="@drawable/drawer_item_background_selector"
             app:menu="@menu/main_navigation_menu" />
 
     </androidx.drawerlayout.widget.DrawerLayout>
