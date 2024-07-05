@@ -72,20 +72,7 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
             foodsOnBuy.value = DataState.Success(generateDummyFoodList(5))
         }
     }
-    //
 
-    fun onBuyBtnClicked() {
-        buyBtnState.value = ButtonState.Loading(BuyButtonText.LOADING.text)
-
-        // Delete this code
-        viewModelScope.launch {
-            delay(3000)
-            buyBtnState.value = ButtonState.Enabled(BuyButtonText.BUY.text)
-        }
-        //
-    }
-
-    // Just for test
     private fun generateDummyFoodList(size: Int): List<Food> {
         val dummyFoodList = mutableListOf<Food>()
 

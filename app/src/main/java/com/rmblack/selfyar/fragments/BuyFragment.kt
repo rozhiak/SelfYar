@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
@@ -15,8 +16,11 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
 import com.rmblack.selfyar.viewmodels.BuyViewModel
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class BuyFragment : Fragment(), OnBuyFoodClickCallback {
@@ -48,10 +52,10 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
-        bindProgressButton(binding.btnBuy)
         setUpFoodsOnBuyRec()
         setUpRightBtn()
         setUpLeftBtn()
+        setUpBuyBtn()
     }
 
     private fun setUpRefreshLayout() {
@@ -92,6 +96,23 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
 
     private fun setUpLeftBtn() {
         // TODO Change selected current day to previous day
+    }
+
+    private fun setUpBuyBtn() {
+        bindProgressButton(binding.btnBuy)
+
+        binding.btnBuy.setOnClickListener {
+            viewModel.buyBtnState.value = ButtonState.Loading(BuyViewModel.BuyButtonText.LOADING.text)
+
+            // TODO perform buy process.
+
+            // Delete this code
+            lifecycleScope.launch {
+                delay(3000)
+                viewModel.buyBtnState.value = ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
+            }
+            //
+        }
     }
 
     override fun onDestroyView() {
