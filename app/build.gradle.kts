@@ -73,7 +73,7 @@ dependencies {
     // Press button
     implementation(libs.pressButton)
 
-    //Shimmer
+    // Shimmer
     implementation(libs.shimmer)
 
 }
