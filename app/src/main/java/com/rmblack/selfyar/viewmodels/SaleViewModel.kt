@@ -30,10 +30,6 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
 
     val isRefreshing = MutableLiveData(false)
 
-    fun onRefreshSwiped() {
-
-    }
-
     private fun fetchData() {
         // Just for test
         viewModelScope.launch {
@@ -42,14 +38,6 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
             salableFoods.value = DataState.Success(generateDummyFoodList(5))
         }
         //
-    }
-
-    fun onRightBtnClicked() {
-
-    }
-
-    fun onLeftBtnClicked() {
-
     }
 
     // Just for tests

@@ -52,11 +52,17 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         setUpRefreshLayout()
         setUpSalableFoodRec()
         setUpFoodsOnSaleRec()
+        setUpRightBtn()
+        setUpLeftBtn()
     }
 
     private fun setUpRefreshLayout() {
         binding.refreshLayout.setColorSchemeResources(R.color.refreshing_color)
         binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
+
+        binding.refreshLayout.setOnRefreshListener {
+            // TODO fetch and refresh data
+        }
     }
 
     private fun setUpSalableFoodRec() {
@@ -122,6 +128,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                 is DataState.NotDefined -> {}
             }
         }
+    }
+
+    private fun setUpRightBtn() {
+        // TODO change current day to next day
+    }
+
+    private fun setUpLeftBtn() {
+        // TODO change current day to previous day
     }
 
     override fun onDestroyView() {

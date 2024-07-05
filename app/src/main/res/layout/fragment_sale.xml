@@ -12,11 +12,10 @@
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh_layout"
-        is_refreshing="@{vm.isRefreshing()}"
+        is_refreshing="@{vm.isRefreshing}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
-        app:onRefreshListener="@{() -> vm.onRefreshSwiped()}"
         tools:context=".fragments.SaleFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -29,7 +28,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                android:onClick="@{() -> vm.onLeftBtnClicked()}"
                 android:padding="12dp"
                 android:rotation="180"
                 app:cornerRadius="16dp"
@@ -44,7 +42,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                android:onClick="@{() -> vm.onRightBtnClicked()}"
                 android:padding="12dp"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/ic_arrow"
