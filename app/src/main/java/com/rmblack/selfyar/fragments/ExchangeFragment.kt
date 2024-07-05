@@ -58,7 +58,6 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
         setUpExchangeableFoodsRV()
-        bindProgressButton(binding.btnExchange)
         setUpOnExchangeFoodsRec()
         setUpRightBtn()
         setUpLeftBtn()
@@ -68,6 +67,10 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
     private fun setUpRefreshLayout() {
         binding.refreshLayout.setColorSchemeResources(R.color.refreshing_color)
         binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
+
+        binding.refreshLayout.setOnRefreshListener {
+            // TODO fetch and refresh data.
+        }
     }
 
     private fun setUpExchangeableFoodsRV() {
@@ -148,6 +151,8 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
     }
 
     private fun setUpExchangeBtn() {
+        bindProgressButton(binding.btnExchange)
+
         binding.btnExchange.setOnClickListener {
             viewModel.exchangeBtnState.value =
                 ButtonState.Loading(ExchangeViewModel.ExchangeButtonText.LOADING.text)
