@@ -91,11 +91,15 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     }
 
     private fun setUpRightBtn() {
-        // TODO Change selected current day to next day
+        binding.btnRight.setOnClickListener {
+            // TODO Change selected current day to next day
+        }
     }
 
     private fun setUpLeftBtn() {
-        // TODO Change selected current day to previous day
+        binding.btnLeft.setOnClickListener {
+            // TODO Change selected current day to previous day
+        }
     }
 
     private fun setUpBuyBtn() {

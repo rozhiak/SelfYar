@@ -131,11 +131,15 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     }
 
     private fun setUpRightBtn() {
-        // TODO change current day to next day
+        binding.btnRight.setOnClickListener {
+            // TODO change current day to next day
+        }
     }
 
     private fun setUpLeftBtn() {
-        // TODO change current day to previous day
+        binding.btnLeft.setOnClickListener {
+            // TODO change current day to previous day
+        }
     }
 
     override fun onDestroyView() {
