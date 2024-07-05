@@ -74,18 +74,6 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
     }
     //
 
-    fun onRefreshSwiped() {
-
-    }
-
-    fun onRightBtnClicked() {
-
-    }
-
-    fun onLeftBtnClicked() {
-
-    }
-
     fun onBuyBtnClicked() {
         buyBtnState.value = ButtonState.Loading(BuyButtonText.LOADING.text)
 

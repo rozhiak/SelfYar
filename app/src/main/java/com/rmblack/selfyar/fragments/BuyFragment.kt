@@ -50,11 +50,16 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         setUpRefreshLayout()
         bindProgressButton(binding.btnBuy)
         setUpFoodsOnBuyRec()
+        setUpRightBtn()
+        setUpLeftBtn()
     }
 
     private fun setUpRefreshLayout() {
         binding.refreshLayout.setColorSchemeResources(R.color.refreshing_color)
         binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
+        binding.refreshLayout.setOnRefreshListener {
+            // TODO fetch and refresh data
+        }
     }
 
     private fun setUpFoodsOnBuyRec() {
@@ -79,6 +84,14 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
                 is DataState.NotDefined -> {}
             }
         }
+    }
+
+    private fun setUpRightBtn() {
+        // TODO Change selected current day to next day
+    }
+
+    private fun setUpLeftBtn() {
+        // TODO Change selected current day to previous day
     }
 
     override fun onDestroyView() {
