@@ -76,6 +76,9 @@ dependencies {
     // Shimmer
     implementation(libs.shimmer)
 
+    // Retrofit
+    implementation(libs.retrofit)
+
 }
 
 kapt {
