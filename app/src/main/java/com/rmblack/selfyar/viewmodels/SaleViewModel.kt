@@ -28,8 +28,6 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
 
     val foodsOnSale = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
-    val isRefreshing = MutableLiveData(false)
-
     private fun fetchData() {
         // Just for test
         viewModelScope.launch {

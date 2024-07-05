@@ -57,12 +57,6 @@ object BindingAdapters {
         text = statusString
     }
 
-    @BindingAdapter("is_refreshing")
-    @JvmStatic
-    fun SwipeRefreshLayout.setRefreshingState(isRefreshing: Boolean) {
-        this.isRefreshing = isRefreshing
-    }
-
     @BindingAdapter("btn_state")
     @JvmStatic
     fun MaterialButton.setBtnState(state: ButtonState) {
