@@ -51,25 +51,6 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val onExchangeFoods = MutableLiveData<DataState<List<OnExchangeFoods>>>(DataState.Loading())
 
-    fun onLeftBtnClicked() {
-
-    }
-
-    fun onRightBtnClicked() {
-
-    }
-
-    fun onExchangeBtnClicked() {
-        exchangeBtnState.value = ButtonState.Loading(ExchangeButtonText.LOADING.text)
-
-        // Delete this code
-        viewModelScope.launch {
-            delay(3000)
-            exchangeBtnState.value = ButtonState.Enabled(ExchangeButtonText.EXCHANGE.text)
-        }
-        //
-    }
-
     // Just for test
     init {
         viewModelScope.launch {
@@ -111,7 +92,8 @@ class ExchangeViewModel @Inject constructor(application: Application) :
             val firstSelfName = "Self Name ${i * 2 + 1}"
             val secondSelfName = "Self Name ${i * 2 + 2}"
             val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = if (Random.nextBoolean()) OnExchangeFoodsStatus.ON_EXCHANGE else OnExchangeFoodsStatus.EXCHANGED
+            val status =
+                if (Random.nextBoolean()) OnExchangeFoodsStatus.ON_EXCHANGE else OnExchangeFoodsStatus.EXCHANGED
 
             val onExchangeFood = OnExchangeFoods(
                 firstFoodName = firstFoodName,

@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -20,8 +21,11 @@ import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
@@ -56,6 +60,9 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         setUpExchangeableFoodsRV()
         bindProgressButton(binding.btnExchange)
         setUpOnExchangeFoodsRec()
+        setUpRightBtn()
+        setUpLeftBtn()
+        setUpExchangeBtn()
     }
 
     private fun setUpRefreshLayout() {
@@ -125,6 +132,35 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
 
                 is DataState.NotDefined -> {}
             }
+        }
+    }
+
+    private fun setUpRightBtn() {
+        binding.btnRight.setOnClickListener {
+            // TODO change current day to next day
+        }
+    }
+
+    private fun setUpLeftBtn() {
+        binding.btnLeft.setOnClickListener {
+            // TODO change current day to previous day
+        }
+    }
+
+    private fun setUpExchangeBtn() {
+        binding.btnExchange.setOnClickListener {
+            viewModel.exchangeBtnState.value =
+                ButtonState.Loading(ExchangeViewModel.ExchangeButtonText.LOADING.text)
+
+            // TODO perform exchange process.
+
+            // Delete this code
+            lifecycleScope.launch {
+                delay(3000)
+                viewModel.exchangeBtnState.value =
+                    ButtonState.Enabled(ExchangeViewModel.ExchangeButtonText.EXCHANGE.text)
+            }
+            //
         }
     }
 
