@@ -43,6 +43,7 @@ swipeRefreshLayout = { group = "androidx.swiperefreshlayout", name = "swiperefre
 pressButton = { group = "com.github.razir.progressbutton", name = "progressbutton", version.ref = "pressButton" }
 shimmer = { group = "com.facebook.shimmer", name = "shimmer", version.ref = "shimmer" }
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-converter = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
