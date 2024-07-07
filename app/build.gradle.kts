@@ -79,6 +79,8 @@ dependencies {
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter)
+    implementation(libs.okhttp.logging.interpreter)
+    implementation(libs.retrofit.converter.scalers)
 }
 
 kapt {
