@@ -38,6 +38,7 @@ object NetworkModule {
         gsonConverterFactory: GsonConverterFactory
     ): Retrofit {
         return Retrofit.Builder()
+                // .baseUrl(Constants.BASE_URL) // TODO add BASE_URL to Constants.kt
             .addConverterFactory(gsonConverterFactory)
             .client(okHttpClient)
             .build()
