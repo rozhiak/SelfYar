@@ -7,7 +7,7 @@ sealed class ApiCallResult<T>(
 
     class Success<T>(data: T) : ApiCallResult<T>(data)
 
-    class Error<T>(msg: String, data: T?) : ApiCallResult<T>(data, msg)
+    class Error<T>(msg: String, data: T? = null) : ApiCallResult<T>(data, msg)
 
     class Loading<T> : ApiCallResult<T>()
 
