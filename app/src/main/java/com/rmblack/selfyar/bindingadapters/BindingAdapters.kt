@@ -3,6 +3,7 @@ package com.rmblack.selfyar.bindingadapters
 import android.view.View
 import android.widget.AdapterView
 import androidx.appcompat.widget.AppCompatSpinner
+import androidx.core.text.isDigitsOnly
 import androidx.databinding.BindingAdapter
 import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
@@ -18,6 +19,7 @@ import com.rmblack.selfyar.models.OnExchangeFoodsStatus
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.spinner.SpinnerAdapter
+import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
@@ -95,6 +97,16 @@ object BindingAdapters {
 
                 is DataState.NotDefined -> {}
             }
+        }
+    }
+
+    @BindingAdapter("persian_num_text")
+    @JvmStatic
+    fun MaterialTextView.setPersianNum(numInString: String) {
+        text = if (numInString.isDigitsOnly()) {
+            PersianNum.convert(numInString)
+        } else {
+            numInString
         }
     }
 
