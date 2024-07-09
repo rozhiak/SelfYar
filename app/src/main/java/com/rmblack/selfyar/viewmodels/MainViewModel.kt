@@ -13,13 +13,15 @@ import javax.inject.Inject
 class MainViewModel @Inject constructor(application: Application) :
     AndroidViewModel(application) {
 
-    val tokenNumbers = MutableLiveData("--")
+    val tokenNumbers = MutableLiveData("----")
 
+    // just for test
     init {
         viewModelScope.launch {
             delay(2000)
             tokenNumbers.value = "15"
         }
     }
+    //
 
 }
