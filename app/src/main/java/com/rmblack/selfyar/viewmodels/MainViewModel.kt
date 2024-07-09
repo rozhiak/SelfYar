@@ -1,0 +1,25 @@
+package com.rmblack.selfyar.viewmodels
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class MainViewModel @Inject constructor(application: Application) :
+    AndroidViewModel(application) {
+
+    val tokenNumbers = MutableLiveData("--")
+
+    init {
+        viewModelScope.launch {
+            delay(2000)
+            tokenNumbers.value = "15"
+        }
+    }
+
+}
