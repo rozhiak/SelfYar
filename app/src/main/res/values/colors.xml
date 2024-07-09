@@ -21,5 +21,6 @@
     <color name="refreshing_background">@color/green</color>
     <color name="refreshing_color">@color/winter_wizard</color>
     <color name="drawer_item_back_color">@color/midnight_blue</color>
+    <color name="num_of_tokens_color">@color/black</color>
 
 </resources>

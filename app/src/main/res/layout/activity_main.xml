@@ -41,12 +41,12 @@
             android:backgroundTint="@color/navigation_view_color"
             android:padding="8dp"
             app:drawerLayoutCornerSize="0dp"
+            app:headerLayout="@layout/drawer_header"
             app:itemBackground="@drawable/drawer_item_background_selector"
             app:itemIconTint="?attr/colorPrimary"
             app:itemTextAppearance="@style/DrawerItemTextStyle"
             app:itemTextColor="?attr/colorPrimary"
             app:menu="@menu/main_navigation_menu" />
-        <!-- TODO make icon and text selector -->
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
