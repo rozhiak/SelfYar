@@ -15,6 +15,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityMainBinding
+import com.rmblack.selfyar.databinding.DrawerHeaderBinding
 import com.rmblack.selfyar.viewmodels.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -31,11 +32,25 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
+        binding.lifecycleOwner = this
 
+        setUpDrawerHeader()
         setUpNavigation()
         setUpToolbar()
         setUpOnBackPressed()
         setUpDrawerLayout()
+    }
+
+    private fun setUpDrawerHeader() {
+        val headerBinding: DrawerHeaderBinding = DataBindingUtil.inflate(
+            layoutInflater,
+            R.layout.drawer_header,
+            null,
+            false
+        )
+        headerBinding.vm = viewModel
+        headerBinding.lifecycleOwner = this
+        binding.navigationView.addHeaderView(headerBinding.root)
     }
 
     private fun setUpNavigation() {
