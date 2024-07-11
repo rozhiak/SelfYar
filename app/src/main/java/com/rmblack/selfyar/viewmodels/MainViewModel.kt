@@ -15,11 +15,14 @@ class MainViewModel @Inject constructor(application: Application) :
 
     val tokenNumbers = MutableLiveData("----")
 
+    val username = MutableLiveData("---- ----")
+
     // just for test
     init {
         viewModelScope.launch {
-            delay(2000)
+            delay(4000)
             tokenNumbers.value = "15"
+            username.value = "امیرحسین صیفوری"
         }
     }
     //
