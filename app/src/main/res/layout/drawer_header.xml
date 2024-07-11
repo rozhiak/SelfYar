@@ -12,19 +12,44 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layoutDirection="rtl">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/iv_profile"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="50dp"
+            android:tint="?attr/colorPrimary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_profile_circled" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/irsans"
+            android:text="@{vm.username}"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/iv_profile"
+            app:layout_constraintStart_toEndOf="@id/iv_profile"
+            app:layout_constraintTop_toTopOf="@id/iv_profile" />
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/iv_token"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:layout_marginVertical="40dp"
-            android:layout_marginEnd="32dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="80dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/iv_profile"
+            app:layout_constraintStart_toStartOf="@id/iv_profile"
+            app:layout_constraintTop_toBottomOf="@id/iv_profile"
             app:srcCompat="@drawable/ic_token"
             app:tint="?attr/colorPrimary" />
 
@@ -33,7 +58,7 @@
             persian_num_text="@{vm.tokenNumbers}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="6dp"
             android:fontFamily="@font/irsans"
             android:textColor="?attr/colorPrimary"
@@ -42,6 +67,20 @@
             app:layout_constraintBottom_toBottomOf="@id/iv_token"
             app:layout_constraintStart_toEndOf="@id/iv_token"
             app:layout_constraintTop_toTopOf="@id/iv_token" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/irsans"
+            android:text="@string/token"
+            android:textColor="?attr/colorSecondary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:fontFamily="@font/irsans"
+            app:layout_constraintBottom_toBottomOf="@id/tv_token_num"
+            app:layout_constraintStart_toEndOf="@id/tv_token_num"
+            app:layout_constraintTop_toTopOf="@id/tv_token_num" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
