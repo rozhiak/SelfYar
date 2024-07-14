@@ -3,8 +3,10 @@ package com.rmblack.selfyar.activities
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.rmblack.selfyar.R
 
 class LoginActivity : AppCompatActivity() {
@@ -17,5 +19,12 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        setUpNavigationBarColor()
+    }
+
+    private fun setUpNavigationBarColor() {
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.login_navigation_bar_color)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars =
+            true
     }
 }

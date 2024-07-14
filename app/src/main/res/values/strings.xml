@@ -14,4 +14,6 @@
     <string name="food">غــذا</string>
     <string name="token">توکن</string>
     <string name="exit">خروج</string>
+    <string name="self_yar_login_page">ســلف یـار</string>
+    <string name="login_hint">لطفا با وارد کردن اطلاعات سماد خود وارد شوید.</string>
 </resources>
