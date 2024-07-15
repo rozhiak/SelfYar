@@ -19,7 +19,13 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        setUpStatusBarColor()
         setUpNavigationBarColor()
+    }
+
+    private fun setUpStatusBarColor() {
+        window.statusBarColor = ContextCompat.getColor(this, R.color.login_status_bar_color)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
     }
 
     private fun setUpNavigationBarColor() {
