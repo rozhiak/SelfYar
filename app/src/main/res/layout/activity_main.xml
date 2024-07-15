@@ -45,6 +45,7 @@
             app:itemIconTint="?attr/colorPrimary"
             app:itemTextAppearance="@style/DrawerItemTextStyle"
             app:itemTextColor="?attr/colorPrimary"
+            android:theme="@style/NavigationItemNoRipple"
             app:menu="@menu/main_navigation_menu">
 
             <com.google.android.material.button.MaterialButton

@@ -4,4 +4,8 @@
     <style name="DrawerItemTextStyle" parent="android:Widget.TextView">
         <item name="android:fontFamily">@font/irsans</item>
     </style>
+
+    <style name="NavigationItemNoRipple">
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+    </style>
 </resources>
