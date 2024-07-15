@@ -26,5 +26,8 @@
     <color name="login_status_bar_color">@color/green</color>
     <color name="main_navigation_bar_color">@color/green</color>
     <color name="main_status_bar_color">@color/winter_wizard</color>
+    <color name="et_background_color">@color/wight_winter</color>
+    <color name="et_text_color">@color/light_black</color>
+    <color name="et_hint_color">@color/dark_grey</color>
 
 </resources>
