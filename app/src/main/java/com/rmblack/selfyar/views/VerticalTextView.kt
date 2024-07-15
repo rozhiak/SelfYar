@@ -6,7 +6,6 @@ import android.graphics.Rect
 import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
 
-
 class VerticalTextView : AppCompatTextView {
     private var _width = 0
     private var _height = 0
@@ -24,7 +23,6 @@ class VerticalTextView : AppCompatTextView {
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-        // vise versa
         _height = measuredWidth
         _width = measuredHeight
         setMeasuredDimension(_width, _height)
