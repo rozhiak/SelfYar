@@ -7,7 +7,9 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
 import androidx.navigation.NavController
@@ -34,11 +36,22 @@ class MainActivity : AppCompatActivity() {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
         binding.lifecycleOwner = this
 
+        setUpStatusBarColor()
+        setUpNavigationBarColor()
         setUpDrawerHeader()
         setUpNavigation()
         setUpToolbar()
         setUpOnBackPressed()
         setUpDrawerLayout()
+    }
+
+    private fun setUpStatusBarColor() {
+        window.statusBarColor = ContextCompat.getColor(this, R.color.main_status_bar_color)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+    }
+
+    private fun setUpNavigationBarColor() {
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.main_navigation_bar_color)
     }
 
     private fun setUpDrawerHeader() {
