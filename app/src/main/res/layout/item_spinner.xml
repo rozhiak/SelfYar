@@ -25,13 +25,12 @@
 
     </androidx.cardview.widget.CardView>
 
-    <androidx.appcompat.widget.AppCompatTextView
+    <com.rmblack.selfyar.views.VerticalTextView
         android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="-4dp"
+        android:layout_marginStart="4dp"
         android:fontFamily="@font/irsans"
-        android:rotation="-90"
         android:textColor="?attr/colorPrimary"
         android:textSize="11sp"
         android:textStyle="bold"
