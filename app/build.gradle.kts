@@ -81,6 +81,9 @@ dependencies {
     implementation(libs.retrofit.converter)
     implementation(libs.okhttp.logging.interpreter)
     implementation(libs.retrofit.converter.scalers)
+
+    // Blur View
+    implementation(libs.blurview)
 }
 
 kapt {
