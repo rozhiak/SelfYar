@@ -22,6 +22,8 @@ class LoginViewModel @Inject constructor(application: Application) : AndroidView
     val universityIcon: Int = R.drawable.ic_university
     // End of university spinner properties
 
+    val username = MutableLiveData<String>()
+
     // just for test
     init {
         viewModelScope.launch {

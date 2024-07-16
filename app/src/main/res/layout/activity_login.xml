@@ -120,6 +120,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/et_background_color"
+                        android:text="@={vm.username}"
                         android:drawableStart="@drawable/ic_profile"
                         android:drawablePadding="16dp"
                         android:drawableTint="?attr/colorPrimary"
