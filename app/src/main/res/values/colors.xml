@@ -31,8 +31,6 @@
     <color name="et_background_color">@color/wight_winter</color>
     <color name="et_text_color">@color/light_black</color>
     <color name="et_hint_color">@color/dark_grey</color>
-    <color name="hint_color">@color/dark_grey</color>
-    <color name="cv_login_back_color">@color/transparent</color>
     <color name="blur_background_color">@color/light_blue</color>
 
 </resources>
