@@ -9,9 +9,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.lifecycleScope
+import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityLoginBinding
+import com.rmblack.selfyar.viewmodels.BuyViewModel
 import com.rmblack.selfyar.viewmodels.LoginViewModel
+import com.rmblack.selfyar.viewmodels.data.ButtonState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
@@ -32,6 +38,7 @@ class LoginActivity : AppCompatActivity() {
         }
         setUpStatusBarColor()
         setUpNavigationBarColor()
+        setUpEnterBtn()
     }
 
     private fun setUpStatusBarColor() {
@@ -44,4 +51,22 @@ class LoginActivity : AppCompatActivity() {
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars =
             true
     }
+
+    private fun setUpEnterBtn() {
+        bindProgressButton(binding.enterBtn)
+
+        binding.enterBtn.setOnClickListener {
+            viewModel.enterBtnState.value = ButtonState.Loading(LoginViewModel.EnterButtonText.LOADING.text)
+
+            // TODO perform enter process.
+
+            // Delete this code
+            lifecycleScope.launch {
+                delay(3000)
+                viewModel.enterBtnState.value = ButtonState.Enabled(LoginViewModel.EnterButtonText.ENTER.text)
+            }
+            //
+        }
+    }
+
 }

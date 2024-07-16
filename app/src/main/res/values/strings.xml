@@ -20,4 +20,5 @@
     <string name="username_hint">نام کاربری شما همان شماره دانشجویی شماست در صورتی که اقدام به تغییر آن نکرده باشید.</string>
     <string name="password">رمز عبور</string>
     <string name="password_hint">رمز عبور شما همان کد ملی شماست در صورتی که اقدام به تغییر آن نکرده باشید.</string>
+    <string name="enter">ورود</string>
 </resources>
