@@ -1,21 +1,19 @@
 package com.rmblack.selfyar.activities
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityLoginBinding
-import com.rmblack.selfyar.viewmodels.BuyViewModel
 import com.rmblack.selfyar.viewmodels.LoginViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
+import eightbitlab.com.blurview.RenderScriptBlur
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -33,6 +31,7 @@ class LoginActivity : AppCompatActivity() {
         setUpStatusBarColor()
         setUpNavigationBarColor()
         setUpEnterBtn()
+        setUpBlurView()
     }
 
     private fun setUpStatusBarColor() {
@@ -50,17 +49,30 @@ class LoginActivity : AppCompatActivity() {
         bindProgressButton(binding.enterBtn)
 
         binding.enterBtn.setOnClickListener {
-            viewModel.enterBtnState.value = ButtonState.Loading(LoginViewModel.EnterButtonText.LOADING.text)
+            viewModel.enterBtnState.value =
+                ButtonState.Loading(LoginViewModel.EnterButtonText.LOADING.text)
 
             // TODO perform enter process.
 
             // Delete this code
             lifecycleScope.launch {
                 delay(3000)
-                viewModel.enterBtnState.value = ButtonState.Enabled(LoginViewModel.EnterButtonText.ENTER.text)
+                viewModel.enterBtnState.value =
+                    ButtonState.Enabled(LoginViewModel.EnterButtonText.ENTER.text)
             }
             //
         }
+    }
+
+    private fun setUpBlurView() {
+        val radius = 25f
+        val decorView = window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+        val windowBackground = decorView.background
+        @Suppress("DEPRECATION")
+        binding.blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setFrameClearDrawable(windowBackground)
+            .setBlurRadius(radius)
     }
 
 }
