@@ -108,6 +108,7 @@
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_username"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
@@ -117,10 +118,10 @@
                     app:layout_constraintTop_toBottomOf="@id/cv_university">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_username"
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/et_background_color"
-                        android:text="@={vm.username}"
                         android:drawableStart="@drawable/ic_profile"
                         android:drawablePadding="16dp"
                         android:drawableTint="?attr/colorPrimary"
@@ -128,6 +129,7 @@
                         android:hint="@string/username"
                         android:paddingHorizontal="16dp"
                         android:paddingTop="2dp"
+                        android:text="@={vm.username}"
                         android:textColor="@color/et_text_color"
                         android:textColorHint="@color/et_hint_color"
                         android:textCursorDrawable="?attr/colorPrimary"
@@ -135,6 +137,19 @@
                         android:textStyle="bold" />
 
                 </androidx.cardview.widget.CardView>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="24dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/irsans"
+                    android:lineSpacingExtra="6dp"
+                    android:text="@string/username_hint"
+                    android:textColor="@color/hint_color"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:layout_constraintTop_toBottomOf="@id/cv_username" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
