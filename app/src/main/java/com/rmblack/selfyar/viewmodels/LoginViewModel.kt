@@ -24,6 +24,8 @@ class LoginViewModel @Inject constructor(application: Application) : AndroidView
 
     val username = MutableLiveData<String>()
 
+    val password = MutableLiveData<String>()
+
     // just for test
     init {
         viewModelScope.launch {
