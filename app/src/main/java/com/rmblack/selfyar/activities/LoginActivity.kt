@@ -35,12 +35,12 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun setUpStatusBarColor() {
-        window.statusBarColor = ContextCompat.getColor(this, R.color.login_status_bar_color)
+        window.statusBarColor = ContextCompat.getColor(this, R.color.login_status_bar)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
     }
 
     private fun setUpNavigationBarColor() {
-        window.navigationBarColor = ContextCompat.getColor(this, R.color.login_navigation_bar_color)
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.login_navigation_bar)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars =
             true
     }

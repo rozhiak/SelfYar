@@ -15,22 +15,22 @@
     <color name="transparent">#00000000</color>
 
     // Component colors
-    <color name="navigation_view_color">@color/winter_wizard</color>
-    <color name="item_self_name_color">@color/winter_wizard</color>
-    <color name="shimmer_color">@color/winter_wizard</color>
-    <color name="spinner_background_color">@color/wight_winter</color>
-    <color name="item_spinner_text_color">@color/light_black</color>
+    <color name="navigation_view">@color/winter_wizard</color>
+    <color name="item_self_name">@color/winter_wizard</color>
+    <color name="shimmer">@color/winter_wizard</color>
+    <color name="spinner_background">@color/wight_winter</color>
+    <color name="item_spinner_text">@color/light_black</color>
     <color name="refreshing_background">@color/green</color>
-    <color name="refreshing_color">@color/winter_wizard</color>
-    <color name="drawer_item_back_color">@color/midnight_blue</color>
-    <color name="login_hint_color">@color/wight_winter</color>
-    <color name="login_navigation_bar_color">@color/winter_wizard</color>
-    <color name="login_status_bar_color">@color/green</color>
-    <color name="main_navigation_bar_color">@color/green</color>
-    <color name="main_status_bar_color">@color/winter_wizard</color>
-    <color name="et_background_color">@color/wight_winter</color>
-    <color name="et_text_color">@color/light_black</color>
-    <color name="et_hint_color">@color/dark_grey</color>
-    <color name="blur_background_color">@color/light_blue</color>
+    <color name="refreshing">@color/winter_wizard</color>
+    <color name="drawer_item_back">@color/midnight_blue</color>
+    <color name="login_top_hint">@color/wight_winter</color>
+    <color name="login_navigation_bar">@color/winter_wizard</color>
+    <color name="login_status_bar">@color/green</color>
+    <color name="main_navigation_bar">@color/green</color>
+    <color name="main_status_bar">@color/winter_wizard</color>
+    <color name="et_background">@color/wight_winter</color>
+    <color name="et_text">@color/light_black</color>
+    <color name="et_hint">@color/dark_grey</color>
+    <color name="blur_background">@color/light_blue</color>
 
 </resources>

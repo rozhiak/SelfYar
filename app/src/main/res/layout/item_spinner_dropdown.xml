@@ -10,7 +10,7 @@
         android:layout_marginHorizontal="16dp"
         android:fontFamily="@font/irsans"
         android:paddingVertical="8dp"
-        android:textColor="@color/item_spinner_text_color"
+        android:textColor="@color/item_spinner_text"
         android:textSize="16sp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

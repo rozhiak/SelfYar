@@ -57,7 +57,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     }
 
     private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.refreshing_color)
+        binding.refreshLayout.setColorSchemeResources(R.color.refreshing)
         binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
 
         binding.refreshLayout.setOnRefreshListener {

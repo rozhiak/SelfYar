@@ -46,12 +46,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setUpStatusBarColor() {
-        window.statusBarColor = ContextCompat.getColor(this, R.color.main_status_bar_color)
+        window.statusBarColor = ContextCompat.getColor(this, R.color.main_status_bar)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
     }
 
     private fun setUpNavigationBarColor() {
-        window.navigationBarColor = ContextCompat.getColor(this, R.color.main_navigation_bar_color)
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.main_navigation_bar)
     }
 
     private fun setUpDrawerHeader() {

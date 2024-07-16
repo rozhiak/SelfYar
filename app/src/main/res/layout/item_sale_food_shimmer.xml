@@ -25,7 +25,7 @@
                 android:id="@+id/iv_meal"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:background="@color/shimmer_color" />
+                android:background="@color/shimmer" />
 
         </androidx.cardview.widget.CardView>
 
@@ -44,7 +44,7 @@
                 android:id="@+id/tv_food_title"
                 android:layout_width="170dp"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_color"
+                android:background="@color/shimmer"
                 android:textSize="42sp" />
 
         </androidx.cardview.widget.CardView>
@@ -65,7 +65,7 @@
                 android:id="@+id/tv_self_name"
                 android:layout_width="150dp"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_color"
+                android:background="@color/shimmer"
                 android:textSize="24sp" />
 
         </androidx.cardview.widget.CardView>
@@ -76,7 +76,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="32dp"
             android:layout_marginBottom="20dp"
-            android:backgroundTint="@color/shimmer_color"
+            android:backgroundTint="@color/shimmer"
             android:textSize="22sp"
             app:cornerRadius="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
