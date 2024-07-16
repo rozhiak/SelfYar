@@ -11,6 +11,8 @@
     <color name="dark_grey">#6C6C6C</color>
     <color name="light_black">#2B2B2B</color>
     <color name="midnight_blue">#1D003C43</color>
+    <color name="light_blue">#7FE3FEF7</color>
+    <color name="transparent">#00000000</color>
 
     // Component colors
     <color name="navigation_view_color">@color/winter_wizard</color>
@@ -30,5 +32,7 @@
     <color name="et_text_color">@color/light_black</color>
     <color name="et_hint_color">@color/dark_grey</color>
     <color name="hint_color">@color/dark_grey</color>
+    <color name="cv_login_back_color">@color/transparent</color>
+    <color name="blur_background_color">@color/light_blue</color>
 
 </resources>
