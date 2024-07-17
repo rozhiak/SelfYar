@@ -64,7 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:layout_constraintTop_toBottomOf="@id/btn_right"
+                app:layout_constraintTop_toTopOf="@id/rv_exchangable_foods"
                 app:shimmer_direction="right_to_left">
 
                 <include layout="@layout/item_exchangeable_food_shimmer" />
@@ -77,7 +77,6 @@
                 android:layout_height="100dp"
                 android:clipToPadding="false"
                 android:padding="16dp"
-                android:paddingHorizontal="32dp"
                 app:layout_constraintTop_toBottomOf="@id/btn_right"
                 tools:itemCount="1"
                 tools:listitem="@layout/item_exchangeable_food" />
