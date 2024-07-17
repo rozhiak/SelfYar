@@ -22,4 +22,5 @@
     <string name="password_hint">رمز عبور شما همان کد ملی شماست در صورتی که اقدام به تغییر آن نکرده باشید.</string>
     <string name="enter">ورود</string>
     <string name="users_privacy">شرایط حفظ حریم خصوصی کاربران</string>
+    <string name="increase">افزایش</string>
 </resources>

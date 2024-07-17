@@ -69,6 +69,7 @@
             app:layout_constraintTop_toTopOf="@id/iv_token" />
 
         <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_token"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
@@ -81,6 +82,24 @@
             app:layout_constraintBottom_toBottomOf="@id/tv_token_num"
             app:layout_constraintStart_toEndOf="@id/tv_token_num"
             app:layout_constraintTop_toTopOf="@id/tv_token_num" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_increase"
+            style="@style/Widget.Material3.Button.IconButton.Filled"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="16dp"
+            android:backgroundTint="?attr/colorPrimary"
+            android:fontFamily="@font/irsans"
+            android:paddingTop="8dp"
+            android:text="@string/increase"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:cornerRadius="8dp"
+            app:layout_constraintBottom_toBottomOf="@id/iv_token"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/iv_token" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
