@@ -32,5 +32,6 @@
     <color name="et_text">@color/light_black</color>
     <color name="et_hint">@color/dark_grey</color>
     <color name="blur_background">@color/light_blue</color>
+    <color name="exchange_devider">@color/dark_grey</color>
 
 </resources>

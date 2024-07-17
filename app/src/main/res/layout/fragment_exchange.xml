@@ -82,16 +82,26 @@
                 tools:itemCount="1"
                 tools:listitem="@layout/item_exchangeable_food" />
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/devider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/rv_exchangable_foods">
+
+                <include layout="@layout/exchange_devider" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.cardview.widget.CardView
                 android:id="@+id/cv_self"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="32dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="16dp"
                 app:cardBackgroundColor="@color/spinner_background"
                 app:cardCornerRadius="8dp"
                 app:cardElevation="8dp"
-                app:layout_constraintTop_toBottomOf="@id/rv_exchangable_foods">
+                app:layout_constraintTop_toBottomOf="@id/devider">
 
                 <com.facebook.shimmer.ShimmerFrameLayout
                     android:id="@+id/self_shimmer"
