@@ -35,7 +35,7 @@
                 android:id="@+id/tv_first_food"
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_item"
+                android:background="@color/shimmer_component"
                 android:textSize="14sp" />
 
         </androidx.cardview.widget.CardView>
@@ -55,7 +55,7 @@
                 android:id="@+id/tv_first_self"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_item"
+                android:background="@color/shimmer_component"
                 android:textSize="11sp" />
 
         </androidx.cardview.widget.CardView>
@@ -84,7 +84,7 @@
                 android:id="@+id/tv_second_food"
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_item"
+                android:background="@color/shimmer_component"
                 android:textSize="14sp" />
 
         </androidx.cardview.widget.CardView>
@@ -104,7 +104,7 @@
                 android:id="@+id/tv_second_self"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_item"
+                android:background="@color/shimmer_component"
                 android:textSize="11sp" />
 
         </androidx.cardview.widget.CardView>
@@ -122,7 +122,7 @@
                 android:id="@+id/tv_food_state"
                 android:layout_width="50dp"
                 android:layout_height="wrap_content"
-                android:background="@color/shimmer_item"
+                android:background="@color/shimmer_component"
                 android:minLines="2"
                 android:textSize="15sp" />
 
@@ -141,7 +141,7 @@
                 android:id="@+id/iv_meal"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:background="@color/shimmer_item" />
+                android:background="@color/shimmer_component" />
 
         </androidx.cardview.widget.CardView>
 
