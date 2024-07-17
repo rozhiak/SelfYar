@@ -20,6 +20,7 @@ import com.rmblack.selfyar.recyclerviews.adapters.ExchangeFoodAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
+import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
@@ -65,9 +66,16 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
     }
 
     private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.refreshing)
-        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
-
+        val colorOnPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorOnPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setColorSchemeColors(colorOnPrimary)
+        val colorPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
             // TODO fetch and refresh data.
         }

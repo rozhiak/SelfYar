@@ -19,8 +19,6 @@
     <color name="shimmer">@color/winter_wizard</color>
     <color name="spinner_background">@color/wight_winter</color>
     <color name="item_spinner_text">@color/light_black</color>
-    <color name="refreshing_background">@color/green</color>
-    <color name="refreshing">@color/winter_wizard</color>
     <color name="drawer_item_back">@color/midnight_blue</color>
     <color name="login_top_hint">@color/wight_winter</color>
     <color name="login_navigation_bar">@color/winter_wizard</color>

@@ -18,6 +18,7 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
+import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 
@@ -57,9 +58,16 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     }
 
     private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.refreshing)
-        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
-
+        val colorOnPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorOnPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setColorSchemeColors(colorOnPrimary)
+        val colorPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
             // TODO fetch and refresh data
         }

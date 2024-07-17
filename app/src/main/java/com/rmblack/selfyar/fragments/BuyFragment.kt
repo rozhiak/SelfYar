@@ -15,6 +15,7 @@ import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
+import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.BuyViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
@@ -59,8 +60,16 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     }
 
     private fun setUpRefreshLayout() {
-        binding.refreshLayout.setColorSchemeResources(R.color.refreshing)
-        binding.refreshLayout.setProgressBackgroundColorSchemeResource(R.color.refreshing_background)
+        val colorOnPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorOnPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setColorSchemeColors(colorOnPrimary)
+        val colorPrimary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorPrimary,
+            requireContext()
+        )
+        binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
             // TODO fetch and refresh data
         }
@@ -106,14 +115,16 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         bindProgressButton(binding.btnBuy)
 
         binding.btnBuy.setOnClickListener {
-            viewModel.buyBtnState.value = ButtonState.Loading(BuyViewModel.BuyButtonText.LOADING.text)
+            viewModel.buyBtnState.value =
+                ButtonState.Loading(BuyViewModel.BuyButtonText.LOADING.text)
 
             // TODO perform buy process.
 
             // Delete this code
             lifecycleScope.launch {
                 delay(3000)
-                viewModel.buyBtnState.value = ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
+                viewModel.buyBtnState.value =
+                    ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
             }
             //
         }
