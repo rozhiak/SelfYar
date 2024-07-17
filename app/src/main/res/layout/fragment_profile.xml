@@ -16,6 +16,20 @@
         android:layoutDirection="rtl"
         tools:context=".fragments.ProfileFragment">
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_exit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:backgroundTint="?attr/colorPrimary"
+            android:fontFamily="@font/irsans"
+            android:paddingTop="8dp"
+            android:text="@string/exit_from_account"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:cornerRadius="8dp"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

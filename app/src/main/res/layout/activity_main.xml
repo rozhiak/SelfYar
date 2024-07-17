@@ -46,21 +46,7 @@
             app:itemTextAppearance="@style/DrawerItemTextStyle"
             app:itemTextColor="?attr/colorPrimary"
             android:theme="@style/NavigationItemNoRipple"
-            app:menu="@menu/main_navigation_menu">
-
-            <com.google.android.material.button.MaterialButton
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:backgroundTint="?attr/colorPrimary"
-                android:fontFamily="@font/irsans"
-                android:text="@string/exit"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:cornerRadius="8dp" />
-
-        </com.google.android.material.navigation.NavigationView>
+            app:menu="@menu/main_navigation_menu"/>
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
