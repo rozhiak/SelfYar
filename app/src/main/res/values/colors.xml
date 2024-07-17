@@ -20,10 +20,6 @@
     <color name="item_spinner_text">@color/light_black</color>
     <color name="drawer_item_back">@color/midnight_blue</color>
     <color name="login_top_hint">@color/wight_winter</color>
-    <color name="login_navigation_bar">@color/winter_wizard</color>
-    <color name="login_status_bar">@color/green</color>
-    <color name="main_navigation_bar">@color/green</color>
-    <color name="main_status_bar">@color/winter_wizard</color>
     <color name="et_background">@color/wight_winter</color>
     <color name="et_text">@color/light_black</color>
     <color name="et_hint">@color/dark_grey</color>

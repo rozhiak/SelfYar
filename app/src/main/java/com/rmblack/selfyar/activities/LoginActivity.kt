@@ -4,13 +4,13 @@ import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityLoginBinding
+import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.LoginViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import eightbitlab.com.blurview.RenderScriptBlur
@@ -35,12 +35,18 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun setUpStatusBarColor() {
-        window.statusBarColor = ContextCompat.getColor(this, R.color.login_status_bar)
+        window.statusBarColor = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorPrimary,
+            this
+        )
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
     }
 
     private fun setUpNavigationBarColor() {
-        window.navigationBarColor = ContextCompat.getColor(this, R.color.login_navigation_bar)
+        window.navigationBarColor = Utilities.getThemeColor(
+            com.google.android.material.R.attr.backgroundColor,
+            this
+        )
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars =
             true
     }

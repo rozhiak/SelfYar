@@ -7,7 +7,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
@@ -18,6 +17,7 @@ import androidx.navigation.ui.setupWithNavController
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityMainBinding
 import com.rmblack.selfyar.databinding.DrawerHeaderBinding
+import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -46,12 +46,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setUpStatusBarColor() {
-        window.statusBarColor = ContextCompat.getColor(this, R.color.main_status_bar)
+        window.statusBarColor = Utilities.getThemeColor(
+            com.google.android.material.R.attr.backgroundColor,
+            this
+        )
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
     }
 
     private fun setUpNavigationBarColor() {
-        window.navigationBarColor = ContextCompat.getColor(this, R.color.main_navigation_bar)
+        window.navigationBarColor = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorPrimary,
+            this
+        )
     }
 
     private fun setUpDrawerHeader() {
