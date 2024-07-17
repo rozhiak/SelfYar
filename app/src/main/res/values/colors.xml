@@ -16,7 +16,6 @@
 
     // Component colors
     <color name="navigation_view">@color/winter_wizard</color>
-    <color name="item_self_name">@color/winter_wizard</color>
     <color name="shimmer">@color/winter_wizard</color>
     <color name="spinner_background">@color/wight_winter</color>
     <color name="item_spinner_text">@color/light_black</color>
