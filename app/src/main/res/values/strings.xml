@@ -24,4 +24,6 @@
     <string name="users_privacy">شرایط حفظ حریم خصوصی کاربران</string>
     <string name="increase">افزایش</string>
     <string name="loading_number">----</string>
+    <string name="toman">تومان</string>
+    <string name="samad_credit">اعتیار سماد</string>
 </resources>

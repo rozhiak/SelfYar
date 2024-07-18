@@ -18,12 +18,15 @@ class ProfileViewModel @Inject constructor(application: Application) :
 
     val tokenNum = MutableLiveData<DataState<String>>(DataState.Loading())
 
+    val samadCreditAmount = MutableLiveData<DataState<String>>(DataState.Loading())
+
     // just for test
     init {
         viewModelScope.launch {
             name.value = "آرین دلیری"
             delay(6000)
             tokenNum.value = DataState.Success("15")
+            samadCreditAmount.value = DataState.Success("20000")
         }
     }
     //
