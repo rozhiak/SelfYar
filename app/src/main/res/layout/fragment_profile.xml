@@ -42,7 +42,7 @@
             app:srcCompat="@drawable/ic_profile_circled" />
 
         <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/tv__name"
+            android:id="@+id/tv_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -51,9 +51,22 @@
             android:textColor="?attr/colorPrimary"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/iv_profile"
             app:layout_constraintStart_toEndOf="@id/iv_profile"
             app:layout_constraintTop_toTopOf="@id/iv_profile" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_university_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/irsans"
+            android:text="@{vm.universityName}"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/iv_profile"
+            app:layout_constraintStart_toStartOf="@id/tv_name"
+            app:layout_constraintTop_toBottomOf="@id/tv_name" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_token"

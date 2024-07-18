@@ -16,6 +16,8 @@ class ProfileViewModel @Inject constructor(application: Application) :
 
     val name = MutableLiveData<String>()
 
+    val universityName = MutableLiveData<String>()
+
     val tokenNum = MutableLiveData<DataState<String>>(DataState.Loading())
 
     val samadCreditAmount = MutableLiveData<DataState<String>>(DataState.Loading())
@@ -26,6 +28,7 @@ class ProfileViewModel @Inject constructor(application: Application) :
     init {
         viewModelScope.launch {
             name.value = "آرین دلیری"
+            universityName.value = "دانشگاه خواجه نصیرالدین طوسی"
             delay(6000)
             tokenNum.value = DataState.Success("15")
             samadCreditAmount.value = DataState.Success("20000")
