@@ -129,13 +129,13 @@
                     style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
-                    android:backgroundTint="?attr/colorOnSecondary"
-                    android:textColor="?attr/colorSecondary"
                     android:layout_marginEnd="16dp"
+                    android:backgroundTint="?attr/colorOnSecondary"
                     android:elevation="12dp"
                     android:fontFamily="@font/irsans"
                     android:paddingTop="6dp"
                     android:text="@string/increase"
+                    android:textColor="?attr/colorSecondary"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     app:cornerRadius="6dp"
@@ -206,9 +206,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/irsans"
-                        android:paddingTop="6dp"
+                        android:paddingTop="4dp"
                         android:textColor="?attr/colorOnSecondary"
-                        android:textSize="18sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
@@ -227,6 +227,57 @@
                     app:layout_constraintBottom_toBottomOf="@id/iv_samad"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/iv_samad" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/iv_password"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginTop="32dp"
+                    android:tint="?attr/colorOnSecondary"
+                    app:layout_constraintStart_toStartOf="@id/iv_samad"
+                    app:layout_constraintTop_toBottomOf="@id/iv_samad"
+                    app:srcCompat="@drawable/ic_password" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/irsans"
+                    android:paddingTop="4dp"
+                    android:text="@string/your_samad_second_pass"
+                    android:textColor="?attr/colorOnSecondary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_password"
+                    app:layout_constraintStart_toEndOf="@id/iv_password"
+                    app:layout_constraintTop_toTopOf="@id/iv_password" />
+
+                <com.facebook.shimmer.ShimmerFrameLayout
+                    android:id="@+id/second_pass_shimmer"
+                    data_state="@{vm.samadSecondPass}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_password"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/iv_password"
+                    app:shimmer_base_color="?attr/colorOnSecondary"
+                    app:shimmer_colored="true"
+                    app:shimmer_direction="right_to_left"
+                    app:shimmer_highlight_color="?attr/colorOnSecondary">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tv_second_pass"
+                        persian_num_state="@{vm.samadSecondPass}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/irsans"
+                        android:paddingTop="4dp"
+                        android:textColor="?attr/colorOnSecondary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                </com.facebook.shimmer.ShimmerFrameLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

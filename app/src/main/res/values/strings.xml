@@ -25,5 +25,6 @@
     <string name="increase">افزایش</string>
     <string name="loading_number">----</string>
     <string name="toman">تومان</string>
-    <string name="samad_credit">اعتیار سماد</string>
+    <string name="samad_credit">اعتبار سماد</string>
+    <string name="your_samad_second_pass">رمز دوم سماد شما</string>
 </resources>
