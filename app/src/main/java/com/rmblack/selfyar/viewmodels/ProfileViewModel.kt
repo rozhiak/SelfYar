@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -15,11 +16,14 @@ class ProfileViewModel @Inject constructor(application: Application) :
 
     val name = MutableLiveData<String>()
 
+    val tokenNum = MutableLiveData<DataState<String>>(DataState.Loading())
+
     // just for test
     init {
         viewModelScope.launch {
-            delay(1000)
             name.value = "آرین دلیری"
+            delay(6000)
+            tokenNum.value = DataState.Success("15")
         }
     }
     //
