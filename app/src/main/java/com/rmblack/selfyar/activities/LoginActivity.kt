@@ -1,5 +1,6 @@
 package com.rmblack.selfyar.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
@@ -32,6 +33,14 @@ class LoginActivity : AppCompatActivity() {
         setUpNavigationBarColor()
         setUpEnterBtn()
         setUpBlurView()
+
+        // just for test
+        binding.enterBtn.setOnClickListener {
+            val intent = Intent(applicationContext, MainActivity::class.java)
+            startActivity(intent)
+        }
+        //
+
     }
 
     private fun setUpStatusBarColor() {
