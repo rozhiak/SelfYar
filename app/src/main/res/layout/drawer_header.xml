@@ -53,20 +53,32 @@
             app:srcCompat="@drawable/ic_token"
             app:tint="?attr/colorPrimary" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/tv_token_num"
-            persian_num_text="@{vm.tokenNumbers}"
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/token_num_shimmer"
+            data_state="@{vm.tokenNumbers}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:layout_marginTop="6dp"
-            android:fontFamily="@font/irsans"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="19sp"
-            android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/iv_token"
             app:layout_constraintStart_toEndOf="@id/iv_token"
-            app:layout_constraintTop_toTopOf="@id/iv_token" />
+            app:layout_constraintTop_toTopOf="@id/iv_token"
+            app:shimmer_base_color="?attr/colorPrimary"
+            app:shimmer_colored="true"
+            app:shimmer_direction="right_to_left"
+            app:shimmer_highlight_color="?attr/colorPrimary">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_token_num"
+                persian_num_state="@{vm.tokenNumbers}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/irsans"
+                android:paddingTop="4dp"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+        </com.facebook.shimmer.ShimmerFrameLayout>
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tv_token"
@@ -79,9 +91,9 @@
             android:textSize="11sp"
             android:textStyle="bold"
             app:fontFamily="@font/irsans"
-            app:layout_constraintBottom_toBottomOf="@id/tv_token_num"
-            app:layout_constraintStart_toEndOf="@id/tv_token_num"
-            app:layout_constraintTop_toTopOf="@id/tv_token_num" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_token"
+            app:layout_constraintStart_toEndOf="@id/token_num_shimmer"
+            app:layout_constraintTop_toTopOf="@id/iv_token" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_increase"

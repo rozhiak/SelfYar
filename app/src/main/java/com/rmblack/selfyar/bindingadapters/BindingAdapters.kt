@@ -3,6 +3,7 @@ package com.rmblack.selfyar.bindingadapters
 import android.view.View
 import android.widget.AdapterView
 import androidx.appcompat.widget.AppCompatSpinner
+import androidx.core.content.ContextCompat
 import androidx.core.text.isDigitsOnly
 import androidx.databinding.BindingAdapter
 import androidx.databinding.InverseBindingAdapter
@@ -100,13 +101,23 @@ object BindingAdapters {
         }
     }
 
-    @BindingAdapter("persian_num_text")
+    @BindingAdapter("persian_num_state")
     @JvmStatic
-    fun MaterialTextView.setPersianNum(numInString: String) {
-        text = if (numInString.isDigitsOnly()) {
-            PersianNum.convert(numInString)
-        } else {
-            numInString
+    fun MaterialTextView.setPersianNum(state: DataState<String>) {
+        when (state) {
+            is DataState.Loading -> {
+                text = ContextCompat.getString(context, R.string.loading_number)
+            }
+
+            is DataState.NotDefined -> {}
+            is DataState.Success -> {
+                val numInString = state.data
+                text = if (numInString.isDigitsOnly()) {
+                    PersianNum.convert(numInString)
+                } else {
+                    numInString
+                }
+            }
         }
     }
 
