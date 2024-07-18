@@ -61,7 +61,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="32dp"
             android:layout_marginTop="64dp"
-            android:backgroundTint="?attr/backgroundColor"
+            android:backgroundTint="?attr/colorSecondary"
             app:cardCornerRadius="8dp"
             app:cardElevation="4dp"
             app:layout_constraintTop_toBottomOf="@id/iv_profile">
@@ -75,7 +75,7 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_margin="16dp"
-                    android:tint="?attr/colorPrimary"
+                    android:tint="?attr/colorOnSecondary"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -90,10 +90,10 @@
                     app:layout_constraintBottom_toBottomOf="@id/iv_token"
                     app:layout_constraintStart_toEndOf="@id/iv_token"
                     app:layout_constraintTop_toTopOf="@id/iv_token"
-                    app:shimmer_base_color="?attr/colorPrimary"
+                    app:shimmer_base_color="?attr/colorOnSecondary"
                     app:shimmer_colored="true"
                     app:shimmer_direction="right_to_left"
-                    app:shimmer_highlight_color="?attr/colorPrimary">
+                    app:shimmer_highlight_color="?attr/colorOnSecondary">
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/tv_token_num"
@@ -102,7 +102,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/irsans"
                         android:paddingTop="4dp"
-                        android:textColor="?attr/colorPrimary"
+                        android:textColor="?attr/colorOnSecondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -116,7 +116,7 @@
                     android:fontFamily="@font/irsans"
                     android:paddingTop="2dp"
                     android:text="@string/token"
-                    android:textColor="?attr/colorSecondary"
+                    android:textColor="?attr/colorOnSecondary"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     app:fontFamily="@font/irsans"
@@ -129,6 +129,8 @@
                     style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
+                    android:backgroundTint="?attr/colorOnSecondary"
+                    android:textColor="?attr/colorSecondary"
                     android:layout_marginEnd="16dp"
                     android:elevation="12dp"
                     android:fontFamily="@font/irsans"
