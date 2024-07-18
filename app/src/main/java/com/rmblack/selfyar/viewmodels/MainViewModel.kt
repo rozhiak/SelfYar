@@ -21,7 +21,7 @@ class MainViewModel @Inject constructor(application: Application) :
     // just for test
     init {
         viewModelScope.launch {
-            username.value = "امیرحسین صیفوری"
+            username.value = "آرین دلیری"
             delay(4000)
             tokenNumbers.value = DataState.Success("15")
         }
