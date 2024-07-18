@@ -29,8 +29,7 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val selectedDay = MutableLiveData("شنبه")
 
-    val exchangeableFoods =
-        MutableLiveData<DataState<List<Food>>>(DataState.Loading()) // For recycler view
+    val exchangeableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     val exchangeBtnState =
         MutableLiveData<ButtonState>(ButtonState.Enabled(ExchangeButtonText.EXCHANGE.text))
