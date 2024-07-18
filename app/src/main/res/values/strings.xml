@@ -27,4 +27,5 @@
     <string name="toman">تومان</string>
     <string name="samad_credit">اعتبار سماد</string>
     <string name="your_samad_second_pass">رمز دوم سماد شما</string>
+    <string name="move_to_samad_page">انتقال به صفحه سماد</string>
 </resources>
