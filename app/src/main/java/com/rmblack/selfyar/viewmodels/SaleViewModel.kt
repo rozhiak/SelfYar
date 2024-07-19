@@ -22,11 +22,26 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         fetchData()
     }
 
+    enum class SaleButtonText(val text: String) {
+        SALE("فروش"),
+        LOADING("کمی صبر... ")
+    }
+
     val selectedDay = MutableLiveData("شنبه")
 
     val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     val foodsOnSale = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
+
+    fun updateFoodButtonState(index: Int, newBtnState: ButtonState) {
+        val currentState = salableFoods.value
+        if (currentState is DataState.Success) {
+            val updatedFoods = currentState.data.toMutableList()
+            val foodToUpdate = updatedFoods[index]
+            updatedFoods[index] = foodToUpdate.copy(btnState = newBtnState)
+            salableFoods.postValue(DataState.Success(updatedFoods))
+        }
+    }
 
     private fun fetchData() {
         // Just for test
@@ -47,7 +62,8 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
             val selfName = "Self Name ${i + 1}"
             val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
             val status = generateRandomFoodStatus()
-            val food = Food(name, selfName, meal, status, ButtonState.Enabled("فروش"))
+            val food =
+                Food(name, selfName, meal, status, ButtonState.Enabled(SaleButtonText.SALE.text))
             dummyFoodList.add(food)
         }
 

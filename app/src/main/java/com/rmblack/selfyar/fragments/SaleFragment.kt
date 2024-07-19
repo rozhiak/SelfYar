@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -20,7 +21,10 @@ import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.SaleViewModel
+import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
@@ -76,7 +80,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     private fun setUpSalableFoodRec() {
         binding.rvSalableFoods.layoutManager =
             ProminentLayoutManager(requireContext(), 1f, 0.15f)
-        val saleAdapter = SaleAdapter(this)
+        val saleAdapter = SaleAdapter(this, viewLifecycleOwner)
         binding.rvSalableFoods.adapter = saleAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
@@ -155,8 +159,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         _binding = null
     }
 
-    override fun onSaleBtnClicked(food: Food) {
-        // TODO("Not yet implemented")
+    override fun onSaleBtnClicked(index: Int) {
+        lifecycleScope.launch {
+            viewModel.updateFoodButtonState(index, ButtonState.Loading(SaleViewModel.SaleButtonText.LOADING.text))
+            // for test
+            delay(1000)
+            viewModel.updateFoodButtonState(index, ButtonState.Enabled(SaleViewModel.SaleButtonText.SALE.text))
+            //
+        }
     }
 
     override fun onOnSaleFoodClicked(food: Food) {
