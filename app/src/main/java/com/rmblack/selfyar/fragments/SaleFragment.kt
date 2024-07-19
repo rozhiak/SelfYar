@@ -28,6 +28,11 @@ import kotlinx.coroutines.launch
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
+    private val colorSecondary = Utilities.getThemeColor(
+        com.google.android.material.R.attr.colorSecondary,
+        requireContext()
+    )
+
     private val viewModel: SaleViewModel by viewModels()
 
     private var _binding: FragmentSaleBinding? = null
@@ -161,10 +166,16 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
     override fun onSaleBtnClicked(index: Int) {
         lifecycleScope.launch {
-            viewModel.updateFoodButtonState(index, ButtonState.Loading(SaleViewModel.SaleButtonText.LOADING.text))
+            viewModel.updateFoodButtonState(
+                index,
+                ButtonState.Loading(SaleViewModel.SaleButtonText.LOADING.text, colorSecondary)
+            )
             // for test
             delay(1000)
-            viewModel.updateFoodButtonState(index, ButtonState.Enabled(SaleViewModel.SaleButtonText.SALE.text))
+            viewModel.updateFoodButtonState(
+                index,
+                ButtonState.Enabled(SaleViewModel.SaleButtonText.SALE.text)
+            )
             //
         }
     }
