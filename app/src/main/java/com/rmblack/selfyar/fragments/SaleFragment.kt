@@ -1,5 +1,6 @@
 package com.rmblack.selfyar.fragments
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -25,13 +26,11 @@ import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.properties.Delegates
 
 class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
-    private val colorSecondary = Utilities.getThemeColor(
-        com.google.android.material.R.attr.colorSecondary,
-        requireContext()
-    )
+    private var colorSecondary by Delegates.notNull<Int>()
 
     private val viewModel: SaleViewModel by viewModels()
 
@@ -41,6 +40,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         get() = checkNotNull(_binding) {
             "Binding is null, is view visible?"
         }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        colorSecondary = Utilities.getThemeColor(
+            com.google.android.material.R.attr.colorSecondary,
+            context
+        )
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
