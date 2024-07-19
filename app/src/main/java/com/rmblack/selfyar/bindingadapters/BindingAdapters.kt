@@ -76,7 +76,7 @@ object BindingAdapters {
                     getThemeColor(com.google.android.material.R.attr.colorOnPrimary, context)
                 showProgress {
                     buttonText = state.text
-                    progressColor = colorOnPrimary
+                    progressColor = state.btnProgressColor ?: colorOnPrimary
                 }
             }
         }

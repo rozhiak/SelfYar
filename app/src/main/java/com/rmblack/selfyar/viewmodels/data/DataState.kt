@@ -6,7 +6,7 @@ sealed class DataState<T> {
     class NotDefined<T> : DataState<T>()
 }
 
-sealed class ButtonState(val text: String) {
+sealed class ButtonState(val text: String, val btnProgressColor: Int? = null) {
     class Enabled(text: String) : ButtonState(text)
-    class Loading(text: String) : ButtonState(text)
+    class Loading(text: String, btnProgressColor: Int? = null) : ButtonState(text, btnProgressColor)
 }
