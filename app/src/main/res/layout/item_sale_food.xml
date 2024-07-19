@@ -69,7 +69,7 @@
                 android:backgroundTint="?attr/colorOnSecondary"
                 android:fontFamily="@font/irsans"
                 android:paddingTop="8dp"
-                android:text="@string/sale"
+                btn_state="@{food.btnState}"
                 android:textColor="?attr/colorSecondary"
                 android:textSize="22sp"
                 android:textStyle="bold"
