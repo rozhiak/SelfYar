@@ -12,6 +12,7 @@ import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import saman.zamani.persiandate.PersianDate
 import javax.inject.Inject
 import kotlin.random.Random
 
@@ -26,6 +27,8 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         SALE("فروش"),
         LOADING("کمی صبر... ")
     }
+
+    val selectedDate = MutableLiveData(PersianDate(System.currentTimeMillis()))
 
     val dayOfMonth = MutableLiveData<String>()
 

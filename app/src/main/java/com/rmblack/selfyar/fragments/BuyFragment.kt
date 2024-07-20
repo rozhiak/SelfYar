@@ -15,6 +15,7 @@ import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
+import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.BuyViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
@@ -57,6 +58,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         setUpRightBtn()
         setUpLeftBtn()
         setUpBuyBtn()
+        observeSelectedDate()
     }
 
     private fun setUpRefreshLayout() {
@@ -127,6 +129,14 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
                     ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
             }
             //
+        }
+    }
+
+    private fun observeSelectedDate() {
+        viewModel.selectedDate.observe(viewLifecycleOwner) {
+            viewModel.day.value = it.dayName()
+            viewModel.month.value = it.monthName()
+            viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
         }
     }
 

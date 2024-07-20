@@ -20,6 +20,7 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
+import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
@@ -71,6 +72,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         setUpFoodsOnSaleRec()
         setUpRightBtn()
         setUpLeftBtn()
+        observeSelectedDate()
     }
 
     private fun setUpRefreshLayout() {
@@ -163,6 +165,14 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
             // TODO change current day to previous day
+        }
+    }
+
+    private fun observeSelectedDate() {
+        viewModel.selectedDate.observe(viewLifecycleOwner) {
+            viewModel.day.value = it.dayName()
+            viewModel.month.value = it.monthName()
+            viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
         }
     }
 

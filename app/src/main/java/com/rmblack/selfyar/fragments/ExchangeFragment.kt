@@ -20,6 +20,7 @@ import com.rmblack.selfyar.recyclerviews.adapters.ExchangeFoodAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
+import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
@@ -63,6 +64,7 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         setUpRightBtn()
         setUpLeftBtn()
         setUpExchangeBtn()
+        observeSelectedDate()
     }
 
     private fun setUpRefreshLayout() {
@@ -174,6 +176,14 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
                     ButtonState.Enabled(ExchangeViewModel.ExchangeButtonText.EXCHANGE.text)
             }
             //
+        }
+    }
+
+    private fun observeSelectedDate() {
+        viewModel.selectedDate.observe(viewLifecycleOwner) {
+            viewModel.day.value = it.dayName()
+            viewModel.month.value = it.monthName()
+            viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
         }
     }
 
