@@ -84,6 +84,10 @@ dependencies {
 
     // Blur View
     implementation(libs.blurview)
+
+    // Persian calendar
+    implementation(libs.persian.calendar)
+
 }
 
 kapt {
