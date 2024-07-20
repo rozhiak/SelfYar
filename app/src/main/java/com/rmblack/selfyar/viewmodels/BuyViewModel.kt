@@ -24,7 +24,11 @@ class BuyViewModel @Inject constructor(application: Application) : AndroidViewMo
         LOADING("کمی صبر... ")
     }
 
-    val selectedDay = MutableLiveData("شنبه")
+    val dayOfMonth = MutableLiveData<String>()
+
+    val month = MutableLiveData<String>()
+
+    val day = MutableLiveData<String>()
 
     val buyBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(BuyButtonText.BUY.text))
 

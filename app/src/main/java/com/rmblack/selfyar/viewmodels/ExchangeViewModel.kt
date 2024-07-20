@@ -27,7 +27,11 @@ class ExchangeViewModel @Inject constructor(application: Application) :
         LOADING("کمی صبر... ")
     }
 
-    val selectedDay = MutableLiveData("شنبه")
+    val dayOfMonth = MutableLiveData<String>()
+
+    val month = MutableLiveData<String>()
+
+    val day = MutableLiveData<String>()
 
     val exchangeableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 

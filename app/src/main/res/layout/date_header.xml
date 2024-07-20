@@ -55,7 +55,7 @@
 
         <View
             android:id="@+id/date_devider"
-            android:layout_width="0.1dp"
+            android:layout_width="1dp"
             android:layout_height="24dp"
             android:background="?attr/colorPrimary"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -83,7 +83,7 @@
                 android:paddingTop="4dp"
                 android:text="@{day}"
                 android:textColor="?attr/colorOnPrimary"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
         </androidx.cardview.widget.CardView>

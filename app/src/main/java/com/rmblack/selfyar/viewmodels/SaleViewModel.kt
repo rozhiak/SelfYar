@@ -27,7 +27,11 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
         LOADING("کمی صبر... ")
     }
 
-    val selectedDay = MutableLiveData("شنبه")
+    val dayOfMonth = MutableLiveData<String>()
+
+    val month = MutableLiveData<String>()
+
+    val day = MutableLiveData<String>()
 
     val salableFoods = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 

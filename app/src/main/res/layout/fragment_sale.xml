@@ -44,7 +44,11 @@
                 app:layout_constraintStart_toEndOf="@id/btn_right"
                 app:layout_constraintTop_toTopOf="@id/btn_right">
 
-                <include layout="@layout/date_header" />
+                <include
+                    layout="@layout/date_header"
+                    app:day="@{vm.day}"
+                    app:dayOfMonth="@{vm.dayOfMonth}"
+                    app:month="@{vm.month}" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
