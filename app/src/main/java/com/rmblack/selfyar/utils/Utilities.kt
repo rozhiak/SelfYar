@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.FrameLayout
 import androidx.annotation.ColorInt
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.SnackbarLayout
@@ -46,10 +48,11 @@ object SnackBarUtil {
 
         val snack = Snackbar.make(parent, "", Snackbar.LENGTH_LONG)
         with(snack) {
-            view.setBackgroundColor(Color.TRANSPARENT)
             (view as SnackbarLayout).apply {
+                setBackgroundColor(Color.TRANSPARENT)
                 setPadding(0, 0, 0, 0)
                 addView(snackBinding.root, 0)
+                setTopSnackParams()
             }
 
             addCallback(object : Snackbar.Callback() {
@@ -61,5 +64,19 @@ object SnackBarUtil {
 
             show()
         }
+    }
+
+    @SuppressLint("RestrictedApi")
+    private fun SnackbarLayout.setTopSnackParams() {
+        val params = layoutParams as FrameLayout.LayoutParams
+        val sideMargin = 30
+        params.setMargins(
+            params.leftMargin + sideMargin,
+            params.topMargin,
+            params.rightMargin + sideMargin,
+            params.bottomMargin + sideMargin
+        );
+        params.gravity = Gravity.TOP
+        layoutParams = params
     }
 }
