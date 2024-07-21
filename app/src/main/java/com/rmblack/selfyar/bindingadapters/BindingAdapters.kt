@@ -25,39 +25,30 @@ import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 
-object BindingAdapters {
+object ShimmerFrameLayoutAdapters {
 
-    @BindingAdapter("meal")
+    @BindingAdapter("data_state")
     @JvmStatic
-    fun ShapeableImageView.setMealIcon(meal: Meal) {
-        val drawableRes = when (meal) {
-            Meal.LAUNCH -> R.drawable.ic_sun
-            Meal.DINNER -> R.drawable.ic_moon
+    fun <T> ShimmerFrameLayout.setDataState(state: MutableLiveData<DataState<T>>) {
+        state.value?.let {
+            when (it) {
+                is DataState.Loading -> {
+                    showShimmer(true)
+                }
+
+                is DataState.Success -> {
+                    stopShimmer()
+                    hideShimmer()
+                }
+
+                is DataState.NotDefined -> {}
+            }
         }
-        setImageResource(drawableRes)
     }
 
-    @BindingAdapter("food_status")
-    @JvmStatic
-    fun MaterialTextView.setMealStatus(status: FoodStatus) {
-        val statusString = when (status) {
-            FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
-            FoodStatus.READY_TO_SALE -> "آماده\nفروش"
-            FoodStatus.SOLD -> "فروخته\nشد"
-            FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
-        }
-        text = statusString
-    }
+}
 
-    @BindingAdapter("exchanging_foods_status")
-    @JvmStatic
-    fun MaterialTextView.setExchangingFoodsStatus(status: OnExchangeFoodsStatus) {
-        val statusString = when (status) {
-            OnExchangeFoodsStatus.ON_EXCHANGE -> "در حال\nمبادله"
-            OnExchangeFoodsStatus.EXCHANGED -> "مبادله\nشد"
-        }
-        text = statusString
-    }
+object MaterialButtonAdapters {
 
     @BindingAdapter("btn_state")
     @JvmStatic
@@ -82,23 +73,44 @@ object BindingAdapters {
         }
     }
 
-    @BindingAdapter("data_state")
+}
+
+object ShapeableIVAdapters {
+
+    @BindingAdapter("meal")
     @JvmStatic
-    fun <T> ShimmerFrameLayout.setDataState(state: MutableLiveData<DataState<T>>) {
-        state.value?.let {
-            when (it) {
-                is DataState.Loading -> {
-                    showShimmer(true)
-                }
-
-                is DataState.Success -> {
-                    stopShimmer()
-                    hideShimmer()
-                }
-
-                is DataState.NotDefined -> {}
-            }
+    fun ShapeableImageView.setMealIcon(meal: Meal) {
+        val drawableRes = when (meal) {
+            Meal.LAUNCH -> R.drawable.ic_sun
+            Meal.DINNER -> R.drawable.ic_moon
         }
+        setImageResource(drawableRes)
+    }
+
+}
+
+object MaterialTextViewAdapters {
+
+    @BindingAdapter("food_status")
+    @JvmStatic
+    fun MaterialTextView.setMealStatus(status: FoodStatus) {
+        val statusString = when (status) {
+            FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
+            FoodStatus.READY_TO_SALE -> "آماده\nفروش"
+            FoodStatus.SOLD -> "فروخته\nشد"
+            FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
+        }
+        text = statusString
+    }
+
+    @BindingAdapter("exchanging_foods_status")
+    @JvmStatic
+    fun MaterialTextView.setExchangingFoodsStatus(status: OnExchangeFoodsStatus) {
+        val statusString = when (status) {
+            OnExchangeFoodsStatus.ON_EXCHANGE -> "در حال\nمبادله"
+            OnExchangeFoodsStatus.EXCHANGED -> "مبادله\nشد"
+        }
+        text = statusString
     }
 
     @BindingAdapter("persian_num_state")
