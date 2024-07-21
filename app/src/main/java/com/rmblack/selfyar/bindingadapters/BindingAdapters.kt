@@ -87,6 +87,12 @@ object ShapeableIVAdapters {
         setImageResource(drawableRes)
     }
 
+    @BindingAdapter("srcByDrawable")
+    @JvmStatic
+    fun ShapeableImageView.setSrcCompatByDrawable(resource: Int) {
+        setImageResource(resource)
+    }
+
 }
 
 object MaterialTextViewAdapters {
