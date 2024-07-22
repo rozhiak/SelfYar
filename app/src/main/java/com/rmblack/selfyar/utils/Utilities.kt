@@ -11,9 +11,9 @@ import android.widget.FrameLayout
 import androidx.annotation.ColorInt
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.SnackbarLayout
+import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.SnackBinding
 import com.rmblack.selfyar.models.SnackData
-
 
 class Utilities {
     companion object {
@@ -29,17 +29,24 @@ class Utilities {
 
 object SnackBarUtil {
 
-    const val TEST_MSG = "پیام تست است"
+    private const val SIDE_MARGIN = 30
+
+    private const val TEST_MSG = "پیام تست است"
+
+    sealed class SnackType(val msg: String, val icon: Int) {
+        class TEST : SnackType(TEST_MSG, R.drawable.ic_university)
+    }
 
     private var currentSnackMsg: String? = null
 
     @SuppressLint("RestrictedApi")
     fun showSnackBar(
         parent: View,
-        message: String,
-        icon: Int,
         inflater: LayoutInflater,
+        snackType: SnackType
     ) {
+        val (message: String, icon: Int) = Pair(snackType.msg, snackType.icon)
+
         if (currentSnackMsg == message) return
         currentSnackMsg = message
 
@@ -52,7 +59,7 @@ object SnackBarUtil {
                 setBackgroundColor(Color.TRANSPARENT)
                 setPadding(0, 0, 0, 0)
                 addView(snackBinding.root, 0)
-                setTopSnackParams()
+                setTopSnackParams(SIDE_MARGIN)
             }
 
             addCallback(object : Snackbar.Callback() {
@@ -67,9 +74,8 @@ object SnackBarUtil {
     }
 
     @SuppressLint("RestrictedApi")
-    private fun SnackbarLayout.setTopSnackParams() {
+    private fun SnackbarLayout.setTopSnackParams(sideMargin: Int) {
         val params = layoutParams as FrameLayout.LayoutParams
-        val sideMargin = 30
         params.setMargins(
             params.leftMargin + sideMargin,
             params.topMargin,
