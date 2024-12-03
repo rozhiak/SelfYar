@@ -59,6 +59,11 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        viewModel.samadSecondPassState.value = DataState.Success(getString(R.string.hidden_password))
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
