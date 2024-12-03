@@ -19,7 +19,28 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn_home"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="16dp"
+                    android:backgroundTint="?attr/colorPrimary"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="12dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_margin="8dp"
+                        android:tint="?attr/colorOnPrimary"
+                        app:srcCompat="@drawable/ic_home" />
+
+                </androidx.cardview.widget.CardView>
+
+            </androidx.appcompat.widget.Toolbar>
 
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/main_nav_host"
@@ -40,13 +61,13 @@
             android:layout_gravity="start"
             android:backgroundTint="?attr/backgroundColor"
             android:padding="8dp"
+            android:theme="@style/NavigationItemNoRipple"
             app:drawerLayoutCornerSize="0dp"
             app:itemBackground="@drawable/drawer_item_background_selector"
             app:itemIconTint="?attr/colorPrimary"
             app:itemTextAppearance="@style/DrawerItemTextStyle"
             app:itemTextColor="?attr/colorPrimary"
-            android:theme="@style/NavigationItemNoRipple"
-            app:menu="@menu/main_navigation_menu"/>
+            app:menu="@menu/main_navigation_menu" />
 
     </androidx.drawerlayout.widget.DrawerLayout>
 

@@ -85,6 +85,7 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         setToggleForDrawer()
+        setupHomeBtn()
     }
 
     private fun setToggleForDrawer() {
@@ -97,6 +98,22 @@ class MainActivity : AppCompatActivity() {
         )
         binding.drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
+    }
+
+    private fun setupHomeBtn() {
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when(destination.id) {
+                R.id.home_fragment -> {
+                    binding.btnHome.visibility = View.GONE
+                }
+                else -> {
+                    binding.btnHome.visibility = View.VISIBLE
+                }
+            }
+        }
+        binding.btnHome.setOnClickListener {
+            navController.navigate(R.id.home_fragment)
+        }
     }
 
     private fun setUpOnBackPressed() {
