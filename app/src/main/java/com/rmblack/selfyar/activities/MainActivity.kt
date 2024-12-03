@@ -102,10 +102,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupHomeBtn() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            when(destination.id) {
+            when (destination.id) {
                 R.id.home_fragment -> {
                     binding.btnHome.visibility = View.GONE
                 }
+
                 else -> {
                     binding.btnHome.visibility = View.VISIBLE
                 }
