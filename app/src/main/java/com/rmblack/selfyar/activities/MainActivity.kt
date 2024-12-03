@@ -113,7 +113,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         binding.btnHome.setOnClickListener {
-            navController.navigate(R.id.home_fragment)
+            navController.navigate(R.id.navigate_home)
         }
     }
 
