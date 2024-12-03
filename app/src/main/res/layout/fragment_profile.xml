@@ -267,7 +267,7 @@
 
                 <com.facebook.shimmer.ShimmerFrameLayout
                     android:id="@+id/second_pass_shimmer"
-                    data_state="@{vm.samadSecondPass}"
+                    data_state="@{vm.samadSecondPassState}"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
@@ -281,7 +281,7 @@
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/tv_second_pass"
-                        persian_num_state="@{vm.samadSecondPass}"
+                        persian_num_state="@{vm.samadSecondPassState}"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/irsans"

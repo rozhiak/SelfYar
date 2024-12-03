@@ -22,7 +22,9 @@ class ProfileViewModel @Inject constructor(application: Application) :
 
     val samadCreditAmount = MutableLiveData<DataState<String>>(DataState.Loading())
 
-    val samadSecondPass = MutableLiveData<DataState<String>>(DataState.Loading())
+    val samadSecondPassState = MutableLiveData<DataState<String>>(DataState.Loading())
+
+    lateinit var samadSecondPass : String
 
     // just for test
     init {
@@ -32,7 +34,10 @@ class ProfileViewModel @Inject constructor(application: Application) :
             delay(6000)
             tokenNum.value = DataState.Success("15")
             samadCreditAmount.value = DataState.Success("20000")
-            samadSecondPass.value = DataState.Success("1534")
+
+            // when password comes from server:
+            samadSecondPassState.value = DataState.Success("●●●●")
+            samadSecondPass = "1572"
         }
     }
     //

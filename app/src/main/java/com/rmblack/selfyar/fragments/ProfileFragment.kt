@@ -10,6 +10,7 @@ import androidx.databinding.DataBindingUtil
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentProfileBinding
 import com.rmblack.selfyar.viewmodels.ProfileViewModel
+import com.rmblack.selfyar.viewmodels.data.DataState
 
 class ProfileFragment : Fragment() {
 
@@ -40,6 +41,22 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
+        handleSecondPasswordClick()
+    }
+
+    private fun handleSecondPasswordClick() {
+        binding.tvSecondPass.setOnClickListener {
+            if (viewModel.samadSecondPassState.value !is DataState.Success) return@setOnClickListener
+
+            val hiddenPassTxt = getString(R.string.hidden_password)
+            if (
+                (viewModel.samadSecondPassState.value as DataState.Success<String>).data == hiddenPassTxt
+            ) {
+                viewModel.samadSecondPassState.value = DataState.Success(viewModel.samadSecondPass)
+            } else {
+                viewModel.samadSecondPassState.value = DataState.Success(hiddenPassTxt)
+            }
+        }
     }
 
     override fun onDestroyView() {
