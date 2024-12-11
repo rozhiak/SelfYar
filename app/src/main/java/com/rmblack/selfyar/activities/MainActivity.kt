@@ -11,15 +11,22 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityMainBinding
 import com.rmblack.selfyar.databinding.DrawerHeaderBinding
+import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
+import com.rmblack.selfyar.utils.PreferencesKeys.REFRESH_TOKEN_KEY
 import com.rmblack.selfyar.utils.Utilities
+import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {

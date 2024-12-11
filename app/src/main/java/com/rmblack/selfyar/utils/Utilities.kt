@@ -33,9 +33,7 @@ object SnackBarUtil {
 
     private const val TEST_MSG = "پیام تست است"
 
-    sealed class SnackType(val msg: String, val icon: Int) {
-        class TEST : SnackType(TEST_MSG, R.drawable.ic_university)
-    }
+    data class SnackData(val msg: String, val icon: Int)
 
     private var currentSnackMsg: String? = null
 
@@ -43,9 +41,9 @@ object SnackBarUtil {
     fun showSnackBar(
         parent: View,
         inflater: LayoutInflater,
-        snackType: SnackType
+        snackData: SnackData
     ) {
-        val (message: String, icon: Int) = Pair(snackType.msg, snackType.icon)
+        val (message: String, icon: Int) = Pair(snackData.msg, snackData.icon)
 
         if (currentSnackMsg == message) return
         currentSnackMsg = message

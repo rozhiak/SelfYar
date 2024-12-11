@@ -88,6 +88,8 @@ dependencies {
     // Persian calendar
     implementation(libs.persian.calendar)
 
+    // Data store
+    implementation(libs.datastore)
 }
 
 kapt {

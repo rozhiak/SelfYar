@@ -8,5 +8,4 @@ data class LoginResponse(
     val accessToken: String?,
     @SerializedName("refresh_token")
     val refreshToken: String?,
-    val error: String?
 )

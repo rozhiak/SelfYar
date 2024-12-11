@@ -1,14 +1,23 @@
 package com.rmblack.selfyar.viewmodels
 
 import android.app.Application
+import android.content.Context
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.repository.Repository
+import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
+import com.rmblack.selfyar.utils.PreferencesKeys.REFRESH_TOKEN_KEY
+import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -28,7 +37,7 @@ class LoginViewModel @Inject constructor(
     // University spinner properties
     val universityNames = MutableLiveData<DataState<List<String>>>(DataState.Success(listOf("خواجه نصیرالدین طوسی")))
 
-    val selectedUniversityPos = MutableLiveData(0)
+    val selectedUniversityPos = MutableLiveData(1)
 
     val universityIcon: Int = R.drawable.ic_university
     // End of university spinner properties
@@ -37,10 +46,62 @@ class LoginViewModel @Inject constructor(
 
     val password = MutableLiveData<String>()
 
-    fun login() {
+    private val _loginState = MutableSharedFlow<Boolean>()
+    val loginState = _loginState.asSharedFlow()
+
+    private val _errorMsg = MutableSharedFlow<String?>()
+    val errorMsg = _errorMsg.asSharedFlow()
+
+    private fun triggerErrorMsg(errorMsg: String?) {
         viewModelScope.launch {
-            // TODO - should be completed
+            _errorMsg.emit(errorMsg)
         }
     }
 
+    private fun triggerLoginState(state: Boolean) {
+        viewModelScope.launch {
+            _loginState.emit(state)
+        }
+    }
+
+    fun login() {
+        if (username.value.isNullOrBlank()) {
+            triggerErrorMsg("شماره دانشجویی نمی تواند خالی باشد")
+            enterBtnState.value = ButtonState.Enabled(EnterButtonText.ENTER.text)
+            return
+        }
+        if (password.value.isNullOrBlank()) {
+            triggerErrorMsg("رمز عبور نمی تواند خالی باشد")
+            enterBtnState.value = ButtonState.Enabled(EnterButtonText.ENTER.text)
+            return
+        }
+        viewModelScope.launch {
+            repository.login(username.value!!, password.value!!).collect { state ->
+                when(state) {
+                    is ApiCallResult.Error -> {
+                        if (state.msg == "Api call failed: 400 ")
+                        triggerErrorMsg("نام کاربری یا رمز عبور اشتباه است.")
+                        enterBtnState.value = ButtonState.Enabled(EnterButtonText.ENTER.text)
+                    }
+                    is ApiCallResult.Loading -> {}
+                    is ApiCallResult.Success -> {
+                        state.data?.accessToken?.let { saveToDataStore(it, ACCESS_TOKEN_KEY) }
+                        state.data?.refreshToken?.let { saveToDataStore(it, REFRESH_TOKEN_KEY) }
+                        triggerLoginState(true)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun saveToDataStore(
+        value: String,
+        key: Preferences.Key<String>
+    ) {
+        viewModelScope.launch {
+            getApplication<Application>().dataStore.edit { preferences ->
+                preferences[key] = value
+            }
+        }
+    }
 }
