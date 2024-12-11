@@ -14,10 +14,12 @@ import com.rmblack.selfyar.databinding.ActivityLoginBinding
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.LoginViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
+import dagger.hilt.android.AndroidEntryPoint
 import eightbitlab.com.blurview.RenderScriptBlur
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
