@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.network.models.ApiCallResult
+import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.repository.Repository
 import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
 import com.rmblack.selfyar.utils.PreferencesKeys.REFRESH_TOKEN_KEY
@@ -16,9 +17,11 @@ import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
+import okhttp3.internal.wait
 import javax.inject.Inject
 
 @HiltViewModel
@@ -79,14 +82,13 @@ class LoginViewModel @Inject constructor(
             repository.login(username.value!!, password.value!!).collect { state ->
                 when(state) {
                     is ApiCallResult.Error -> {
-                        if (state.msg == "Api call failed: 400 ")
+                        if (state.msg == "400 ")
                         triggerErrorMsg("نام کاربری یا رمز عبور اشتباه است.")
                         enterBtnState.value = ButtonState.Enabled(EnterButtonText.ENTER.text)
                     }
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
-                        state.data?.accessToken?.let { saveToDataStore(it, ACCESS_TOKEN_KEY) }
-                        state.data?.refreshToken?.let { saveToDataStore(it, REFRESH_TOKEN_KEY) }
+                        saveTokens(state)
                         triggerLoginState(true)
                     }
                 }
@@ -94,14 +96,21 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private fun saveToDataStore(
+    private suspend fun saveTokens(state: ApiCallResult<LoginResponse>) {
+        state.data?.accessToken?.let { accessToken ->
+            saveToDataStore(accessToken, ACCESS_TOKEN_KEY)
+        }
+        state.data?.refreshToken?.let { refreshToken ->
+            saveToDataStore(refreshToken, REFRESH_TOKEN_KEY)
+        }
+    }
+
+    private suspend fun saveToDataStore(
         value: String,
         key: Preferences.Key<String>
     ) {
-        viewModelScope.launch {
-            getApplication<Application>().dataStore.edit { preferences ->
-                preferences[key] = value
-            }
+        getApplication<Application>().dataStore.edit { preferences ->
+            preferences[key] = value
         }
     }
 }

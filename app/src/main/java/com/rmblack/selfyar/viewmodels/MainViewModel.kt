@@ -4,9 +4,12 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
+import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -27,5 +30,10 @@ class MainViewModel @Inject constructor(application: Application) :
         }
     }
     //
+
+    suspend fun getAccessToken(): String {
+        val preferences = getApplication<Application>().dataStore.data.first()
+        return preferences[ACCESS_TOKEN_KEY] ?: ""
+    }
 
 }

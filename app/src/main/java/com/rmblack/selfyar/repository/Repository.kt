@@ -5,6 +5,7 @@ import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
+import com.rmblack.selfyar.network.models.response.Self
 import dagger.hilt.android.scopes.ActivityRetainedScoped
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +34,20 @@ class Repository @Inject constructor(
                 }
             )
         }.flowOn(Dispatchers.IO)
+    }
+
+    fun getSelfs(
+        accessToken: String
+    ): Flow<ApiCallResult<List<Self>>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    remoteDataSource.getSelfs(
+                        accessToken
+                    )
+                }
+            )
+        }
     }
 
 }

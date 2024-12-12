@@ -10,10 +10,13 @@ import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.OnExchangeFoods
 import com.rmblack.selfyar.models.OnExchangeFoodsStatus
+import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
+import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import saman.zamani.persiandate.PersianDate
 import javax.inject.Inject
@@ -116,5 +119,18 @@ class ExchangeViewModel @Inject constructor(application: Application) :
         return dummyOnExchangeFoodsList
     }
     //
+
+    suspend fun getAccessToken(): String {
+        val preferences = getApplication<Application>().dataStore.data.first()
+        return preferences[ACCESS_TOKEN_KEY] ?: ""
+    }
+
+    fun goToNextDay() {
+        selectedDate.value = selectedDate.value?.addDay()
+    }
+
+    fun goToPreviousDay() {
+        selectedDate.value = selectedDate.value?.subDay()
+    }
 
 }

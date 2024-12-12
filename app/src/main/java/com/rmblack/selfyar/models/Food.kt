@@ -10,9 +10,9 @@ data class Food(
     val btnState: ButtonState? = null
 )
 
-enum class Meal {
-    LAUNCH,
-    DINNER
+enum class Meal(val type: Int) {
+    LAUNCH(2),
+    DINNER(3)
 }
 
 enum class FoodStatus {

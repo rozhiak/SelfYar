@@ -22,7 +22,7 @@ abstract class BaseApiResponse {
     }
 
     private fun <T> error(errorMsg: String): ApiCallResult<T> {
-        return ApiCallResult.Error("Api call failed: $errorMsg")
+        return ApiCallResult.Error(errorMsg)
     }
 
 }

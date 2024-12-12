@@ -19,6 +19,7 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.OnExchangeFoodsStatus
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.spinner.SpinnerAdapter
 import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
@@ -164,6 +165,27 @@ object SpinnerBindingAdapters {
         }
     }
 
+    @BindingAdapter("self_data", "icon")
+    @JvmStatic
+    fun AppCompatSpinner.setSelfEntriesAndIcon(
+        dataState: DataState<List<Self>>,
+        icon: Int
+    ) {
+        when (dataState) {
+            is DataState.Success -> {
+                isEnabled = true
+                setSelfSpinnerAdapter(dataState.data, icon)
+                setSelectedItemPos(1) // Default value
+            }
+
+            is DataState.NotDefined -> {
+                isEnabled = false
+            }
+
+            is DataState.Loading -> {}
+        }
+    }
+
     private fun AppCompatSpinner.setSpinnerAdapter(
         data: List<String>,
         icon: Int
@@ -173,6 +195,21 @@ object SpinnerBindingAdapters {
                 context,
                 android.R.layout.simple_spinner_item,
                 data,
+                tag as String,
+                icon
+            )
+        this.adapter = adapter
+    }
+
+    private fun AppCompatSpinner.setSelfSpinnerAdapter(
+        data: List<Self>,
+        icon: Int
+    ) {
+        val adapter =
+            SpinnerAdapter(
+                context,
+                android.R.layout.simple_spinner_item,
+                data.map { it.name },
                 tag as String,
                 icon
             )

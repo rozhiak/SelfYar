@@ -150,13 +150,13 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
 
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
-            // TODO change current day to next day
+            viewModel.goToNextDay()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
-            // TODO change current day to previous day
+            viewModel.goToPreviousDay()
         }
     }
 
