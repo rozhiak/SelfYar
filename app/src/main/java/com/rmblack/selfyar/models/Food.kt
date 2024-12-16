@@ -33,6 +33,7 @@ enum class Meal(val code: Int) {
 enum class FoodStatus {
     READY_TO_SALE,
     SOLD,
+    BOUGHT,
     FINDING_BUYER,
     FINDING_SELLER
 }

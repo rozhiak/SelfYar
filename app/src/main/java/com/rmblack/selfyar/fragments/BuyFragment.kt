@@ -7,14 +7,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodOnBuy
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
 import com.rmblack.selfyar.utils.PersianNum
@@ -61,16 +60,20 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         setUpLeftBtn()
         setUpBuyBtn()
         observeSelectedDate()
+        observeSelectedMealPos()
+        observeSelectedSelfPos()
+    }
 
-
-        viewModel.selectedMealPos.observe(viewLifecycleOwner) {
-            viewModel.getFoods()
-        }
-
+    private fun observeSelectedSelfPos() {
         viewModel.selectedSelfPos.observe(viewLifecycleOwner) {
-            viewModel.getFoods()
+            viewModel.fetchFoods()
         }
+    }
 
+    private fun observeSelectedMealPos() {
+        viewModel.selectedMealPos.observe(viewLifecycleOwner) {
+            viewModel.fetchFoods()
+        }
     }
 
     private fun setUpRefreshLayout() {
@@ -101,11 +104,16 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
                     binding.rvFoodsOnBuy.visibility = View.VISIBLE
                     binding.foodsOnBuyShimmer.visibility = View.GONE
                     onBuyAdapter.submitList(dataState.data)
+                    if (dataState.data.isEmpty())
+                        shouldShowEmpty(true)
+                    else
+                        shouldShowEmpty(false)
                 }
 
                 is DataState.Loading -> {
                     binding.rvFoodsOnBuy.visibility = View.GONE
                     binding.foodsOnBuyShimmer.visibility = View.VISIBLE
+                    shouldShowEmpty(false)
                 }
 
                 is DataState.NotDefined -> {}
@@ -113,17 +121,27 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         }
     }
 
+    private fun shouldShowEmpty(showEmpty: Boolean) {
+        if (showEmpty) {
+            binding.ivEmpty.visibility = View.VISIBLE
+            binding.tvEmpty.visibility = View.VISIBLE
+        } else {
+            binding.ivEmpty.visibility = View.INVISIBLE
+            binding.tvEmpty.visibility = View.INVISIBLE
+        }
+    }
+
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
             viewModel.goToPreviousDay()
-            viewModel.getFoods()
+            viewModel.fetchFoods()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
             viewModel.goToNextDay()
-            viewModel.getFoods()
+            viewModel.fetchFoods()
         }
     }
 
@@ -159,7 +177,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         _binding = null
     }
 
-    override fun onOnSaleFoodClicked(food: Food) {
+    override fun onOnSaleFoodClicked(food: FoodOnBuy) {
         // TODO("Not yet implemented")
     }
 

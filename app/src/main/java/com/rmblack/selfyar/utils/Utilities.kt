@@ -13,6 +13,9 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.SnackbarLayout
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.SnackBinding
+import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodStatus
+import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.SnackData
 
 class Utilities {
@@ -83,4 +86,28 @@ object SnackBarUtil {
         params.gravity = Gravity.TOP
         layoutParams = params
     }
+
+    fun createDummyFood(): Food {
+        return Food(
+            name = "آیتمی برای نمایش وجود ندارد",
+            selfName = "",
+            meal = Meal.LAUNCH,
+            status = FoodStatus.READY_TO_SALE,
+            null,
+            false,
+            "",
+            false,
+            0,
+            forExchange = false,
+            sold = false,
+            forSale = false,
+            forSaleOnSamad = false,
+            mealTypeId = 0,
+            price = 0,
+            reserved = false,
+            selfId = 0,
+            soldOnSamad = false
+        )
+    }
+
 }

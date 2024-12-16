@@ -1,6 +1,7 @@
 package com.rmblack.selfyar.repository
 
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodOnBuy
 import com.rmblack.selfyar.network.api.BaseApiResponse
 import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
@@ -69,6 +70,14 @@ class Repository @Inject constructor(
                         accessToken
                     )
                 }
+            )
+        }
+    }
+
+    fun getFoodsOnBuy(accessToken: String): Flow<ApiCallResult<List<FoodOnBuy>>> {
+        return flow {
+            emit(
+                safeApiCall { remoteDataSource.getFoodsOnBuy(accessToken) }
             )
         }
     }
