@@ -1,5 +1,8 @@
-package com.rmblack.selfyar.models
+package com.rmblack.selfyar.network.models.response
 
+import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodStatus
+import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.utils.SnackBarUtil.createDummyFood
 
 data class FoodOnBuy(

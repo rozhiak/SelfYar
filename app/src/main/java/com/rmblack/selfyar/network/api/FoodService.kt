@@ -1,9 +1,10 @@
 package com.rmblack.selfyar.network.api
 
 import com.rmblack.selfyar.models.Food
-import com.rmblack.selfyar.models.FoodOnBuy
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
+import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.Self
 import retrofit2.Response
 import retrofit2.http.Body
@@ -37,5 +38,10 @@ interface FoodService {
     suspend fun getFoodsOnBuy(
         @Header("Authorization") accessToken: String,
     ): Response<List<FoodOnBuy>>
+
+    @GET("api/v1/auth/profile/")
+    suspend fun getProfile(
+        @Header("Authorization") accessToken: String,
+    ): Response<ProfileResponse>
 
 }

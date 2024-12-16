@@ -246,9 +246,11 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
                     android:tint="?attr/colorOnSecondary"
                     app:layout_constraintStart_toStartOf="@id/iv_samad"
                     app:layout_constraintTop_toBottomOf="@id/iv_samad"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:srcCompat="@drawable/ic_password" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -291,24 +293,6 @@
                         android:textStyle="bold" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_redirect_to_samad"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="12dp"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginBottom="16dp"
-                    android:backgroundTint="?attr/colorOnSecondary"
-                    android:fontFamily="@font/irsans"
-                    android:paddingTop="10dp"
-                    android:text="@string/move_to_samad_page"
-                    android:textColor="?attr/colorSecondary"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="8dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/iv_password" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

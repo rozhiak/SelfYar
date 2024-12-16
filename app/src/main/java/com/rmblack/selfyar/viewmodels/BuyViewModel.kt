@@ -6,8 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
-import com.rmblack.selfyar.models.FoodOnBuy
-import com.rmblack.selfyar.models.FoodStatus
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.response.Self

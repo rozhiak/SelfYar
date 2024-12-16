@@ -24,6 +24,8 @@ class RemoteDataSource @Inject constructor(private val foodService: FoodService)
 
     suspend fun getFoodsOnBuy(accessToken: String) = foodService.getFoodsOnBuy(accessToken.appendBearer())
 
+    suspend fun getProfile(accessToken: String) = foodService.getProfile(accessToken.appendBearer())
+
     private fun String.appendBearer() = "Bearer $this"
 
 }

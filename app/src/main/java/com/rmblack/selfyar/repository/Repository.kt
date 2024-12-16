@@ -1,12 +1,13 @@
 package com.rmblack.selfyar.repository
 
 import com.rmblack.selfyar.models.Food
-import com.rmblack.selfyar.models.FoodOnBuy
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.api.BaseApiResponse
 import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
+import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.Self
 import dagger.hilt.android.scopes.ActivityRetainedScoped
 import kotlinx.coroutines.Dispatchers
@@ -78,6 +79,14 @@ class Repository @Inject constructor(
         return flow {
             emit(
                 safeApiCall { remoteDataSource.getFoodsOnBuy(accessToken) }
+            )
+        }
+    }
+
+    fun getProfile(accessToken: String): Flow<ApiCallResult<ProfileResponse>> {
+        return flow {
+            emit(
+                safeApiCall { remoteDataSource.getProfile(accessToken) }
             )
         }
     }

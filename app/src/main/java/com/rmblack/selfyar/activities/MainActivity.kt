@@ -150,6 +150,7 @@ class MainActivity : AppCompatActivity() {
     private fun setUpDrawerLayout() {
         binding.drawerLayout.setScrimColor(Color.TRANSPARENT)
         anchorMainToNavView()
+        viewModel.getProfile()
     }
 
     private fun anchorMainToNavView() {

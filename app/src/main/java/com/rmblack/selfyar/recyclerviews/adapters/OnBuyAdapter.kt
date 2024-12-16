@@ -5,8 +5,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.databinding.ItemFoodBinding
-import com.rmblack.selfyar.models.FoodOnBuy
-import com.rmblack.selfyar.models.convertToFood
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
+import com.rmblack.selfyar.network.models.response.convertToFood
 import com.rmblack.selfyar.recyclerviews.diffutils.OnBuyFoodDiffUtil
 
 class OnBuyFoodVH(

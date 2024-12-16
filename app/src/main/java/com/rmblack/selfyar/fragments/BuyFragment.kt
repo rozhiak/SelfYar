@@ -12,8 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
-import com.rmblack.selfyar.models.Food
-import com.rmblack.selfyar.models.FoodOnBuy
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
 import com.rmblack.selfyar.utils.PersianNum
