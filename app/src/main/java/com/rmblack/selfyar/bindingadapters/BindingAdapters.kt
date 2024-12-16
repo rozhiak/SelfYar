@@ -247,7 +247,7 @@ object SpinnerBindingAdapters {
             SpinnerAdapter(
                 context,
                 android.R.layout.simple_spinner_item,
-                data.map { it.name },
+                data.map { it.name.substringAfter("-").trim() },
                 tag as String,
                 icon
             )

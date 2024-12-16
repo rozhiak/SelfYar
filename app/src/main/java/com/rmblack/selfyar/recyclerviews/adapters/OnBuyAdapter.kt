@@ -16,7 +16,7 @@ class OnBuyFoodVH(
     fun bind(food: FoodOnBuy) {
         binding.food = food.convertToFood()
         binding.rootCard.setOnClickListener {
-            clickCallback.onOnSaleFoodClicked(food)
+            clickCallback.onOnBuyFoodClicked(food)
         }
     }
 }
@@ -35,5 +35,5 @@ class OnBuyAdapter(private val onBuyFoodClickCallback: OnBuyFoodClickCallback) :
 }
 
 interface OnBuyFoodClickCallback {
-    fun onOnSaleFoodClicked(food: FoodOnBuy)
+    fun onOnBuyFoodClicked(food: FoodOnBuy)
 }

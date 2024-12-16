@@ -88,7 +88,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         )
         binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
-            // TODO fetch and refresh data
+            viewModel.fetchBuyScreenData()
         }
     }
 
@@ -177,7 +177,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         _binding = null
     }
 
-    override fun onOnSaleFoodClicked(food: FoodOnBuy) {
+    override fun onOnBuyFoodClicked(food: FoodOnBuy) {
         // TODO("Not yet implemented")
     }
 

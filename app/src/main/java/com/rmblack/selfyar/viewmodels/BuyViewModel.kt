@@ -82,7 +82,7 @@ class BuyViewModel @Inject constructor(
         }
     }
 
-    private fun fetchBuyScreenData() {
+    fun fetchBuyScreenData() {
         fetchSelfs()
         fetchFoods()
         getFoodsOnBuy()
