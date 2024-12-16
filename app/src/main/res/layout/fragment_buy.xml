@@ -162,7 +162,7 @@
 
                     <androidx.appcompat.widget.AppCompatSpinner
                         android:id="@+id/foods_spinner"
-                        data="@{vm.foodNames}"
+                        food_data="@{vm.foodNames}"
                         icon="@{vm.foodIcon}"
                         selected_item_pos="@={vm.selectedFoodPos}"
                         android:layout_width="match_parent"

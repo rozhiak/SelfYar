@@ -16,6 +16,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.OnExchangeFoodsStatus
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
@@ -184,6 +185,42 @@ object SpinnerBindingAdapters {
 
             is DataState.Loading -> {}
         }
+    }
+
+    @BindingAdapter("food_data", "icon")
+    @JvmStatic
+    fun AppCompatSpinner.setFoodsEntriesAndIcon(
+        dataState: DataState<List<Food>>,
+        icon: Int
+    ) {
+        when (dataState) {
+            is DataState.Success -> {
+                isEnabled = true
+                setFoodsSpinnerAdapter(dataState.data, icon)
+                setSelectedItemPos(1) // Default value
+            }
+
+            is DataState.NotDefined -> {
+                isEnabled = false
+            }
+
+            is DataState.Loading -> {}
+        }
+    }
+
+    private fun AppCompatSpinner.setFoodsSpinnerAdapter(
+        data: List<Food>,
+        icon: Int
+    ) {
+        val adapter =
+            SpinnerAdapter(
+                context,
+                android.R.layout.simple_spinner_item,
+                data.map { it.name.substringBefore("+").trim() },
+                tag as String,
+                icon
+            )
+        this.adapter = adapter
     }
 
     private fun AppCompatSpinner.setSpinnerAdapter(

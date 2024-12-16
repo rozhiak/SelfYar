@@ -1,5 +1,6 @@
 package com.rmblack.selfyar.network.api
 
+import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.Self
@@ -8,6 +9,8 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface FoodService {
 
@@ -20,5 +23,13 @@ interface FoodService {
     suspend fun getSelfs(
         @Header("Authorization") accessToken: String
     ): Response<List<Self>>
+
+    @GET("api/v1/samad/self/{selfID}/meals/")
+    suspend fun getFoods(
+        @Path("selfID") selfID: Int,
+        @Header("Authorization") accessToken: String,
+        @Query("date") date: String,
+        @Query("mealType") mealType: Int
+    ): Response<List<Food>>
 
 }

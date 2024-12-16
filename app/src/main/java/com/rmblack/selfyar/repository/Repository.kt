@@ -1,5 +1,6 @@
 package com.rmblack.selfyar.repository
 
+import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.api.BaseApiResponse
 import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
@@ -11,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import saman.zamani.persiandate.PersianDate
 import javax.inject.Inject
 
 @ActivityRetainedScoped
@@ -43,6 +45,27 @@ class Repository @Inject constructor(
             emit(
                 safeApiCall {
                     remoteDataSource.getSelfs(
+                        accessToken
+                    )
+                }
+            )
+        }
+    }
+
+    fun getFoods(
+        selfID: Int,
+        date: PersianDate,
+        mealType: Int,
+        accessToken: String
+    ): Flow<ApiCallResult<List<Food>>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    val dateForServer = "${date.grgYear}-${date.grgMonth}-${date.grgDay}"
+                    remoteDataSource.getFoods(
+                        selfID,
+                        dateForServer,
+                        mealType,
                         accessToken
                     )
                 }

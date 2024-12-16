@@ -54,40 +54,8 @@ class SaleViewModel @Inject constructor(application: Application) : AndroidViewM
     }
 
     private fun fetchData() {
-        // Just for test
-        viewModelScope.launch {
-            delay(3000)
-            foodsOnSale.value = DataState.Success(generateDummyFoodList(5))
-            salableFoods.value = DataState.Success(generateDummyFoodList(5))
-        }
-        //
+
     }
-
-    // Just for tests
-    private fun generateDummyFoodList(size: Int): List<Food> {
-        val dummyFoodList = mutableListOf<Food>()
-
-        for (i in 0 until size) {
-            val name = "Food ${i + 1}"
-            val selfName = "Self Name ${i + 1}"
-            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = generateRandomFoodStatus()
-            val food =
-                Food(name, selfName, meal, status, ButtonState.Enabled(SaleButtonText.SALE.text))
-            dummyFoodList.add(food)
-        }
-
-        return dummyFoodList
-    }
-
-    private fun generateRandomFoodStatus(): FoodStatus {
-        return when (Random.nextInt(3)) {
-            0 -> FoodStatus.READY_TO_SALE
-            1 -> FoodStatus.SOLD
-            else -> FoodStatus.FINDING_BUYER
-        }
-    }
-    //
 
     suspend fun getAccessToken(): String {
         val preferences = getApplication<Application>().dataStore.data.first()

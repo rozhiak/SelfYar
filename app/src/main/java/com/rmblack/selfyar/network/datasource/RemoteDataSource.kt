@@ -10,4 +10,16 @@ class RemoteDataSource @Inject constructor(private val foodService: FoodService)
 
     suspend fun getSelfs(accessToken: String) = foodService.getSelfs("Bearer $accessToken")
 
+    suspend fun getFoods(
+        selfID: Int,
+        date: String,
+        mealType: Int,
+        accessToken: String
+    ) = foodService.getFoods(
+        selfID,
+        "Bearer $accessToken",
+        date,
+        mealType
+    )
+
 }

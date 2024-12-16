@@ -7,7 +7,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
@@ -59,6 +61,16 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         setUpLeftBtn()
         setUpBuyBtn()
         observeSelectedDate()
+
+
+        viewModel.selectedMealPos.observe(viewLifecycleOwner) {
+            viewModel.getFoods()
+        }
+
+        viewModel.selectedSelfPos.observe(viewLifecycleOwner) {
+            viewModel.getFoods()
+        }
+
     }
 
     private fun setUpRefreshLayout() {
@@ -104,12 +116,14 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
             viewModel.goToPreviousDay()
+            viewModel.getFoods()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
             viewModel.goToNextDay()
+            viewModel.getFoods()
         }
     }
 

@@ -64,7 +64,6 @@ class ExchangeViewModel @Inject constructor(application: Application) :
     init {
         viewModelScope.launch {
             delay(3000)
-            exchangeableFoods.value = DataState.Success(generateDummyFoodList(3))
 
             selfNames.value =
                 DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
@@ -75,21 +74,6 @@ class ExchangeViewModel @Inject constructor(application: Application) :
             onExchangeFoods.value =
                 DataState.Success(generateDummyOnExchangeFoodsList(5))
         }
-    }
-
-    private fun generateDummyFoodList(size: Int): List<Food> {
-        val dummyFoodList = mutableListOf<Food>()
-
-        for (i in 0 until size) {
-            val name = "Food ${i + 1}"
-            val selfName = "Self Name ${i + 1}"
-            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = FoodStatus.FINDING_SELLER
-            val food = Food(name, selfName, meal, status)
-            dummyFoodList.add(food)
-        }
-
-        return dummyFoodList
     }
 
     private fun generateDummyOnExchangeFoodsList(size: Int): List<OnExchangeFoods> {

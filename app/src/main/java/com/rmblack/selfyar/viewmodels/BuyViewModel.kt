@@ -6,6 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodStatus
+import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.repository.Repository
@@ -14,7 +16,6 @@ import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import saman.zamani.persiandate.PersianDate
@@ -58,7 +59,7 @@ class BuyViewModel @Inject constructor(
     val mealIcon: Int = R.drawable.ic_sun_moon
 
     // Food properties
-    val foodNames = MutableLiveData<DataState<List<String>>>(DataState.Loading())
+    val foodNames = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
 
     val selectedFoodPos = MutableLiveData(1)
 
@@ -94,6 +95,7 @@ class BuyViewModel @Inject constructor(
                     }
                 }
             }
+            getFoods()
         }
     }
 
@@ -108,6 +110,62 @@ class BuyViewModel @Inject constructor(
 
     fun goToPreviousDay() {
         selectedDate.value = selectedDate.value?.subDay()
+    }
+
+    fun getFoods() {
+
+        foodNames.value = DataState.Loading()
+
+        if (selfNames.value !is DataState.Success) return
+        if (selectedDate.value == null) return
+        if (selectedMealPos.value == null) return
+
+        viewModelScope.launch {
+            repository.getFoods(
+                (selfNames.value as DataState.Success).data[selectedSelfPos.value!! - 1].id,
+                selectedDate.value!!,
+                if (selectedMealPos.value!! == 1) Meal.LAUNCH.code else Meal.DINNER.code,
+                getAccessToken()
+            ) .collect { state ->
+                when(state) {
+                    is ApiCallResult.Error -> {
+                        foodNames.value = DataState.NotDefined()
+                    }
+                    is ApiCallResult.Loading -> {
+                        foodNames.value = DataState.Loading()
+                    }
+                    is ApiCallResult.Success -> {
+                        state.data?.let {
+                            if (it.isNotEmpty()) {
+                                foodNames.value = DataState.Success(state.data)
+                            } else {
+                                val food = Food(
+                                    "آیتمی برای نمایش وجود ندارد",
+                                    "",
+                                    Meal.LAUNCH,
+                                    FoodStatus.READY_TO_SALE,
+                                    null,
+                                    false,
+                                    "",
+                                    false,
+                                    0,
+                                    forExchange = false,
+                                    sold = false,
+                                    forSale = false,
+                                    forSaleOnSamad = false,
+                                    mealTypeId = 0,
+                                    price = 0,
+                                    reserved = false,
+                                    selfId = 0,
+                                    soldOnSamad = false
+                                )
+                                foodNames.value = DataState.Success(listOf(food))
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
 }
