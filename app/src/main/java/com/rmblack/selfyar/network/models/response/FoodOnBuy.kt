@@ -17,13 +17,14 @@ data class FoodOnBuy(
     val price: Int,
     val date: String,
     val selfId: Int,
-    val code: String
+    val code: String,
+    val selfName: String
 )
 
 fun FoodOnBuy.convertToFood(): Food {
     return createDummyFood().copy(
-        name = mealName,
-        selfName = selfId.toString(),
+        name = mealName.substringBefore("+").trim(),
+        selfName = selfName.substringAfter(" ").trim(),
         status = if (bought) FoodStatus.BOUGHT else FoodStatus.FINDING_BUYER,
         meal = if (mealTypeId == Meal.LAUNCH.code) Meal.LAUNCH else Meal.DINNER
     )

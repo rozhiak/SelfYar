@@ -1,6 +1,7 @@
 package com.rmblack.selfyar.network.api
 
 import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
@@ -37,11 +38,18 @@ interface FoodService {
     @GET("api/v1/buy/")
     suspend fun getFoodsOnBuy(
         @Header("Authorization") accessToken: String,
+        @Query("date") date: String
     ): Response<List<FoodOnBuy>>
 
     @GET("api/v1/auth/profile/")
     suspend fun getProfile(
         @Header("Authorization") accessToken: String,
     ): Response<ProfileResponse>
+
+    @POST("api/v1/buy/")
+    suspend fun buyFood(
+        @Header("Authorization") accessToken: String,
+        @Body buyFoodRequest: BuyFoodRequest
+    ): Response<FoodOnBuy>
 
 }

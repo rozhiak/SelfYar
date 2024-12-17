@@ -7,7 +7,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
@@ -16,13 +18,14 @@ import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
 import com.rmblack.selfyar.utils.PersianNum
+import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.BuyViewModel
-import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.internal.notify
 
 @AndroidEntryPoint
 class BuyFragment : Fragment(), OnBuyFoodClickCallback {
@@ -61,6 +64,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         observeSelectedDate()
         observeSelectedMealPos()
         observeSelectedSelfPos()
+        observeErrorMsg()
     }
 
     private fun observeSelectedSelfPos() {
@@ -88,6 +92,10 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
             viewModel.fetchBuyScreenData()
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(1500)
+                binding.refreshLayout.isRefreshing = false
+            }
         }
     }
 
@@ -110,6 +118,8 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
                 }
 
                 is DataState.Loading -> {
+                    onBuyAdapter.submitList(emptyList())
+                    onBuyAdapter.notifyDataSetChanged()
                     binding.rvFoodsOnBuy.visibility = View.GONE
                     binding.foodsOnBuyShimmer.visibility = View.VISIBLE
                     shouldShowEmpty(false)
@@ -134,6 +144,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         binding.btnRight.setOnClickListener {
             viewModel.goToPreviousDay()
             viewModel.fetchFoods()
+            viewModel.fetchFoodsOnBuy()
         }
     }
 
@@ -141,6 +152,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         binding.btnLeft.setOnClickListener {
             viewModel.goToNextDay()
             viewModel.fetchFoods()
+            viewModel.fetchFoodsOnBuy()
         }
     }
 
@@ -148,18 +160,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         bindProgressButton(binding.btnBuy)
 
         binding.btnBuy.setOnClickListener {
-            viewModel.buyBtnState.value =
-                ButtonState.Loading(BuyViewModel.BuyButtonText.LOADING.text)
-
-            // TODO perform buy process.
-
-            // Delete this code
-            lifecycleScope.launch {
-                delay(3000)
-                viewModel.buyBtnState.value =
-                    ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
-            }
-            //
+            viewModel.buy()
         }
     }
 
@@ -168,6 +169,20 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
+        }
+    }
+
+    private fun observeErrorMsg() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorMsg.collect {
+                    SnackBarUtil.showSnackBar(
+                        binding.root,
+                        layoutInflater,
+                        SnackBarUtil.SnackData(it ?: "", R.drawable.ic_error)
+                    )
+                }
+            }
         }
     }
 

@@ -22,19 +22,9 @@ class MainViewModel @Inject constructor(
 ) :
     AndroidViewModel(application) {
 
-    val tokenNumbers = MutableLiveData<DataState<String>>(DataState.Loading())
+//    val tokenNumbers = MutableLiveData<DataState<String>>(DataState.Loading())
 
     val username = MutableLiveData<String>()
-
-    // just for test
-    init {
-        viewModelScope.launch {
-            username.value = "آرین دلیری"
-            delay(4000)
-            tokenNumbers.value = DataState.Success("15")
-        }
-    }
-    //
 
     suspend fun getAccessToken(): String {
         val preferences = getApplication<Application>().dataStore.data.first()
@@ -49,7 +39,7 @@ class MainViewModel @Inject constructor(
                     is ApiCallResult.Loading -> {}
 
                     is ApiCallResult.Success -> {
-                        username.value = res.data?.firstName + " " + res.data?.lastName
+                        username.value = res.data?.name ?: ""
                     }
                 }
             }

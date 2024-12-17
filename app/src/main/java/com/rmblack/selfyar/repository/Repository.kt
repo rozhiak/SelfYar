@@ -5,6 +5,7 @@ import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.api.BaseApiResponse
 import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
+import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.ProfileResponse
@@ -75,10 +76,18 @@ class Repository @Inject constructor(
         }
     }
 
-    fun getFoodsOnBuy(accessToken: String): Flow<ApiCallResult<List<FoodOnBuy>>> {
+    fun getFoodsOnBuy(
+        accessToken: String,
+        date: PersianDate
+    ): Flow<ApiCallResult<List<FoodOnBuy>>> {
         return flow {
             emit(
-                safeApiCall { remoteDataSource.getFoodsOnBuy(accessToken) }
+                safeApiCall {
+                    remoteDataSource.getFoodsOnBuy(
+                        accessToken,
+                        "${date.grgYear}-${date.grgMonth}-${date.grgDay}"
+                    )
+                }
             )
         }
     }
@@ -87,6 +96,32 @@ class Repository @Inject constructor(
         return flow {
             emit(
                 safeApiCall { remoteDataSource.getProfile(accessToken) }
+            )
+        }
+    }
+
+    fun buyFood(
+        accessToken: String,
+        foodId: Int,
+        mealTypeId: Int,
+        price: Int,
+        selfId: Int,
+        date: String
+    ): Flow<ApiCallResult<FoodOnBuy>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    remoteDataSource.buyFood(
+                        accessToken,
+                        BuyFoodRequest(
+                            foodId,
+                            mealTypeId,
+                            price,
+                            selfId,
+                            date
+                        )
+                    )
+                }
             )
         }
     }

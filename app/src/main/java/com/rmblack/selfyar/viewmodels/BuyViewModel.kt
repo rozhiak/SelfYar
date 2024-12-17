@@ -12,11 +12,12 @@ import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.repository.Repository
 import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
-import com.rmblack.selfyar.utils.SnackBarUtil.createDummyFood
 import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import saman.zamani.persiandate.PersianDate
@@ -66,31 +67,36 @@ class BuyViewModel @Inject constructor(
 
     val foodIcon: Int = R.drawable.ic_food
 
+    // Error Msg
+    private val _errorMsg = MutableSharedFlow<String?>()
+    val errorMsg = _errorMsg.asSharedFlow()
+
+    private fun triggerErrorMsg(errorMsg: String?) {
+        viewModelScope.launch {
+            _errorMsg.emit(errorMsg)
+        }
+    }
+
     init {
         viewModelScope.launch {
-
             fetchBuyScreenData()
-
             mealNames.value = DataState.Success(
                 listOf(
                     "ناهار",
                     "شام"
                 )
             )
-
         }
     }
 
     fun fetchBuyScreenData() {
         fetchSelfs()
         fetchFoods()
-        getFoodsOnBuy()
+        fetchFoodsOnBuy()
     }
 
     private fun fetchSelfs() {
-
         selfNames.value = DataState.Loading()
-
         viewModelScope.launch {
             repository.getSelfs(getAccessToken()).collect { res ->
                 when (res) {
@@ -123,9 +129,7 @@ class BuyViewModel @Inject constructor(
     }
 
     fun fetchFoods() {
-
         foodNames.value = DataState.Loading()
-
         if (selfNames.value !is DataState.Success) return
         if (selectedDate.value == null) return
         if (selectedMealPos.value == null) return
@@ -148,12 +152,7 @@ class BuyViewModel @Inject constructor(
 
                     is ApiCallResult.Success -> {
                         state.data?.let {
-                            if (it.isNotEmpty()) {
-                                foodNames.value = DataState.Success(state.data)
-                            } else {
-                                val food = createDummyFood()
-                                foodNames.value = DataState.Success(listOf(food))
-                            }
+                            foodNames.value = DataState.Success(state.data)
                         }
                     }
                 }
@@ -161,9 +160,13 @@ class BuyViewModel @Inject constructor(
         }
     }
 
-    private fun getFoodsOnBuy() {
+    fun fetchFoodsOnBuy() {
+        foodsOnBuy.value = DataState.Loading()
         viewModelScope.launch {
-            repository.getFoodsOnBuy(getAccessToken()).collect { res ->
+            repository.getFoodsOnBuy(
+                getAccessToken(),
+                selectedDate.value!!
+            ).collect { res ->
                 when (res) {
                     is ApiCallResult.Error -> {}
                     is ApiCallResult.Loading -> {
@@ -174,6 +177,47 @@ class BuyViewModel @Inject constructor(
                         res.data?.let {
                             foodsOnBuy.value = DataState.Success(res.data)
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    fun buy() {
+        if (foodNames.value !is DataState.Success) return
+        if (selectedFoodPos.value == null) return
+
+        buyBtnState.value = ButtonState.Loading(BuyButtonText.LOADING.text)
+
+        val foodId =
+            ((foodNames.value) as DataState.Success).data[selectedFoodPos.value!! - 1].foodId
+        val mealTypeId = if (selectedMealPos.value == 1) Meal.LAUNCH.code else Meal.DINNER.code
+        val price = ((foodNames.value) as DataState.Success).data[selectedFoodPos.value!! - 1].price
+        val selfId =
+            ((foodNames.value) as DataState.Success).data[selectedFoodPos.value!! - 1].selfId
+        val date =
+            "${selectedDate.value?.grgYear}-${selectedDate.value?.grgMonth}-${selectedDate.value?.grgDay}"
+
+
+        viewModelScope.launch {
+            repository.buyFood(
+                getAccessToken(),
+                foodId,
+                mealTypeId,
+                price,
+                selfId,
+                date
+            ).collect { state ->
+                when (state) {
+                    is ApiCallResult.Error -> {
+                        triggerErrorMsg("!مشکلی در اتصال به وجود آمده")
+                        buyBtnState.value = ButtonState.Enabled(BuyButtonText.BUY.text)
+                    }
+
+                    is ApiCallResult.Loading -> {}
+                    is ApiCallResult.Success -> {
+                        buyBtnState.value = ButtonState.Enabled(BuyButtonText.BUY.text)
+                        fetchFoodsOnBuy()
                     }
                 }
             }

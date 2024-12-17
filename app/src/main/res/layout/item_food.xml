@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -40,25 +41,24 @@
                 android:fontFamily="@font/irsans"
                 android:text="@{food.name}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="16sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="@id/tv_self_name"
-                app:layout_constraintStart_toStartOf="@id/tv_self_name"
+                android:layout_marginStart="12dp"
+                app:layout_constraintStart_toEndOf="@id/view_rect"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_self_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.selfName}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/view_rect"
+                app:layout_constraintStart_toStartOf="@id/tv_food_title"
                 app:layout_constraintTop_toBottomOf="@id/tv_food_title" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -71,7 +71,7 @@
                 android:lineSpacingExtra="4dp"
                 android:textAlignment="center"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="15sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/iv_meal"

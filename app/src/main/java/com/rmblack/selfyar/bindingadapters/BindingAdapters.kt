@@ -103,7 +103,7 @@ object MaterialTextViewAdapters {
     @JvmStatic
     fun MaterialTextView.setMealStatus(status: FoodStatus) {
         val statusString = when (status) {
-            FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
+            FoodStatus.FINDING_BUYER -> "جستجوی\nخـریـدار"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
             FoodStatus.SOLD -> "فروخته\nشد"
             FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
@@ -213,11 +213,13 @@ object SpinnerBindingAdapters {
         data: List<Food>,
         icon: Int
     ) {
+        val emptyList = listOf("موردی برای نمایش وجود ندارد")
+        val namesList = data.map { it.name.substringBefore("+").trim() }
         val adapter =
             SpinnerAdapter(
                 context,
                 android.R.layout.simple_spinner_item,
-                data.map { it.name.substringBefore("+").trim() },
+                if (data.isEmpty()) emptyList else namesList,
                 tag as String,
                 icon
             )
