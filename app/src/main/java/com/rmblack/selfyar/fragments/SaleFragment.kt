@@ -25,10 +25,12 @@ import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.SaleViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.properties.Delegates
 
+@AndroidEntryPoint
 class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
     private var colorSecondary by Delegates.notNull<Int>()

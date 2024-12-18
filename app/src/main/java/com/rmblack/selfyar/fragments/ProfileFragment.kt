@@ -1,5 +1,6 @@
 package com.rmblack.selfyar.fragments
 
+import android.content.Intent
 import androidx.fragment.app.viewModels
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -8,10 +9,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.activities.LoginActivity
 import com.rmblack.selfyar.databinding.FragmentProfileBinding
 import com.rmblack.selfyar.viewmodels.ProfileViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ProfileFragment : Fragment() {
 
     private val viewModel: ProfileViewModel by viewModels()
@@ -42,6 +46,8 @@ class ProfileFragment : Fragment() {
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
         handleSecondPasswordClick()
+        viewModel.fetchProfileInfo()
+        handleLogout()
     }
 
     private fun handleSecondPasswordClick() {
@@ -56,6 +62,15 @@ class ProfileFragment : Fragment() {
             } else {
                 viewModel.samadSecondPassState.value = DataState.Success(hiddenPassTxt)
             }
+        }
+    }
+
+    private fun handleLogout() {
+        binding.btnExit.setOnClickListener {
+            viewModel.onLogout()
+            val logoutIntent = Intent(requireContext(), LoginActivity::class.java)
+            logoutIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
+            startActivity(logoutIntent)
         }
     }
 
