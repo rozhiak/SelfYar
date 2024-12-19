@@ -16,6 +16,8 @@ import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import saman.zamani.persiandate.PersianDate
@@ -59,6 +61,10 @@ class ExchangeViewModel @Inject constructor(application: Application) :
     val foodIcon: Int = R.drawable.ic_food
 
     val onExchangeFoods = MutableLiveData<DataState<List<OnExchangeFoods>>>(DataState.Loading())
+
+    // Error Msg
+    private val _errorMsg = MutableSharedFlow<String?>()
+    val errorMsg = _errorMsg.asSharedFlow()
 
     // Just for test
     init {
@@ -107,6 +113,12 @@ class ExchangeViewModel @Inject constructor(application: Application) :
     suspend fun getAccessToken(): String {
         val preferences = getApplication<Application>().dataStore.data.first()
         return preferences[ACCESS_TOKEN_KEY] ?: ""
+    }
+
+    private fun triggerErrorMsg(errorMsg: String?) {
+        viewModelScope.launch {
+            _errorMsg.emit(errorMsg)
+        }
     }
 
     fun goToNextDay() {
