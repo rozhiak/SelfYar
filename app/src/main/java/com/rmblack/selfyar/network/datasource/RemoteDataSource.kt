@@ -3,6 +3,7 @@ package com.rmblack.selfyar.network.datasource
 import com.rmblack.selfyar.network.api.FoodService
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.request.LoginRequest
+import com.rmblack.selfyar.network.models.request.SellRequest
 import javax.inject.Inject
 
 class RemoteDataSource @Inject constructor(private val foodService: FoodService) {
@@ -26,6 +27,18 @@ class RemoteDataSource @Inject constructor(private val foodService: FoodService)
         accessToken: String, buyRequest: BuyFoodRequest
     ) = foodService.buyFood(
         accessToken.appendBearer(), buyRequest
+    )
+
+    suspend fun sellFood(
+        accessToken: String, sellRequest: SellRequest
+    ) = foodService.sellFood(
+        accessToken.appendBearer(), sellRequest
+    )
+
+    suspend fun getReservedFoods(
+        accessToken: String, date: String
+    ) = foodService.getReservedFoods(
+        accessToken.appendBearer(), date
     )
 
     private fun String.appendBearer() = "Bearer $this"

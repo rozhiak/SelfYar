@@ -4,8 +4,11 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.models.request.LoginRequest
+import com.rmblack.selfyar.network.models.request.SellRequest
+import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.ProfileResponse
+import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
 import retrofit2.Response
 import retrofit2.http.Body
@@ -51,5 +54,17 @@ interface FoodService {
         @Header("Authorization") accessToken: String,
         @Body buyFoodRequest: BuyFoodRequest
     ): Response<FoodOnBuy>
+
+    @POST("api/v1/sell/")
+    suspend fun sellFood(
+        @Header("Authorization") accessToken: String,
+        @Body sellFoodRequest: SellRequest
+    ): Response<FoodOnSell>
+
+    @GET("api/v1/samad/reserved/")
+    suspend fun getReservedFoods(
+        @Header("Authorization") accessToken: String,
+        @Query("date") date: String
+    ): Response<List<ReservedFood>>
 
 }

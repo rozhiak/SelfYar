@@ -62,7 +62,7 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
-        setUpExchangeableFoodsRV()
+//        setUpExchangeableFoodsRV()
         setUpOnExchangeFoodsRec()
         setUpRightBtn()
         setUpLeftBtn()
@@ -87,34 +87,34 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         }
     }
 
-    private fun setUpExchangeableFoodsRV() {
-        binding.rvExchangableFoods.layoutManager =
-            ProminentLayoutManager(requireContext(), 1f, 0.25f)
-        val exchangeAdapter = ExchangeFoodAdapter()
-        binding.rvExchangableFoods.adapter = exchangeAdapter
-        LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
-
-        viewModel.exchangeableFoods.observe(viewLifecycleOwner) { dataState ->
-            when (dataState) {
-                is DataState.Success -> {
-                    binding.rvExchangableFoods.visibility = View.VISIBLE
-                    exchangeAdapter.submitList(dataState.data)
-                    binding.exchableFoodsShimmer.stopShimmer()
-                    binding.exchableFoodsShimmer.visibility = View.GONE
-                }
-
-                is DataState.Loading -> {
-                    binding.rvExchangableFoods.visibility = View.INVISIBLE
-                    binding.exchableFoodsShimmer.visibility = View.VISIBLE
-                    binding.exchableFoodsShimmer.startShimmer()
-                }
-
-                is DataState.NotDefined -> {}
-            }
-        }
-
-        disableRefreshOnScrolling()
-    }
+//    private fun setUpExchangeableFoodsRV() {
+//        binding.rvExchangableFoods.layoutManager =
+//            ProminentLayoutManager(requireContext(), 1f, 0.25f)
+//        val exchangeAdapter = ExchangeFoodAdapter()
+//        binding.rvExchangableFoods.adapter = exchangeAdapter
+//        LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
+//
+//        viewModel.exchangeableFoods.observe(viewLifecycleOwner) { dataState ->
+//            when (dataState) {
+//                is DataState.Success -> {
+//                    binding.rvExchangableFoods.visibility = View.VISIBLE
+//                    exchangeAdapter.submitList(dataState.data)
+//                    binding.exchableFoodsShimmer.stopShimmer()
+//                    binding.exchableFoodsShimmer.visibility = View.GONE
+//                }
+//
+//                is DataState.Loading -> {
+//                    binding.rvExchangableFoods.visibility = View.INVISIBLE
+//                    binding.exchableFoodsShimmer.visibility = View.VISIBLE
+//                    binding.exchableFoodsShimmer.startShimmer()
+//                }
+//
+//                is DataState.NotDefined -> {}
+//            }
+//        }
+//
+//        disableRefreshOnScrolling()
+//    }
 
     private fun disableRefreshOnScrolling() {
         binding.rvExchangableFoods.addOnScrollListener(object : RecyclerView.OnScrollListener() {

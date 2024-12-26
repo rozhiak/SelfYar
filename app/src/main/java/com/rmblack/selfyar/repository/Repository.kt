@@ -7,8 +7,11 @@ import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.request.LoginRequest
+import com.rmblack.selfyar.network.models.request.SellRequest
+import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.ProfileResponse
+import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
 import dagger.hilt.android.scopes.ActivityRetainedScoped
 import kotlinx.coroutines.Dispatchers
@@ -120,6 +123,46 @@ class Repository @Inject constructor(
                             selfId,
                             date
                         )
+                    )
+                }
+            )
+        }
+    }
+
+    fun sellFood(
+        accessToken: String,
+        mealId: Int,
+        mealTypeId: Int,
+        date: String
+    ): Flow<ApiCallResult<FoodOnSell>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    val sellRequest = SellRequest(
+                        mealId,
+                        mealTypeId,
+                        date
+                    )
+                    remoteDataSource.sellFood(
+                        accessToken,
+                        sellRequest
+                    )
+                }
+            )
+        }
+    }
+
+    fun getReservedFoods(
+        accessToken: String,
+        date: PersianDate
+    ): Flow<ApiCallResult<List<ReservedFood>>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    val dateForServer = "${date.grgYear}-${date.grgMonth}-${date.grgDay}"
+                    remoteDataSource.getReservedFoods(
+                        accessToken,
+                        dateForServer
                     )
                 }
             )

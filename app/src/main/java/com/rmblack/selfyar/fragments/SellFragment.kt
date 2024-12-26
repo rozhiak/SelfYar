@@ -8,12 +8,14 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.R
-import com.rmblack.selfyar.recyclerviews.adapters.SaleAdapter
+import com.rmblack.selfyar.recyclerviews.adapters.SellAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.SaleBtnClickCallBack
 import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
@@ -21,21 +23,20 @@ import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.utils.PersianNum
+import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
-import com.rmblack.selfyar.viewmodels.SaleViewModel
-import com.rmblack.selfyar.viewmodels.data.ButtonState
+import com.rmblack.selfyar.viewmodels.SellViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.properties.Delegates
 
 @AndroidEntryPoint
-class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
+class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
 
     private var colorSecondary by Delegates.notNull<Int>()
 
-    private val viewModel: SaleViewModel by viewModels()
+    private val viewModel: SellViewModel by viewModels()
 
     private var _binding: FragmentSaleBinding? = null
 
@@ -71,10 +72,12 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
         setUpSalableFoodRec()
-        setUpFoodsOnSaleRec()
+//        setUpFoodsOnSaleRec()
         setUpRightBtn()
         setUpLeftBtn()
         observeSelectedDate()
+        observeErrorMsg()
+        viewModel.getReservedFoods()
     }
 
     private fun setUpRefreshLayout() {
@@ -96,7 +99,7 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     private fun setUpSalableFoodRec() {
         binding.rvSalableFoods.layoutManager =
             ProminentLayoutManager(requireContext(), 1f, 0.15f)
-        val saleAdapter = SaleAdapter(this, viewLifecycleOwner)
+        val saleAdapter = SellAdapter(this, viewLifecycleOwner)
         binding.rvSalableFoods.adapter = saleAdapter
         LinearSnapHelper().attachToRecyclerView(binding.rvSalableFoods)
 
@@ -104,12 +107,21 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
             when (dataState) {
                 is DataState.Success -> {
                     binding.rvSalableFoodsShimmer.stopShimmer()
-                    binding.rvSalableFoodsShimmer.visibility = View.GONE
+                    binding.rvSalableFoodsShimmer.visibility = View.INVISIBLE
                     binding.rvSalableFoods.visibility = View.VISIBLE
                     saleAdapter.submitList(dataState.data)
+                    if (dataState.data.isEmpty()) {
+                        binding.ivNoReservedFood.visibility = View.VISIBLE
+                        binding.tvNoReservedFood.visibility = View.VISIBLE
+                    } else {
+                        binding.ivNoReservedFood.visibility = View.INVISIBLE
+                        binding.tvNoReservedFood.visibility = View.INVISIBLE
+                    }
                 }
 
                 is DataState.Loading -> {
+                    binding.ivNoReservedFood.visibility = View.INVISIBLE
+                    binding.tvNoReservedFood.visibility = View.INVISIBLE
                     binding.rvSalableFoods.visibility = View.GONE
                     binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
                     binding.rvSalableFoodsShimmer.startShimmer()
@@ -132,41 +144,41 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         })
     }
 
-    private fun setUpFoodsOnSaleRec() {
-        binding.rvFoodsOnSale.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-        val onSaleAdapter = OnSaleAdapter(this)
-        binding.rvFoodsOnSale.adapter = onSaleAdapter
-
-        viewModel.foodsOnSale.observe(viewLifecycleOwner) { dataState ->
-            when (dataState) {
-                is DataState.Success -> {
-                    binding.rvFoodsOnSaleShimmer.stopShimmer()
-                    binding.rvFoodsOnSaleShimmer.visibility = View.GONE
-                    binding.rvFoodsOnSale.visibility = View.VISIBLE
-                    onSaleAdapter.submitList(dataState.data)
-                }
-
-                is DataState.Loading -> {
-                    binding.rvFoodsOnSale.visibility = View.GONE
-                    binding.rvFoodsOnSaleShimmer.visibility = View.VISIBLE
-                    binding.rvFoodsOnSaleShimmer.startShimmer()
-                }
-
-                is DataState.NotDefined -> {}
-            }
-        }
-    }
+//    private fun setUpFoodsOnSaleRec() {
+//        binding.rvFoodsOnSale.layoutManager =
+//            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+//        val onSaleAdapter = OnSaleAdapter(this)
+//        binding.rvFoodsOnSale.adapter = onSaleAdapter
+//
+//        viewModel.foodsOnSale.observe(viewLifecycleOwner) { dataState ->
+//            when (dataState) {
+//                is DataState.Success -> {
+//                    binding.rvFoodsOnSaleShimmer.stopShimmer()
+//                    binding.rvFoodsOnSaleShimmer.visibility = View.GONE
+//                    binding.rvFoodsOnSale.visibility = View.VISIBLE
+//                    onSaleAdapter.submitList(dataState.data)
+//                }
+//
+//                is DataState.Loading -> {
+//                    binding.rvFoodsOnSale.visibility = View.GONE
+//                    binding.rvFoodsOnSaleShimmer.visibility = View.VISIBLE
+//                    binding.rvFoodsOnSaleShimmer.startShimmer()
+//                }
+//
+//                is DataState.NotDefined -> {}
+//            }
+//        }
+//    }
 
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
-            viewModel.goToNextDay()
+            viewModel.goToPreviousDay()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
-            viewModel.goToPreviousDay()
+            viewModel.goToNextDay()
         }
     }
 
@@ -175,6 +187,29 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
+
+            refreshReservedFood()
+        }
+    }
+
+    fun refreshReservedFood() {
+        val adapter = binding.rvSalableFoods.adapter as SellAdapter
+        adapter.submitList(emptyList())
+        adapter.notifyDataSetChanged()
+        viewModel.getReservedFoods()
+    }
+
+    private fun observeErrorMsg() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorMsg.collect {
+                    SnackBarUtil.showSnackBar(
+                        binding.root,
+                        layoutInflater,
+                        SnackBarUtil.SnackData(it ?: "", R.drawable.ic_error)
+                    )
+                }
+            }
         }
     }
 
@@ -183,20 +218,8 @@ class SaleFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         _binding = null
     }
 
-    override fun onSaleBtnClicked(index: Int) {
-        lifecycleScope.launch {
-            viewModel.updateFoodButtonState(
-                index,
-                ButtonState.Loading(SaleViewModel.SaleButtonText.LOADING.text, colorSecondary)
-            )
-            // for test
-            delay(1000)
-            viewModel.updateFoodButtonState(
-                index,
-                ButtonState.Enabled(SaleViewModel.SaleButtonText.SALE.text)
-            )
-            //
-        }
+    override fun onSaleBtnClicked(index: Int, item: Food) {
+        viewModel.buyFood(item, index, colorSecondary)
     }
 
     override fun onOnSaleFoodClicked(food: Food) {

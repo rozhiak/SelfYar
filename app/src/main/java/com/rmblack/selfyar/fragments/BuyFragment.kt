@@ -25,7 +25,6 @@ import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import okhttp3.internal.notify
 
 @AndroidEntryPoint
 class BuyFragment : Fragment(), OnBuyFoodClickCallback {
