@@ -111,18 +111,15 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
                     binding.rvSalableFoods.visibility = View.VISIBLE
                     saleAdapter.submitList(dataState.data)
                     if (dataState.data.isEmpty()) {
-                        binding.ivNoReservedFood.visibility = View.VISIBLE
-                        binding.tvNoReservedFood.visibility = View.VISIBLE
+                        binding.cvNoReservedFood.visibility = View.VISIBLE
                     } else {
-                        binding.ivNoReservedFood.visibility = View.INVISIBLE
-                        binding.tvNoReservedFood.visibility = View.INVISIBLE
+                        binding.cvNoReservedFood.visibility = View.INVISIBLE
                     }
                 }
 
                 is DataState.Loading -> {
-                    binding.ivNoReservedFood.visibility = View.INVISIBLE
-                    binding.tvNoReservedFood.visibility = View.INVISIBLE
-                    binding.rvSalableFoods.visibility = View.GONE
+                    binding.cvNoReservedFood.visibility = View.INVISIBLE
+                    binding.rvSalableFoods.visibility = View.INVISIBLE
                     binding.rvSalableFoodsShimmer.visibility = View.VISIBLE
                     binding.rvSalableFoodsShimmer.startShimmer()
                 }
