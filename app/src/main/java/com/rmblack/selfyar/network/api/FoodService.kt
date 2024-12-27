@@ -7,6 +7,7 @@ import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
 import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
+import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
@@ -66,5 +67,11 @@ interface FoodService {
         @Header("Authorization") accessToken: String,
         @Query("date") date: String
     ): Response<List<ReservedFood>>
+
+    @GET("api/v1/sell/")
+    suspend fun getOnSellFoods(
+        @Header("Authorization") accessToken: String,
+        @Query("date") date: String
+    ): Response<List<OnSellFood>>
 
 }

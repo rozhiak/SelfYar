@@ -10,7 +10,7 @@ import com.rmblack.selfyar.databinding.ItemSaleFoodBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.convertToFood
-import com.rmblack.selfyar.recyclerviews.diffutils.FoodDiffCallBack
+import com.rmblack.selfyar.recyclerviews.diffutils.ResevedFoodDiffCallBack
 
 class SaleFoodVH(
     private val binding: ItemSaleFoodBinding,
@@ -29,7 +29,7 @@ class SaleFoodVH(
 class SellAdapter(
     private val saleBtnClickCallBack: SaleBtnClickCallBack,
     private val lifecycleOwner: LifecycleOwner
-) : ListAdapter<ReservedFood, SaleFoodVH>(FoodDiffCallBack()) {
+) : ListAdapter<ReservedFood, SaleFoodVH>(ResevedFoodDiffCallBack()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SaleFoodVH {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemSaleFoodBinding.inflate(inflater, parent, false)

@@ -5,10 +5,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.rmblack.selfyar.databinding.ItemExchangeableFoodBinding
-import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.convertToFood
-import com.rmblack.selfyar.recyclerviews.diffutils.FoodDiffCallBack
+import com.rmblack.selfyar.recyclerviews.diffutils.ResevedFoodDiffCallBack
 
 class ExchangeFoodVH(private val binding: ItemExchangeableFoodBinding) :
     RecyclerView.ViewHolder(binding.root) {
@@ -19,7 +18,7 @@ class ExchangeFoodVH(private val binding: ItemExchangeableFoodBinding) :
 
 }
 
-class ExchangeFoodAdapter : ListAdapter<ReservedFood, ExchangeFoodVH>(FoodDiffCallBack()) {
+class ExchangeFoodAdapter : ListAdapter<ReservedFood, ExchangeFoodVH>(ResevedFoodDiffCallBack()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExchangeFoodVH {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemExchangeableFoodBinding.inflate(inflater, parent, false)

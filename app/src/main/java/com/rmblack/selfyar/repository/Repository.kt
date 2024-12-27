@@ -10,6 +10,7 @@ import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
 import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
+import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
@@ -161,6 +162,23 @@ class Repository @Inject constructor(
                 safeApiCall {
                     val dateForServer = "${date.grgYear}-${date.grgMonth}-${date.grgDay}"
                     remoteDataSource.getReservedFoods(
+                        accessToken,
+                        dateForServer
+                    )
+                }
+            )
+        }
+    }
+
+    fun getOnSellFoods(
+        accessToken: String,
+        date: PersianDate
+    ): Flow<ApiCallResult<List<OnSellFood>>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    val dateForServer = "${date.grgYear}-${date.grgMonth}-${date.grgDay}"
+                    remoteDataSource.getOnSellFoods(
                         accessToken,
                         dateForServer
                     )

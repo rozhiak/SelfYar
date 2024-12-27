@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.ApiCallResult
+import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.repository.Repository
 import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
@@ -41,7 +42,7 @@ class SellViewModel @Inject constructor(
 
     val salableFoods = MutableLiveData<DataState<List<ReservedFood>>>(DataState.Loading())
 
-    val foodsOnSale = MutableLiveData<DataState<List<Food>>>(DataState.Loading())
+    val foodsOnSale = MutableLiveData<DataState<List<OnSellFood>>>(DataState.Loading())
 
     // Error Msg
     private val _errorMsg = MutableSharedFlow<String?>()
@@ -57,8 +58,9 @@ class SellViewModel @Inject constructor(
         }
     }
 
-    private fun fetchData() {
+    fun fetchData() {
         getReservedFoods()
+        getOnSellFoods()
     }
 
     suspend fun getAccessToken(): String {
@@ -129,6 +131,31 @@ class SellViewModel @Inject constructor(
                     is ApiCallResult.Success -> {
                         it.data?.let { reservedFoods ->
                             salableFoods.value = DataState.Success(reservedFoods)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fun getOnSellFoods() {
+        if (selectedDate == null) return
+
+        foodsOnSale.value = DataState.Loading()
+
+        viewModelScope.launch {
+            repository.getOnSellFoods(
+                getAccessToken(),
+                selectedDate.value!!
+            ).collect {
+                when(it) {
+                    is ApiCallResult.Error -> {
+
+                    }
+                    is ApiCallResult.Loading -> {}
+                    is ApiCallResult.Success -> {
+                        it.data?.let { onSaleFoods ->
+                            foodsOnSale.value = DataState.Success(onSaleFoods)
                         }
                     }
                 }
