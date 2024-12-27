@@ -82,7 +82,7 @@ class SellViewModel @Inject constructor(
         }
     }
 
-    fun buyFood(food: Food, index: Int, colorSecondary: Int) {
+    fun sellFood(food: Food, index: Int, colorSecondary: Int) {
         viewModelScope.launch {
             updateFoodButtonState(
                 index,
@@ -93,12 +93,19 @@ class SellViewModel @Inject constructor(
                 getAccessToken(),
                 food.foodId,
                 food.meal.code,
-                "${selectedDate.value?.grgYear}-${selectedDate.value?.grgMonth}-${selectedDate.value?.grgDay}"
+                food.price,
+                "${selectedDate.value?.grgYear}-${selectedDate.value?.grgMonth}-${selectedDate.value?.grgDay}",
+                food.selfId
             ).collect { response ->
-                when(response) {
+                when (response) {
                     is ApiCallResult.Error -> {
-                        triggerErrorMsg("مشکلی در ارتباط با سرور پیش آمده است.")
+                        if (response.msg == "400 ") {
+                            triggerErrorMsg("این وعده را قبلا در لیست فروش قرار داده اید.")
+                        } else  {
+                            triggerErrorMsg("مشکلی در ارتباط با سرور پیش آمده است.")
+                        }
                     }
+
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
                         updateFoodButtonState(
@@ -106,7 +113,7 @@ class SellViewModel @Inject constructor(
                             ButtonState.Enabled(SaleButtonText.SALE.text)
                         )
 
-                        // TODO re-fetch on sell foods
+                        getOnSellFoods()
                     }
                 }
             }
@@ -123,10 +130,11 @@ class SellViewModel @Inject constructor(
                 getAccessToken(),
                 selectedDate.value!!
             ).collect {
-                when(it) {
+                when (it) {
                     is ApiCallResult.Error -> {
 
                     }
+
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
                         it.data?.let { reservedFoods ->
@@ -148,7 +156,7 @@ class SellViewModel @Inject constructor(
                 getAccessToken(),
                 selectedDate.value!!
             ).collect {
-                when(it) {
+                when (it) {
                     is ApiCallResult.Error -> {
 
                     }

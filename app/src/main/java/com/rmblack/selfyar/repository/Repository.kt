@@ -8,12 +8,12 @@ import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
-import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
+import com.rmblack.selfyar.network.models.response.SellResponse
 import dagger.hilt.android.scopes.ActivityRetainedScoped
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -134,15 +134,19 @@ class Repository @Inject constructor(
         accessToken: String,
         mealId: Int,
         mealTypeId: Int,
-        date: String
-    ): Flow<ApiCallResult<FoodOnSell>> {
+        price: Int,
+        date: String,
+        selfId: Int
+    ): Flow<ApiCallResult<SellResponse>> {
         return flow {
             emit(
                 safeApiCall {
                     val sellRequest = SellRequest(
                         mealId,
                         mealTypeId,
-                        date
+                        price,
+                        date,
+                        selfId
                     )
                     remoteDataSource.sellFood(
                         accessToken,

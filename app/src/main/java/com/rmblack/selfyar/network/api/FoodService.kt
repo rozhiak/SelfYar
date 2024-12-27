@@ -5,12 +5,12 @@ import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.models.request.LoginRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
-import com.rmblack.selfyar.network.models.response.FoodOnSell
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
+import com.rmblack.selfyar.network.models.response.SellResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -60,7 +60,7 @@ interface FoodService {
     suspend fun sellFood(
         @Header("Authorization") accessToken: String,
         @Body sellFoodRequest: SellRequest
-    ): Response<FoodOnSell>
+    ): Response<SellResponse>
 
     @GET("api/v1/samad/reserved/")
     suspend fun getReservedFoods(

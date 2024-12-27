@@ -20,13 +20,14 @@ data class OnSellFood(
     val selfId: Int,
     val selfName: String,
     val sold: Boolean,
-    val soldOnSamad: Boolean
+    val soldOnSamad: Boolean,
+    val mealName: String
 )
 
 fun OnSellFood.convertToFood(): Food {
     return Food(
-        name = foodNames ?: "",
-        selfName = selfName,
+        name = mealName.substringBefore("+").trim(),
+        selfName = selfName.substringAfter(" ").trim(),
         meal = if (mealTypeId == 1) Meal.LAUNCH else Meal.DINNER,
         status = if (sold) FoodStatus.SOLD else FoodStatus.FINDING_BUYER,
         btnState = ButtonState.Enabled("فروش"),

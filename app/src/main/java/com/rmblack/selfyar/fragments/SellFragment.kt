@@ -93,7 +93,7 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
         )
         binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
-            // TODO fetch and refresh data
+            viewModel.fetchData()
         }
     }
 
@@ -196,14 +196,21 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
 
             refreshReservedFood()
-        }
+            refreshFoodsOnSale() }
     }
 
-    fun refreshReservedFood() {
+    private fun refreshReservedFood() {
         val adapter = binding.rvSalableFoods.adapter as SellAdapter
         adapter.submitList(emptyList())
         adapter.notifyDataSetChanged()
         viewModel.getReservedFoods()
+    }
+
+    private fun refreshFoodsOnSale() {
+        val adapter = binding.rvFoodsOnSale.adapter as OnSaleAdapter
+        adapter.submitList(emptyList())
+        adapter.notifyDataSetChanged()
+        viewModel.getOnSellFoods()
     }
 
     private fun observeErrorMsg() {
@@ -226,7 +233,7 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     }
 
     override fun onSaleBtnClicked(index: Int, item: Food) {
-        viewModel.buyFood(item, index, colorSecondary)
+        viewModel.sellFood(item, index, colorSecondary)
     }
 
     override fun onOnSaleFoodClicked(food: Food) {
