@@ -21,7 +21,7 @@ import com.rmblack.selfyar.databinding.FragmentSaleBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.response.convertToFood
 import com.rmblack.selfyar.recyclerviews.adapters.OnSaleAdapter
-import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClickCallback
+import com.rmblack.selfyar.recyclerviews.adapters.OnSaleFoodClicksCallback
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.SnackBarUtil
@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 import kotlin.properties.Delegates
 
 @AndroidEntryPoint
-class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
+class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClicksCallback {
 
     private var colorSecondary by Delegates.notNull<Int>()
 
@@ -237,6 +237,10 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClickCallback {
     }
 
     override fun onOnSaleFoodClicked(food: Food) {
+        // TODO("Not yet implemented")
+    }
+
+    override fun onOptionsBtnClicked(food: Food, view: View) {
         // TODO("Not yet implemented")
     }
 

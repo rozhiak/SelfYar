@@ -16,7 +16,7 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
 import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
-import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
+import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClicksCallback
 import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
@@ -27,7 +27,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class BuyFragment : Fragment(), OnBuyFoodClickCallback {
+class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
 
     private val viewModel: BuyViewModel by viewModels()
 
@@ -191,6 +191,10 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
     }
 
     override fun onOnBuyFoodClicked(food: FoodOnBuy) {
+        // TODO("Not yet implemented")
+    }
+
+    override fun onOptionsBtnCLicked(food: FoodOnBuy, view: View) {
         // TODO("Not yet implemented")
     }
 

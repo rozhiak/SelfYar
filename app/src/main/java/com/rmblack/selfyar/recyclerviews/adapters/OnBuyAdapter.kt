@@ -1,6 +1,7 @@
 package com.rmblack.selfyar.recyclerviews.adapters
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -11,17 +12,21 @@ import com.rmblack.selfyar.recyclerviews.diffutils.OnBuyFoodDiffUtil
 
 class OnBuyFoodVH(
     private val binding: ItemFoodBinding,
-    private val clickCallback: OnBuyFoodClickCallback
+    private val clickCallback: OnBuyFoodClicksCallback
 ) : RecyclerView.ViewHolder(binding.root) {
     fun bind(food: FoodOnBuy) {
         binding.food = food.convertToFood()
         binding.rootCard.setOnClickListener {
             clickCallback.onOnBuyFoodClicked(food)
         }
+        val optionButton = binding.btnOptions
+        optionButton.setOnClickListener {
+            clickCallback.onOptionsBtnCLicked(food, optionButton)
+        }
     }
 }
 
-class OnBuyAdapter(private val onBuyFoodClickCallback: OnBuyFoodClickCallback) :
+class OnBuyAdapter(private val onBuyFoodClickCallback: OnBuyFoodClicksCallback) :
     ListAdapter<FoodOnBuy, OnBuyFoodVH>(OnBuyFoodDiffUtil()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OnBuyFoodVH {
         val inflater = LayoutInflater.from(parent.context)
@@ -34,6 +39,7 @@ class OnBuyAdapter(private val onBuyFoodClickCallback: OnBuyFoodClickCallback) :
     }
 }
 
-interface OnBuyFoodClickCallback {
+interface OnBuyFoodClicksCallback {
     fun onOnBuyFoodClicked(food: FoodOnBuy)
+    fun onOptionsBtnCLicked(food: FoodOnBuy, view: View)
 }
