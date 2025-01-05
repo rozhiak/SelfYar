@@ -185,6 +185,7 @@ class BuyViewModel @Inject constructor(
 
     fun buy() {
         if (foodNames.value !is DataState.Success) return
+        if ((foodNames.value as DataState.Success<List<Food>>).data.isEmpty()) return
         if (selectedFoodPos.value == null) return
 
         buyBtnState.value = ButtonState.Loading(BuyButtonText.LOADING.text)
@@ -217,6 +218,25 @@ class BuyViewModel @Inject constructor(
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
                         buyBtnState.value = ButtonState.Enabled(BuyButtonText.BUY.text)
+                        fetchFoodsOnBuy()
+                    }
+                }
+            }
+        }
+    }
+
+    fun deleteBuyItem(foodId: String) {
+        viewModelScope.launch {
+            repository.deleteBuyItem(
+                getAccessToken(),
+                foodId
+            ).collect {
+                when(it) {
+                    is ApiCallResult.Error -> {
+                        triggerErrorMsg("مشکلی در ارتباط با سرور رخ داد.")
+                    }
+                    is ApiCallResult.Loading -> {}
+                    is ApiCallResult.Success -> {
                         fetchFoodsOnBuy()
                     }
                 }

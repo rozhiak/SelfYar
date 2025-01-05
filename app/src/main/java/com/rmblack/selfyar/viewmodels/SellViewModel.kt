@@ -171,4 +171,23 @@ class SellViewModel @Inject constructor(
         }
     }
 
+    fun deleteSellItem(foodId: String) {
+        viewModelScope.launch {
+            repository.deleteSellItem(
+                getAccessToken(),
+                foodId
+            ).collect {
+                when(it) {
+                    is ApiCallResult.Error -> {
+                        triggerErrorMsg("مشکلی در ارتباط با سرور رخ داد.")
+                    }
+                    is ApiCallResult.Loading -> {}
+                    is ApiCallResult.Success -> {
+                        getOnSellFoods()
+                    }
+                }
+            }
+        }
+    }
+
 }

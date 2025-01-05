@@ -13,6 +13,7 @@ import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.network.models.response.SellResponse
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -73,5 +74,17 @@ interface FoodService {
         @Header("Authorization") accessToken: String,
         @Query("date") date: String
     ): Response<List<OnSellFood>>
+
+    @DELETE("api/v1/sell/{id}/")
+    suspend fun deleteSellItem(
+        @Header("Authorization") accessToken: String,
+        @Path("id") id: String
+    ): Response<Any?>
+
+    @DELETE("api/v1/buy/{id}/")
+    suspend fun deleteBuyItem(
+        @Header("Authorization") accessToken: String,
+        @Path("id") id: String
+    ): Response<Any?>
 
 }

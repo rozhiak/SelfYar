@@ -195,7 +195,15 @@ class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
     }
 
     override fun onOptionsBtnCLicked(food: FoodOnBuy, view: View) {
-        // TODO("Not yet implemented")
+        if (food.bought) {
+            SnackBarUtil.showSnackBar(
+                binding.root,
+                layoutInflater,
+                SnackBarUtil.SnackData(getString(R.string.forgetfulness_code, food.code), R.drawable.ic_barcode)
+            )
+        } else {
+            viewModel.deleteBuyItem(food.id.toString())
+        }
     }
 
 }

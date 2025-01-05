@@ -241,7 +241,9 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClicksCallback 
     }
 
     override fun onOptionsBtnClicked(food: Food, view: View) {
-        // TODO("Not yet implemented")
+        if (!food.sold) {
+            viewModel.deleteSellItem(food.foodId.toString())
+        }
     }
 
 }

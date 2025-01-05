@@ -104,7 +104,7 @@
                 android:background="@color/transparent"
                 android:src="@drawable/ic_barcode"
                 android:scaleType="fitCenter"
-                android:tint="?colorOnSecondary"
+                android:tint="?backgroundColor"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/iv_meal"

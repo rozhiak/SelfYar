@@ -48,6 +48,18 @@ class RemoteDataSource @Inject constructor(private val foodService: FoodService)
         accessToken.appendBearer(), date
     )
 
+    suspend fun deleteSellItem(
+        accessToken: String, foodId: String
+    ) = foodService.deleteSellItem(
+        accessToken.appendBearer(), foodId
+    )
+
+    suspend fun deleteBuyItem(
+        accessToken: String, foodId: String
+    ) = foodService.deleteBuyItem(
+        accessToken.appendBearer(), foodId
+    )
+
     private fun String.appendBearer() = "Bearer $this"
 
 }

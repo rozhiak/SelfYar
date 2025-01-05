@@ -30,14 +30,6 @@ class OnBuyFoodVH(
         val optionsIvResID =
             if (food.bought) R.drawable.ic_barcode
             else R.drawable.ic_cancel
-
-        val optionsColorID =
-            if (food.bought) com.google.android.material.R.attr.colorOnSecondary
-            else com.google.android.material.R.attr.colorError
-
-        val optionsColor = Utilities.getThemeColor(optionsColorID, optionButton.context)
-
-        optionButton.changeIconColor(optionsColor)
         optionButton.setImageResource(optionsIvResID)
     }
 }

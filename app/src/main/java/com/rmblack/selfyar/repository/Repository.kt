@@ -191,4 +191,36 @@ class Repository @Inject constructor(
         }
     }
 
+    fun deleteSellItem(
+        accessToken: String,
+        foodID: String
+    ): Flow<ApiCallResult<Any?>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    remoteDataSource.deleteSellItem(
+                        accessToken,
+                        foodID
+                    )
+                }
+            )
+        }
+    }
+
+    fun deleteBuyItem(
+        accessToken: String,
+        foodID: String
+    ): Flow<ApiCallResult<Any?>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    remoteDataSource.deleteBuyItem(
+                        accessToken,
+                        foodID
+                    )
+                }
+            )
+        }
+    }
+
 }

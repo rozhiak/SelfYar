@@ -31,4 +31,5 @@
     <string name="hidden_password">●●●●</string>
     <string name="no_item_to_show">موردی برای نمایش وجود ندارد</string>
     <string name="no_reserved_food_in_this_day">در این روز غذایی رزرو ندارید</string>
+    <string name="forgetfulness_code">کد فراموشی برای این وعده %s! می باشد.</string>
 </resources>

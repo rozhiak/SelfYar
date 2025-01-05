@@ -26,13 +26,10 @@ class OnSaleFoodVH(
             clickCallback.onOptionsBtnClicked(food, optionsButton)
         }
 
-        if (!food.sold) {
+        if (food.sold) {
             optionsButton.visibility = View.GONE
         } else {
             optionsButton.setImageResource(R.drawable.ic_cancel)
-            val redColorID = com.google.android.material.R.attr.colorError
-            val optionsColor = Utilities.getThemeColor(redColorID, optionsButton.context)
-            optionsButton.changeIconColor(optionsColor)
             optionsButton.visibility = View.VISIBLE
         }
     }
