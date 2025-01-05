@@ -5,9 +5,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ItemFoodBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.recyclerviews.diffutils.FoodDiffCallBack
+import com.rmblack.selfyar.utils.Utilities
+import com.rmblack.selfyar.utils.changeIconColor
 
 class OnSaleFoodVH(
     private val binding: ItemFoodBinding,
@@ -21,6 +24,16 @@ class OnSaleFoodVH(
         val optionsButton = binding.btnOptions
         binding.btnOptions.setOnClickListener {
             clickCallback.onOptionsBtnClicked(food, optionsButton)
+        }
+
+        if (!food.sold) {
+            optionsButton.visibility = View.GONE
+        } else {
+            optionsButton.setImageResource(R.drawable.ic_cancel)
+            val redColorID = com.google.android.material.R.attr.colorError
+            val optionsColor = Utilities.getThemeColor(redColorID, optionsButton.context)
+            optionsButton.changeIconColor(optionsColor)
+            optionsButton.visibility = View.VISIBLE
         }
     }
 }

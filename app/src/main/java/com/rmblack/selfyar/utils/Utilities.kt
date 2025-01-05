@@ -3,15 +3,16 @@ package com.rmblack.selfyar.utils
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import androidx.annotation.ColorInt
+import androidx.appcompat.widget.AppCompatImageButton
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.SnackbarLayout
-import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.SnackBinding
 import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.FoodStatus
@@ -28,6 +29,11 @@ class Utilities {
             return color
         }
     }
+}
+
+fun AppCompatImageButton.changeIconColor(color: Int) {
+    val drawable: Drawable? = this.drawable
+    drawable?.mutate()?.setTint(color)
 }
 
 object SnackBarUtil {
