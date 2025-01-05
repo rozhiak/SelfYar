@@ -89,7 +89,7 @@
                 meal="@{food.meal}"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:layout_marginEnd="16dp"
+                android:layout_marginEnd="12dp"
                 tools:srcCompat="@drawable/ic_sun"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/btn_options"
