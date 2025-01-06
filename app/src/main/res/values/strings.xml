@@ -32,4 +32,5 @@
     <string name="no_item_to_show">موردی برای نمایش وجود ندارد</string>
     <string name="no_reserved_food_in_this_day">در این روز غذایی رزرو ندارید</string>
     <string name="forgetfulness_code">کد فراموشی برای این وعده %s می باشد.</string>
+    <string name="user_policy">سلف‌یار به حریم خصوصی شما احترام می‌گذارد و متعهد است که اطلاعات شخصی شما را بدون رضایت شما به هیچ شخص یا سازمانی افشا نکند. تمامی داده‌های شما با بالاترین سطح امنیت ذخیره شده و تنها برای بهبود خدمات استفاده می‌شود.</string>
 </resources>

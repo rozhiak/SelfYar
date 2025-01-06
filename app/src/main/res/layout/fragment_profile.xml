@@ -68,97 +68,97 @@
             app:layout_constraintStart_toStartOf="@id/tv_name"
             app:layout_constraintTop_toBottomOf="@id/tv_name" />
 
-<!--        <androidx.cardview.widget.CardView-->
-<!--            android:id="@+id/cv_token"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginHorizontal="32dp"-->
-<!--            android:layout_marginTop="64dp"-->
-<!--            android:backgroundTint="?attr/colorSecondary"-->
-<!--            app:cardCornerRadius="8dp"-->
-<!--            app:cardElevation="4dp"-->
-<!--            app:layout_constraintTop_toBottomOf="@id/iv_profile">-->
+        <!--        <androidx.cardview.widget.CardView-->
+        <!--            android:id="@+id/cv_token"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_marginHorizontal="32dp"-->
+        <!--            android:layout_marginTop="64dp"-->
+        <!--            android:backgroundTint="?attr/colorSecondary"-->
+        <!--            app:cardCornerRadius="8dp"-->
+        <!--            app:cardElevation="4dp"-->
+        <!--            app:layout_constraintTop_toBottomOf="@id/iv_profile">-->
 
-<!--            <androidx.constraintlayout.widget.ConstraintLayout-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="match_parent">-->
+        <!--            <androidx.constraintlayout.widget.ConstraintLayout-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_height="match_parent">-->
 
-<!--                <com.google.android.material.imageview.ShapeableImageView-->
-<!--                    android:id="@+id/iv_token"-->
-<!--                    android:layout_width="26dp"-->
-<!--                    android:layout_height="26dp"-->
-<!--                    android:layout_margin="16dp"-->
-<!--                    android:tint="?attr/colorOnSecondary"-->
-<!--                    app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                    app:layout_constraintStart_toStartOf="parent"-->
-<!--                    app:layout_constraintTop_toTopOf="parent"-->
-<!--                    app:srcCompat="@drawable/ic_token" />-->
+        <!--                <com.google.android.material.imageview.ShapeableImageView-->
+        <!--                    android:id="@+id/iv_token"-->
+        <!--                    android:layout_width="26dp"-->
+        <!--                    android:layout_height="26dp"-->
+        <!--                    android:layout_margin="16dp"-->
+        <!--                    android:tint="?attr/colorOnSecondary"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+        <!--                    app:layout_constraintStart_toStartOf="parent"-->
+        <!--                    app:layout_constraintTop_toTopOf="parent"-->
+        <!--                    app:srcCompat="@drawable/ic_token" />-->
 
-<!--                <com.facebook.shimmer.ShimmerFrameLayout-->
-<!--                    android:id="@+id/token_num_shimmer"-->
-<!--                    data_state="@{vm.tokenNum}"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginStart="12dp"-->
-<!--                    app:layout_constraintBottom_toBottomOf="@id/iv_token"-->
-<!--                    app:layout_constraintStart_toEndOf="@id/iv_token"-->
-<!--                    app:layout_constraintTop_toTopOf="@id/iv_token"-->
-<!--                    app:shimmer_base_color="?attr/colorOnSecondary"-->
-<!--                    app:shimmer_colored="true"-->
-<!--                    app:shimmer_direction="right_to_left"-->
-<!--                    app:shimmer_highlight_color="?attr/colorOnSecondary">-->
+        <!--                <com.facebook.shimmer.ShimmerFrameLayout-->
+        <!--                    android:id="@+id/token_num_shimmer"-->
+        <!--                    data_state="@{vm.tokenNum}"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:layout_marginStart="12dp"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="@id/iv_token"-->
+        <!--                    app:layout_constraintStart_toEndOf="@id/iv_token"-->
+        <!--                    app:layout_constraintTop_toTopOf="@id/iv_token"-->
+        <!--                    app:shimmer_base_color="?attr/colorOnSecondary"-->
+        <!--                    app:shimmer_colored="true"-->
+        <!--                    app:shimmer_direction="right_to_left"-->
+        <!--                    app:shimmer_highlight_color="?attr/colorOnSecondary">-->
 
-<!--                    <com.google.android.material.textview.MaterialTextView-->
-<!--                        android:id="@+id/tv_token_num"-->
-<!--                        persian_num_state="@{vm.tokenNum}"-->
-<!--                        android:layout_width="wrap_content"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:fontFamily="@font/irsans"-->
-<!--                        android:paddingTop="4dp"-->
-<!--                        android:textColor="?attr/colorOnSecondary"-->
-<!--                        android:textSize="18sp"-->
-<!--                        android:textStyle="bold" />-->
+        <!--                    <com.google.android.material.textview.MaterialTextView-->
+        <!--                        android:id="@+id/tv_token_num"-->
+        <!--                        persian_num_state="@{vm.tokenNum}"-->
+        <!--                        android:layout_width="wrap_content"-->
+        <!--                        android:layout_height="wrap_content"-->
+        <!--                        android:fontFamily="@font/irsans"-->
+        <!--                        android:paddingTop="4dp"-->
+        <!--                        android:textColor="?attr/colorOnSecondary"-->
+        <!--                        android:textSize="18sp"-->
+        <!--                        android:textStyle="bold" />-->
 
-<!--                </com.facebook.shimmer.ShimmerFrameLayout>-->
+        <!--                </com.facebook.shimmer.ShimmerFrameLayout>-->
 
-<!--                <com.google.android.material.textview.MaterialTextView-->
-<!--                    android:id="@+id/tv_token"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginStart="6dp"-->
-<!--                    android:fontFamily="@font/irsans"-->
-<!--                    android:paddingTop="2dp"-->
-<!--                    android:text="@string/token"-->
-<!--                    android:textColor="?attr/colorOnSecondary"-->
-<!--                    android:textSize="13sp"-->
-<!--                    android:textStyle="bold"-->
-<!--                    app:fontFamily="@font/irsans"-->
-<!--                    app:layout_constraintBottom_toBottomOf="@id/token_num_shimmer"-->
-<!--                    app:layout_constraintStart_toEndOf="@id/token_num_shimmer"-->
-<!--                    app:layout_constraintTop_toTopOf="@id/token_num_shimmer" />-->
+        <!--                <com.google.android.material.textview.MaterialTextView-->
+        <!--                    android:id="@+id/tv_token"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:layout_marginStart="6dp"-->
+        <!--                    android:fontFamily="@font/irsans"-->
+        <!--                    android:paddingTop="2dp"-->
+        <!--                    android:text="@string/token"-->
+        <!--                    android:textColor="?attr/colorOnSecondary"-->
+        <!--                    android:textSize="13sp"-->
+        <!--                    android:textStyle="bold"-->
+        <!--                    app:fontFamily="@font/irsans"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="@id/token_num_shimmer"-->
+        <!--                    app:layout_constraintStart_toEndOf="@id/token_num_shimmer"-->
+        <!--                    app:layout_constraintTop_toTopOf="@id/token_num_shimmer" />-->
 
-<!--                <com.google.android.material.button.MaterialButton-->
-<!--                    android:id="@+id/btn_increase"-->
-<!--                    style="@style/Widget.Material3.Button.IconButton.Filled"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="40dp"-->
-<!--                    android:layout_marginEnd="16dp"-->
-<!--                    android:backgroundTint="?attr/colorOnSecondary"-->
-<!--                    android:elevation="12dp"-->
-<!--                    android:fontFamily="@font/irsans"-->
-<!--                    android:paddingTop="6dp"-->
-<!--                    android:text="@string/increase"-->
-<!--                    android:textColor="?attr/colorSecondary"-->
-<!--                    android:textSize="14sp"-->
-<!--                    android:textStyle="bold"-->
-<!--                    app:cornerRadius="6dp"-->
-<!--                    app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                    app:layout_constraintEnd_toEndOf="parent"-->
-<!--                    app:layout_constraintTop_toTopOf="parent" />-->
+        <!--                <com.google.android.material.button.MaterialButton-->
+        <!--                    android:id="@+id/btn_increase"-->
+        <!--                    style="@style/Widget.Material3.Button.IconButton.Filled"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="40dp"-->
+        <!--                    android:layout_marginEnd="16dp"-->
+        <!--                    android:backgroundTint="?attr/colorOnSecondary"-->
+        <!--                    android:elevation="12dp"-->
+        <!--                    android:fontFamily="@font/irsans"-->
+        <!--                    android:paddingTop="6dp"-->
+        <!--                    android:text="@string/increase"-->
+        <!--                    android:textColor="?attr/colorSecondary"-->
+        <!--                    android:textSize="14sp"-->
+        <!--                    android:textStyle="bold"-->
+        <!--                    app:cornerRadius="6dp"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+        <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                    app:layout_constraintTop_toTopOf="parent" />-->
 
-<!--            </androidx.constraintlayout.widget.ConstraintLayout>-->
+        <!--            </androidx.constraintlayout.widget.ConstraintLayout>-->
 
-<!--        </androidx.cardview.widget.CardView>-->
+        <!--        </androidx.cardview.widget.CardView>-->
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_samad"
@@ -248,9 +248,9 @@
                     android:layout_marginTop="32dp"
                     android:layout_marginBottom="16dp"
                     android:tint="?attr/colorOnSecondary"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="@id/iv_samad"
                     app:layout_constraintTop_toBottomOf="@id/iv_samad"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:srcCompat="@drawable/ic_password" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -293,6 +293,51 @@
                         android:textStyle="bold" />
 
                 </com.facebook.shimmer.ShimmerFrameLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_user_policy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginBottom="42dp"
+            android:backgroundTint="?attr/colorSecondary"
+            android:elevation="8dp"
+            app:cardCornerRadius="8dp"
+            app:layout_constraintBottom_toTopOf="@id/btn_exit">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iv_user_policy"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:tint="?colorOnSecondary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_user_inside_shield" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/irsans"
+                    android:justificationMode="inter_word"
+                    android:lineSpacingExtra="6dp"
+                    android:text="@string/user_policy"
+                    android:textColor="?colorOnSecondary"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iv_user_policy" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
