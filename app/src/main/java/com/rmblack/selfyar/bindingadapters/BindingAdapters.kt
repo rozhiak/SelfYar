@@ -107,7 +107,7 @@ object MaterialTextViewAdapters {
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
             FoodStatus.SOLD -> "فروخته\nشد"
             FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
-            FoodStatus.BOUGHT -> "فروخته\nشد"
+            FoodStatus.BOUGHT -> "خریده\nشد"
         }
         text = statusString
     }

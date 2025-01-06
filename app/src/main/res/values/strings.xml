@@ -24,12 +24,12 @@
     <string name="users_privacy">شرایط حفظ حریم خصوصی کاربران</string>
     <string name="increase">افزایش</string>
     <string name="loading_number">----</string>
-    <string name="toman">تومان</string>
+    <string name="rials">ریال</string>
     <string name="samad_credit">اعتبار سماد</string>
     <string name="your_samad_second_pass">رمز دوم سماد شما</string>
     <string name="move_to_samad_page">انتقال به صفحه سماد</string>
     <string name="hidden_password">●●●●</string>
     <string name="no_item_to_show">موردی برای نمایش وجود ندارد</string>
     <string name="no_reserved_food_in_this_day">در این روز غذایی رزرو ندارید</string>
-    <string name="forgetfulness_code">کد فراموشی برای این وعده %s! می باشد.</string>
+    <string name="forgetfulness_code">کد فراموشی برای این وعده %s می باشد.</string>
 </resources>

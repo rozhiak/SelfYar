@@ -40,8 +40,6 @@ object SnackBarUtil {
 
     private const val SIDE_MARGIN = 30
 
-    private const val TEST_MSG = "پیام تست است"
-
     data class SnackData(val msg: String, val icon: Int)
 
     private var currentSnackMsg: String? = null
@@ -89,7 +87,8 @@ object SnackBarUtil {
             params.rightMargin + sideMargin,
             params.bottomMargin + sideMargin
         );
-        params.gravity = Gravity.TOP
+        // Set gravity as top and center
+        params.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
         layoutParams = params
     }
 
