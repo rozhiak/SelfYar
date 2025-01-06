@@ -28,7 +28,7 @@ class ProfileViewModel @Inject constructor(
 
     val name = MutableLiveData("----")
 
-    val universityName = MutableLiveData("------------")
+    val universityName = MutableLiveData("---- ----")
 
     val tokenNum = MutableLiveData<DataState<String>>(DataState.Loading())
 
