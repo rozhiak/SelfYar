@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.jetbrainsKotlinAndroid)
     alias(libs.plugins.hilt)
     id("kotlin-kapt")
+    alias(libs.plugins.googleServices)
 }
 
 android {
@@ -90,6 +91,10 @@ dependencies {
 
     // Data store
     implementation(libs.datastore)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 }
 
 kapt {

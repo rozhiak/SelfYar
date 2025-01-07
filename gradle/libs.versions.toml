@@ -24,6 +24,8 @@ okhttp = "4.12.0"
 blurview = "version-2.0.3"
 persianCalendar = "1.7.1"
 datastore = "1.1.1"
+googleServices = "4.4.2"
+firebaseBom = "33.7.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -53,8 +55,11 @@ okhttp-logging-interpreter = { group = "com.squareup.okhttp3", name = "okhttp", 
 blurview = { group = "com.github.Dimezis", name = "BlurView", version.ref = "blurview" }
 persian-calendar = { group = "com.github.samanzamani", name = "PersianDate", version.ref = "persianCalendar" }
 datastore = { group = "androidx.datastore", name="datastore-preferences", version.ref = "datastore" }
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging-ktx" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 jetbrainsKotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
