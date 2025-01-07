@@ -1,13 +1,18 @@
 package com.rmblack.selfyar.activities
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
@@ -19,14 +24,9 @@ import androidx.navigation.ui.setupWithNavController
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityMainBinding
 import com.rmblack.selfyar.databinding.DrawerHeaderBinding
-import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
-import com.rmblack.selfyar.utils.PreferencesKeys.REFRESH_TOKEN_KEY
 import com.rmblack.selfyar.utils.Utilities
-import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        askNotificationPermission()
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
         binding.lifecycleOwner = this
@@ -168,6 +169,21 @@ class MainActivity : AppCompatActivity() {
             override fun onDrawerStateChanged(newState: Int) {}
 
         })
+    }
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {}
+
+    private fun askNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (
+                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
     }
 
 }
