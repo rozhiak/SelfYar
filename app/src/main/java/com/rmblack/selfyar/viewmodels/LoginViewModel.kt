@@ -1,12 +1,12 @@
 package com.rmblack.selfyar.viewmodels
 
 import android.app.Application
-import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.messaging.FirebaseMessaging
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.response.LoginResponse
@@ -17,12 +17,12 @@ import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
-import okhttp3.internal.wait
+import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
+import kotlin.coroutines.resume
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
@@ -35,10 +35,12 @@ class LoginViewModel @Inject constructor(
         LOADING("کمی صبر... ")
     }
 
-    val enterBtnState = MutableLiveData<ButtonState>(ButtonState.Enabled(EnterButtonText.ENTER.text))
+    val enterBtnState =
+        MutableLiveData<ButtonState>(ButtonState.Enabled(EnterButtonText.ENTER.text))
 
     // University spinner properties
-    val universityNames = MutableLiveData<DataState<List<String>>>(DataState.Success(listOf("خواجه نصیرالدین طوسی")))
+    val universityNames =
+        MutableLiveData<DataState<List<String>>>(DataState.Success(listOf("خواجه نصیرالدین طوسی")))
 
     val selectedUniversityPos = MutableLiveData(1)
 
@@ -80,12 +82,13 @@ class LoginViewModel @Inject constructor(
         }
         viewModelScope.launch {
             repository.login(username.value!!, password.value!!).collect { state ->
-                when(state) {
+                when (state) {
                     is ApiCallResult.Error -> {
                         if (state.msg == "400 ")
-                        triggerErrorMsg("نام کاربری یا رمز عبور اشتباه است.")
+                            triggerErrorMsg("نام کاربری یا رمز عبور اشتباه است.")
                         enterBtnState.value = ButtonState.Enabled(EnterButtonText.ENTER.text)
                     }
+
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
                         saveTokens(state)
@@ -103,6 +106,25 @@ class LoginViewModel @Inject constructor(
         state.data?.refreshToken?.let { refreshToken ->
             saveToDataStore(refreshToken, REFRESH_TOKEN_KEY)
         }
+        handleFcmToken()
+    }
+
+    private suspend fun handleFcmToken() {
+        val fcmToken = suspendCancellableCoroutine { continuation ->
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                if (task.isComplete)
+                    continuation.resume(task.result)
+                else
+                    continuation.resume(null)
+            }
+        }
+        fcmToken?.let {
+            sendFcmTokenToServer(fcmToken)
+        }
+    }
+
+    private fun sendFcmTokenToServer(fcmToken: String) {
+        // TODO send fcm token to server for the first time
     }
 
     private suspend fun saveToDataStore(
