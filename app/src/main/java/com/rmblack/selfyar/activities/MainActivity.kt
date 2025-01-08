@@ -24,6 +24,7 @@ import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityMainBinding
 import com.rmblack.selfyar.databinding.DrawerHeaderBinding
 import com.rmblack.selfyar.utils.Utilities
+import com.rmblack.selfyar.utils.createNotificationChannel
 import com.rmblack.selfyar.viewmodels.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.runBlocking
@@ -39,6 +40,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        createNotificationChannel()
 
         runBlocking {
             val accessToken = viewModel.getAccessToken()
