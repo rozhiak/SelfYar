@@ -92,25 +92,30 @@ class LoginViewModel @Inject constructor(
 
                     is ApiCallResult.Loading -> {}
                     is ApiCallResult.Success -> {
-                        saveTokens(state)
-                        triggerLoginState(true)
+                        val accessToken = state.data?.accessToken
+                        val refreshToken = state.data?.refreshToken
+                        if (accessToken != null && refreshToken != null) {
+                            saveTokens(accessToken, refreshToken)
+                            handleFcmToken(accessToken)
+                            triggerLoginState(true)
+                        } else {
+                            triggerErrorMsg("مشکلی در ارتباط با سرور پیش آمده است.")
+                        }
                     }
                 }
             }
         }
     }
 
-    private suspend fun saveTokens(state: ApiCallResult<LoginResponse>) {
-        state.data?.accessToken?.let { accessToken ->
-            saveToDataStore(accessToken, ACCESS_TOKEN_KEY)
-        }
-        state.data?.refreshToken?.let { refreshToken ->
-            saveToDataStore(refreshToken, REFRESH_TOKEN_KEY)
-        }
-        handleFcmToken()
+    private suspend fun saveTokens(
+        accessToken: String,
+        refreshToken: String
+    ) {
+        saveToDataStore(accessToken, ACCESS_TOKEN_KEY)
+        saveToDataStore(refreshToken, REFRESH_TOKEN_KEY)
     }
 
-    private suspend fun handleFcmToken() {
+    private suspend fun handleFcmToken(accessToken: String) {
         val fcmToken = suspendCancellableCoroutine { continuation ->
             FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
                 if (task.isComplete)
@@ -120,15 +125,18 @@ class LoginViewModel @Inject constructor(
             }
         }
         fcmToken?.let {
-            sendFcmTokenToServer(fcmToken)
+            sendFcmTokenToServer(accessToken, fcmToken)
         }
     }
 
-    private suspend fun sendFcmTokenToServer(fcmToken: String) {
+    private suspend fun sendFcmTokenToServer(
+        accessToken: String,
+        fcmToken: String
+    ) {
         repository.registerFcmToken(
-            getAccessToken(),
+            accessToken,
             fcmToken
-        )
+        ).collect {}
     }
 
     private suspend fun saveToDataStore(
@@ -140,8 +148,4 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private suspend fun getAccessToken(): String {
-        val preferences = getApplication<Application>().dataStore.data.first()
-        return preferences[ACCESS_TOKEN_KEY] ?: ""
-    }
 }
