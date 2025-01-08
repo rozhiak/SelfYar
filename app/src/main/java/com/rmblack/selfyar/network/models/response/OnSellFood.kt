@@ -28,7 +28,7 @@ fun OnSellFood.convertToFood(): Food {
     return Food(
         name = mealName.substringBefore("+").trim(),
         selfName = selfName.substringAfter(" ").trim(),
-        meal = if (mealTypeId == 1) Meal.LAUNCH else Meal.DINNER,
+        meal = if (mealTypeId == 2) Meal.LAUNCH else Meal.DINNER,
         status = if (sold) FoodStatus.SOLD else FoodStatus.FINDING_BUYER,
         btnState = ButtonState.Enabled("فروش"),
         consumed = consumed,
