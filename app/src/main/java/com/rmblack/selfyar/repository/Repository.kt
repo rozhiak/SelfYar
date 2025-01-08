@@ -7,10 +7,12 @@ import com.rmblack.selfyar.network.datasource.RemoteDataSource
 import com.rmblack.selfyar.network.models.ApiCallResult
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.request.LoginRequest
+import com.rmblack.selfyar.network.models.request.RegisterFcmRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
+import com.rmblack.selfyar.network.models.response.RegisterFcmResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.network.models.response.SellResponse
@@ -217,6 +219,25 @@ class Repository @Inject constructor(
                     remoteDataSource.deleteBuyItem(
                         accessToken,
                         foodID
+                    )
+                }
+            )
+        }
+    }
+
+    fun registerFcmToken(
+        accessToken: String,
+        fcmToken: String
+    ): Flow<ApiCallResult<RegisterFcmResponse?>> {
+        return flow {
+            emit(
+                safeApiCall {
+                    val registerFcmRequest = RegisterFcmRequest(
+                        fcmToken
+                    )
+                    remoteDataSource.registerFcmToken(
+                        accessToken,
+                        registerFcmRequest
                     )
                 }
             )

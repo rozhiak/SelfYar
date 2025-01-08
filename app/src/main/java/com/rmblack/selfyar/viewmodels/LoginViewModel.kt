@@ -19,6 +19,7 @@ import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
@@ -123,8 +124,11 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private fun sendFcmTokenToServer(fcmToken: String) {
-        // TODO send fcm token to server for the first time
+    private suspend fun sendFcmTokenToServer(fcmToken: String) {
+        repository.registerFcmToken(
+            getAccessToken(),
+            fcmToken
+        )
     }
 
     private suspend fun saveToDataStore(
@@ -134,5 +138,10 @@ class LoginViewModel @Inject constructor(
         getApplication<Application>().dataStore.edit { preferences ->
             preferences[key] = value
         }
+    }
+
+    private suspend fun getAccessToken(): String {
+        val preferences = getApplication<Application>().dataStore.data.first()
+        return preferences[ACCESS_TOKEN_KEY] ?: ""
     }
 }

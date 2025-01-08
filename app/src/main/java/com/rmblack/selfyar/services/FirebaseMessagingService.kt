@@ -43,7 +43,10 @@ class SelfYarMessagingService : FirebaseMessagingService() {
         CoroutineScope(Dispatchers.IO).launch {
             val userAccessToken = getAccessToken()
             if (userAccessToken.isNotBlank()) {
-                // TODO call send token function from repository
+                repository.registerFcmToken(
+                    getAccessToken(),
+                    fcmToken
+                )
             }
         }
     }

@@ -4,10 +4,12 @@ import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.network.models.request.BuyFoodRequest
 import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.network.models.request.LoginRequest
+import com.rmblack.selfyar.network.models.request.RegisterFcmRequest
 import com.rmblack.selfyar.network.models.request.SellRequest
 import com.rmblack.selfyar.network.models.response.LoginResponse
 import com.rmblack.selfyar.network.models.response.OnSellFood
 import com.rmblack.selfyar.network.models.response.ProfileResponse
+import com.rmblack.selfyar.network.models.response.RegisterFcmResponse
 import com.rmblack.selfyar.network.models.response.ReservedFood
 import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.network.models.response.SellResponse
@@ -86,5 +88,11 @@ interface FoodService {
         @Header("Authorization") accessToken: String,
         @Path("id") id: String
     ): Response<Any?>
+
+    @POST("api/v1/auth/devices/")
+    suspend fun registerFcmToken(
+        @Header("Authorization") accessToken: String,
+        @Body registerFcmRequest: RegisterFcmRequest
+    ): Response<RegisterFcmResponse?>
 
 }
