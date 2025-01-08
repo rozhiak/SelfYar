@@ -140,7 +140,9 @@
                             android:textColorHint="@color/et_hint"
                             android:textCursorDrawable="?attr/colorPrimary"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:imeOptions="actionNext" />
 
                     </androidx.cardview.widget.CardView>
 
@@ -186,7 +188,9 @@
                             android:textColorHint="@color/et_hint"
                             android:textCursorDrawable="?attr/colorPrimary"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:imeOptions="actionDone" />
 
                     </androidx.cardview.widget.CardView>
 
