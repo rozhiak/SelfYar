@@ -77,6 +77,7 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClicksCallback 
         setUpFoodsOnSaleRec()
         setUpRightBtn()
         setUpLeftBtn()
+        setUpDateHeaderClick()
         observeSelectedDate()
         observeErrorMsg()
         viewModel.fetchData()
@@ -194,12 +195,17 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClicksCallback 
         }
     }
 
+    private fun setUpDateHeaderClick() {
+        binding.dateHeaderContainer.setOnClickListener {
+            viewModel.goToToday()
+        }
+    }
+
     private fun observeSelectedDate() {
         viewModel.selectedDate.observe(viewLifecycleOwner) {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
-
             refreshReservedFood()
             refreshFoodsOnSale() }
     }

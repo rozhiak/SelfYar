@@ -60,6 +60,7 @@ class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
         setUpRightBtn()
         setUpLeftBtn()
         setUpBuyBtn()
+        setUpDateHeaderClick()
         observeSelectedDate()
         observeSelectedMealPos()
         observeSelectedSelfPos()
@@ -142,16 +143,18 @@ class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
             viewModel.goToPreviousDay()
-            viewModel.fetchFoods()
-            viewModel.fetchFoodsOnBuy()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
             viewModel.goToNextDay()
-            viewModel.fetchFoods()
-            viewModel.fetchFoodsOnBuy()
+        }
+    }
+
+    private fun setUpDateHeaderClick() {
+        binding.dateHeaderContainer.setOnClickListener {
+            viewModel.goToToday()
         }
     }
 
@@ -168,6 +171,8 @@ class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
+            viewModel.fetchFoods()
+            viewModel.fetchFoodsOnBuy()
         }
     }
 

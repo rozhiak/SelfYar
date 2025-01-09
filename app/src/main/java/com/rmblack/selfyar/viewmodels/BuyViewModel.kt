@@ -124,6 +124,10 @@ class BuyViewModel @Inject constructor(
         selectedDate.value = selectedDate.value?.addDay()
     }
 
+    fun goToToday() {
+        selectedDate.value = PersianDate(System.currentTimeMillis())
+    }
+
     fun goToPreviousDay() {
         selectedDate.value = selectedDate.value?.subDay()
     }

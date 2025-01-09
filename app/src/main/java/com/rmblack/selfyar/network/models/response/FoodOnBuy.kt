@@ -25,7 +25,7 @@ fun FoodOnBuy.convertToFood(): Food {
     return createDummyFood().copy(
         name = mealName.substringBefore("+").trim(),
         selfName = selfName.substringAfter(" ").trim(),
-        status = if (bought) FoodStatus.BOUGHT else FoodStatus.FINDING_BUYER,
+        status = if (bought) FoodStatus.BOUGHT else FoodStatus.FINDING_SELLER,
         meal = if (mealTypeId == Meal.LAUNCH.code) Meal.LAUNCH else Meal.DINNER
     )
 }

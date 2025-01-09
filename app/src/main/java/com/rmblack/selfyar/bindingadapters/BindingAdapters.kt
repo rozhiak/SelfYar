@@ -105,9 +105,9 @@ object MaterialTextViewAdapters {
         val statusString = when (status) {
             FoodStatus.FINDING_BUYER -> "جستجوی\nخـریـدار"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
-            FoodStatus.SOLD -> "فروخته\nشد"
+            FoodStatus.SOLD -> "فروخته\nشــــد"
             FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
-            FoodStatus.BOUGHT -> "خریده\nشد"
+            FoodStatus.BOUGHT -> "خریده\nشـــد"
         }
         text = statusString
     }
