@@ -29,6 +29,7 @@ import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.SellViewModel
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.properties.Delegates
 
@@ -94,6 +95,10 @@ class SellFragment : Fragment(), SaleBtnClickCallBack, OnSaleFoodClicksCallback 
         binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
             viewModel.fetchData()
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(800)
+                binding.refreshLayout.isRefreshing = false
+            }
         }
     }
 

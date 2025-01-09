@@ -92,7 +92,7 @@ class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
         binding.refreshLayout.setOnRefreshListener {
             viewModel.fetchBuyScreenData()
             viewLifecycleOwner.lifecycleScope.launch {
-                delay(1500)
+                delay(800)
                 binding.refreshLayout.isRefreshing = false
             }
         }
