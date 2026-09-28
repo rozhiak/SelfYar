@@ -8,12 +8,11 @@ abstract class BaseApiResponse {
     suspend fun <T> safeApiCall(apiCall: suspend () -> Response<T>): ApiCallResult<T> {
         try {
             val response = apiCall()
-            if (response.isSuccessful) {
+            if (response.isSuccessful || response.code() in 200 until 300) {
                 val body = response.body()
 
-                body?.let {
-                    return ApiCallResult.Success(body)
-                }
+                return ApiCallResult.Success(body)
+
             }
             return error("${response.code()} ${response.message()}")
         } catch (e: Exception) {
@@ -22,7 +21,7 @@ abstract class BaseApiResponse {
     }
 
     private fun <T> error(errorMsg: String): ApiCallResult<T> {
-        return ApiCallResult.Error("Api call failed: $errorMsg")
+        return ApiCallResult.Error(errorMsg)
     }
 
 }

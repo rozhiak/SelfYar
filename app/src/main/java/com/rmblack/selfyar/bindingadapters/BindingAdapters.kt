@@ -16,9 +16,11 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
 import com.rmblack.selfyar.R
+import com.rmblack.selfyar.models.Food
 import com.rmblack.selfyar.models.OnExchangeFoodsStatus
 import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
+import com.rmblack.selfyar.network.models.response.Self
 import com.rmblack.selfyar.spinner.SpinnerAdapter
 import com.rmblack.selfyar.utils.PersianNum
 import com.rmblack.selfyar.utils.Utilities.Companion.getThemeColor
@@ -101,10 +103,11 @@ object MaterialTextViewAdapters {
     @JvmStatic
     fun MaterialTextView.setMealStatus(status: FoodStatus) {
         val statusString = when (status) {
-            FoodStatus.FINDING_BUYER -> "جستجوی\nخریدار"
+            FoodStatus.FINDING_BUYER -> "جستجوی\nخـریـدار"
             FoodStatus.READY_TO_SALE -> "آماده\nفروش"
-            FoodStatus.SOLD -> "فروخته\nشد"
+            FoodStatus.SOLD -> "فروخته\nشــــد"
             FoodStatus.FINDING_SELLER -> "جستجوی\nفروشنده"
+            FoodStatus.BOUGHT -> "خریده\nشـــد"
         }
         text = statusString
     }
@@ -164,6 +167,65 @@ object SpinnerBindingAdapters {
         }
     }
 
+    @BindingAdapter("self_data", "icon")
+    @JvmStatic
+    fun AppCompatSpinner.setSelfEntriesAndIcon(
+        dataState: DataState<List<Self>>,
+        icon: Int
+    ) {
+        when (dataState) {
+            is DataState.Success -> {
+                isEnabled = true
+                setSelfSpinnerAdapter(dataState.data, icon)
+                setSelectedItemPos(1) // Default value
+            }
+
+            is DataState.NotDefined -> {
+                isEnabled = false
+            }
+
+            is DataState.Loading -> {}
+        }
+    }
+
+    @BindingAdapter("food_data", "icon")
+    @JvmStatic
+    fun AppCompatSpinner.setFoodsEntriesAndIcon(
+        dataState: DataState<List<Food>>,
+        icon: Int
+    ) {
+        when (dataState) {
+            is DataState.Success -> {
+                isEnabled = true
+                setFoodsSpinnerAdapter(dataState.data, icon)
+                setSelectedItemPos(1) // Default value
+            }
+
+            is DataState.NotDefined -> {
+                isEnabled = false
+            }
+
+            is DataState.Loading -> {}
+        }
+    }
+
+    private fun AppCompatSpinner.setFoodsSpinnerAdapter(
+        data: List<Food>,
+        icon: Int
+    ) {
+        val emptyList = listOf("موردی برای نمایش وجود ندارد")
+        val namesList = data.map { it.name.substringBefore("+").trim() }
+        val adapter =
+            SpinnerAdapter(
+                context,
+                android.R.layout.simple_spinner_item,
+                if (data.isEmpty()) emptyList else namesList,
+                tag as String,
+                icon
+            )
+        this.adapter = adapter
+    }
+
     private fun AppCompatSpinner.setSpinnerAdapter(
         data: List<String>,
         icon: Int
@@ -173,6 +235,21 @@ object SpinnerBindingAdapters {
                 context,
                 android.R.layout.simple_spinner_item,
                 data,
+                tag as String,
+                icon
+            )
+        this.adapter = adapter
+    }
+
+    private fun AppCompatSpinner.setSelfSpinnerAdapter(
+        data: List<Self>,
+        icon: Int
+    ) {
+        val adapter =
+            SpinnerAdapter(
+                context,
+                android.R.layout.simple_spinner_item,
+                data.map { it.name.substringAfter("-").trim() },
                 tag as String,
                 icon
             )

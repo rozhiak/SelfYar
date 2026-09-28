@@ -10,10 +10,15 @@ import com.rmblack.selfyar.models.FoodStatus
 import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.OnExchangeFoods
 import com.rmblack.selfyar.models.OnExchangeFoodsStatus
+import com.rmblack.selfyar.utils.PreferencesKeys.ACCESS_TOKEN_KEY
+import com.rmblack.selfyar.utils.dataStore
 import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import saman.zamani.persiandate.PersianDate
 import javax.inject.Inject
@@ -57,11 +62,14 @@ class ExchangeViewModel @Inject constructor(application: Application) :
 
     val onExchangeFoods = MutableLiveData<DataState<List<OnExchangeFoods>>>(DataState.Loading())
 
+    // Error Msg
+    private val _errorMsg = MutableSharedFlow<String?>()
+    val errorMsg = _errorMsg.asSharedFlow()
+
     // Just for test
     init {
         viewModelScope.launch {
             delay(3000)
-            exchangeableFoods.value = DataState.Success(generateDummyFoodList(3))
 
             selfNames.value =
                 DataState.Success(listOf("پردیس سیدخندان", "دانشکده هوافضا", "دانشکده علوم"))
@@ -72,21 +80,6 @@ class ExchangeViewModel @Inject constructor(application: Application) :
             onExchangeFoods.value =
                 DataState.Success(generateDummyOnExchangeFoodsList(5))
         }
-    }
-
-    private fun generateDummyFoodList(size: Int): List<Food> {
-        val dummyFoodList = mutableListOf<Food>()
-
-        for (i in 0 until size) {
-            val name = "Food ${i + 1}"
-            val selfName = "Self Name ${i + 1}"
-            val meal = if (Random.nextBoolean()) Meal.LAUNCH else Meal.DINNER
-            val status = FoodStatus.FINDING_SELLER
-            val food = Food(name, selfName, meal, status)
-            dummyFoodList.add(food)
-        }
-
-        return dummyFoodList
     }
 
     private fun generateDummyOnExchangeFoodsList(size: Int): List<OnExchangeFoods> {
@@ -116,5 +109,24 @@ class ExchangeViewModel @Inject constructor(application: Application) :
         return dummyOnExchangeFoodsList
     }
     //
+
+    suspend fun getAccessToken(): String {
+        val preferences = getApplication<Application>().dataStore.data.first()
+        return preferences[ACCESS_TOKEN_KEY] ?: ""
+    }
+
+    private fun triggerErrorMsg(errorMsg: String?) {
+        viewModelScope.launch {
+            _errorMsg.emit(errorMsg)
+        }
+    }
+
+    fun goToNextDay() {
+        selectedDate.value = selectedDate.value?.addDay()
+    }
+
+    fun goToPreviousDay() {
+        selectedDate.value = selectedDate.value?.subDay()
+    }
 
 }

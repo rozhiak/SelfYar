@@ -16,4 +16,11 @@
         android:label="nav_profile"
         tools:layout="@layout/fragment_profile" />
 
+    <action
+        android:id="@+id/navigate_home"
+        app:destination="@id/home_fragment"
+        app:popUpTo="@id/home_fragment"
+        app:popUpToSaveState="true"
+        app:restoreState="true" />
+
 </navigation>

@@ -15,7 +15,8 @@
         android:layout_marginHorizontal="8dp"
         android:backgroundTint="?attr/colorSecondary"
         android:layoutDirection="rtl"
-        app:cardCornerRadius="16dp">
+        app:cardCornerRadius="16dp"
+        android:paddingHorizontal="8dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -34,11 +35,11 @@
                 android:id="@+id/tv_food_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="48dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.name}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="42sp"
+                android:textSize="22sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toTopOf="@id/tv_self_name"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -50,11 +51,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="32dp"
+                android:layout_marginBottom="62dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.selfName}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="24sp"
+                android:textSize="16sp"
                 app:layout_constraintBottom_toTopOf="@id/btn_sale"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

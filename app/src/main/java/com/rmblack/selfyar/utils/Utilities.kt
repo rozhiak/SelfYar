@@ -3,16 +3,20 @@ package com.rmblack.selfyar.utils
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import androidx.annotation.ColorInt
+import androidx.appcompat.widget.AppCompatImageButton
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.SnackbarLayout
-import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.SnackBinding
+import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.models.FoodStatus
+import com.rmblack.selfyar.models.Meal
 import com.rmblack.selfyar.models.SnackData
 
 class Utilities {
@@ -27,15 +31,16 @@ class Utilities {
     }
 }
 
+fun AppCompatImageButton.changeIconColor(color: Int) {
+    val drawable: Drawable? = this.drawable
+    drawable?.mutate()?.setTint(color)
+}
+
 object SnackBarUtil {
 
     private const val SIDE_MARGIN = 30
 
-    private const val TEST_MSG = "پیام تست است"
-
-    sealed class SnackType(val msg: String, val icon: Int) {
-        class TEST : SnackType(TEST_MSG, R.drawable.ic_university)
-    }
+    data class SnackData(val msg: String, val icon: Int)
 
     private var currentSnackMsg: String? = null
 
@@ -43,9 +48,9 @@ object SnackBarUtil {
     fun showSnackBar(
         parent: View,
         inflater: LayoutInflater,
-        snackType: SnackType
+        snackData: SnackData
     ) {
-        val (message: String, icon: Int) = Pair(snackType.msg, snackType.icon)
+        val (message: String, icon: Int) = Pair(snackData.msg, snackData.icon)
 
         if (currentSnackMsg == message) return
         currentSnackMsg = message
@@ -82,7 +87,32 @@ object SnackBarUtil {
             params.rightMargin + sideMargin,
             params.bottomMargin + sideMargin
         );
-        params.gravity = Gravity.TOP
+        // Set gravity as top and center
+        params.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
         layoutParams = params
     }
+
+    fun createDummyFood(): Food {
+        return Food(
+            name = "آیتمی برای نمایش وجود ندارد",
+            selfName = "",
+            meal = Meal.LAUNCH,
+            status = FoodStatus.READY_TO_SALE,
+            null,
+            false,
+            "",
+            false,
+            0,
+            forExchange = false,
+            sold = false,
+            forSale = false,
+            forSaleOnSamad = false,
+            mealTypeId = 0,
+            price = 0,
+            reserved = false,
+            selfId = 0,
+            soldOnSamad = false
+        )
+    }
+
 }

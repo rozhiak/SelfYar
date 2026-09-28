@@ -1,6 +1,5 @@
 package com.rmblack.selfyar.fragments
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,8 +12,9 @@ import androidx.navigation.fragment.findNavController
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentHomeBinding
 import com.rmblack.selfyar.viewmodels.HomeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private lateinit var binding: FragmentHomeBinding

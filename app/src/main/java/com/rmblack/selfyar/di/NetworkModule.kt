@@ -1,6 +1,7 @@
 package com.rmblack.selfyar.di
 
 import com.rmblack.selfyar.network.api.FoodService
+import com.rmblack.selfyar.utils.Constants
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -38,7 +39,7 @@ object NetworkModule {
         gsonConverterFactory: GsonConverterFactory
     ): Retrofit {
         return Retrofit.Builder()
-                // .baseUrl(Constants.BASE_URL) // TODO add BASE_URL to Constants.kt
+            .baseUrl(Constants.BASE_URL)
             .addConverterFactory(gsonConverterFactory)
             .client(okHttpClient)
             .build()

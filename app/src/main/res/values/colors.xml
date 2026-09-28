@@ -13,6 +13,7 @@
     <color name="midnight_blue">#1D003C43</color>
     <color name="light_blue">#7FE3FEF7</color>
     <color name="transparent">#00000000</color>
+    <color name="red">#FF7070</color>
 
     // Component colors
     <color name="shimmer_component">@color/winter_wizard</color>

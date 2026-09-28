@@ -17,7 +17,7 @@
         tools:layout="@layout/fragment_exchange" />
     <fragment
         android:id="@+id/sell_fragment"
-        android:name="com.rmblack.selfyar.fragments.SaleFragment"
+        android:name="com.rmblack.selfyar.fragments.SellFragment"
         android:label="fragment_sell"
         tools:layout="@layout/fragment_sale" />
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -36,29 +37,28 @@
                 android:id="@+id/tv_food_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="12dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.name}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="16sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="@id/tv_self_name"
-                app:layout_constraintStart_toStartOf="@id/tv_self_name"
+                app:layout_constraintStart_toEndOf="@id/view_rect"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_self_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/irsans"
                 android:text="@{food.selfName}"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/view_rect"
+                app:layout_constraintStart_toStartOf="@id/tv_food_title"
                 app:layout_constraintTop_toBottomOf="@id/tv_food_title" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -71,20 +71,43 @@
                 android:lineSpacingExtra="4dp"
                 android:textAlignment="center"
                 android:textColor="?attr/colorOnSecondary"
-                android:textSize="15sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/iv_meal"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:barrierDirection="start"
+                app:constraint_referenced_ids="btn_options" />
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_meal"
                 meal="@{food.meal}"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
+                android:layout_marginEnd="12dp"
+                tools:srcCompat="@drawable/ic_sun"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_options"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/btn_options"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="2dp"
                 android:layout_marginEnd="16dp"
+                android:background="@color/transparent"
+                android:src="@drawable/ic_barcode"
+                android:scaleType="fitCenter"
+                android:tint="?backgroundColor"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iv_meal"
                 app:layout_constraintTop_toTopOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -12,6 +12,8 @@
 
         <item name="android:colorBackground">@color/winter_wizard</item>
         <item name="backgroundColor">@color/winter_wizard</item>
+
+        <item name="colorError">@color/red</item>
     </style>
 
     <style name="Theme.SelfYar" parent="Base.Theme.SelfYar" />

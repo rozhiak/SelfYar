@@ -7,25 +7,27 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.FragmentBuyBinding
-import com.rmblack.selfyar.models.Food
+import com.rmblack.selfyar.network.models.response.FoodOnBuy
 import com.rmblack.selfyar.recyclerviews.adapters.OnBuyAdapter
-import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClickCallback
+import com.rmblack.selfyar.recyclerviews.adapters.OnBuyFoodClicksCallback
 import com.rmblack.selfyar.utils.PersianNum
+import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.BuyViewModel
-import com.rmblack.selfyar.viewmodels.data.ButtonState
 import com.rmblack.selfyar.viewmodels.data.DataState
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class BuyFragment : Fragment(), OnBuyFoodClickCallback {
+class BuyFragment : Fragment(), OnBuyFoodClicksCallback {
 
     private val viewModel: BuyViewModel by viewModels()
 
@@ -58,7 +60,23 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         setUpRightBtn()
         setUpLeftBtn()
         setUpBuyBtn()
+        setUpDateHeaderClick()
         observeSelectedDate()
+        observeSelectedMealPos()
+        observeSelectedSelfPos()
+        observeErrorMsg()
+    }
+
+    private fun observeSelectedSelfPos() {
+        viewModel.selectedSelfPos.observe(viewLifecycleOwner) {
+            viewModel.fetchFoods()
+        }
+    }
+
+    private fun observeSelectedMealPos() {
+        viewModel.selectedMealPos.observe(viewLifecycleOwner) {
+            viewModel.fetchFoods()
+        }
     }
 
     private fun setUpRefreshLayout() {
@@ -73,7 +91,11 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         )
         binding.refreshLayout.setProgressBackgroundColorSchemeColor(colorPrimary)
         binding.refreshLayout.setOnRefreshListener {
-            // TODO fetch and refresh data
+            viewModel.fetchBuyScreenData()
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(800)
+                binding.refreshLayout.isRefreshing = false
+            }
         }
     }
 
@@ -89,11 +111,18 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
                     binding.rvFoodsOnBuy.visibility = View.VISIBLE
                     binding.foodsOnBuyShimmer.visibility = View.GONE
                     onBuyAdapter.submitList(dataState.data)
+                    if (dataState.data.isEmpty())
+                        shouldShowEmpty(true)
+                    else
+                        shouldShowEmpty(false)
                 }
 
                 is DataState.Loading -> {
+                    onBuyAdapter.submitList(emptyList())
+                    onBuyAdapter.notifyDataSetChanged()
                     binding.rvFoodsOnBuy.visibility = View.GONE
                     binding.foodsOnBuyShimmer.visibility = View.VISIBLE
+                    shouldShowEmpty(false)
                 }
 
                 is DataState.NotDefined -> {}
@@ -101,15 +130,31 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         }
     }
 
+    private fun shouldShowEmpty(showEmpty: Boolean) {
+        if (showEmpty) {
+            binding.ivEmpty.visibility = View.VISIBLE
+            binding.tvEmpty.visibility = View.VISIBLE
+        } else {
+            binding.ivEmpty.visibility = View.INVISIBLE
+            binding.tvEmpty.visibility = View.INVISIBLE
+        }
+    }
+
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
-            // TODO Change selected current day to next day
+            viewModel.goToPreviousDay()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
-            // TODO Change selected current day to previous day
+            viewModel.goToNextDay()
+        }
+    }
+
+    private fun setUpDateHeaderClick() {
+        binding.dateHeaderContainer.setOnClickListener {
+            viewModel.goToToday()
         }
     }
 
@@ -117,18 +162,7 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         bindProgressButton(binding.btnBuy)
 
         binding.btnBuy.setOnClickListener {
-            viewModel.buyBtnState.value =
-                ButtonState.Loading(BuyViewModel.BuyButtonText.LOADING.text)
-
-            // TODO perform buy process.
-
-            // Delete this code
-            lifecycleScope.launch {
-                delay(3000)
-                viewModel.buyBtnState.value =
-                    ButtonState.Enabled(BuyViewModel.BuyButtonText.BUY.text)
-            }
-            //
+            viewModel.buy()
         }
     }
 
@@ -137,6 +171,22 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
+            viewModel.fetchFoods()
+            viewModel.fetchFoodsOnBuy()
+        }
+    }
+
+    private fun observeErrorMsg() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorMsg.collect {
+                    SnackBarUtil.showSnackBar(
+                        binding.root,
+                        layoutInflater,
+                        SnackBarUtil.SnackData(it ?: "", R.drawable.ic_error)
+                    )
+                }
+            }
         }
     }
 
@@ -145,8 +195,20 @@ class BuyFragment : Fragment(), OnBuyFoodClickCallback {
         _binding = null
     }
 
-    override fun onOnSaleFoodClicked(food: Food) {
+    override fun onOnBuyFoodClicked(food: FoodOnBuy) {
         // TODO("Not yet implemented")
+    }
+
+    override fun onOptionsBtnCLicked(food: FoodOnBuy, view: View) {
+        if (food.bought) {
+            SnackBarUtil.showSnackBar(
+                binding.root,
+                layoutInflater,
+                SnackBarUtil.SnackData(getString(R.string.forgetfulness_code, food.code), R.drawable.ic_barcode)
+            )
+        } else {
+            viewModel.deleteBuyItem(food.id.toString())
+        }
     }
 
 }

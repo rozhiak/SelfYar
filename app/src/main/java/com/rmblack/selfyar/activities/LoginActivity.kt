@@ -7,17 +7,21 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.github.razir.progressbutton.bindProgressButton
 import com.rmblack.selfyar.R
 import com.rmblack.selfyar.databinding.ActivityLoginBinding
+import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.LoginViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
+import dagger.hilt.android.AndroidEntryPoint
 import eightbitlab.com.blurview.RenderScriptBlur
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
@@ -32,15 +36,9 @@ class LoginActivity : AppCompatActivity() {
         setUpStatusBarColor()
         setUpNavigationBarColor()
         setUpEnterBtn()
+        observeLoginState()
+        observeErrorMsg()
         setUpBlurView()
-
-        // just for test
-        binding.enterBtn.setOnClickListener {
-            val intent = Intent(applicationContext, MainActivity::class.java)
-            startActivity(intent)
-        }
-        //
-
     }
 
     private fun setUpStatusBarColor() {
@@ -67,15 +65,35 @@ class LoginActivity : AppCompatActivity() {
             viewModel.enterBtnState.value =
                 ButtonState.Loading(LoginViewModel.EnterButtonText.LOADING.text)
 
-            // TODO perform enter process.
+            viewModel.login()
+        }
+    }
 
-            // Delete this code
-            lifecycleScope.launch {
-                delay(3000)
-                viewModel.enterBtnState.value =
-                    ButtonState.Enabled(LoginViewModel.EnterButtonText.ENTER.text)
+    private fun observeLoginState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.loginState.collect { state ->
+                    if (state) {
+                        val intent = Intent(applicationContext, MainActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                    }
+                }
             }
-            //
+        }
+    }
+
+    private fun observeErrorMsg() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorMsg.collect {
+                    SnackBarUtil.showSnackBar(
+                        binding.root,
+                        layoutInflater,
+                        SnackBarUtil.SnackData(it ?: "", R.drawable.ic_error)
+                    )
+                }
+            }
         }
     }
 

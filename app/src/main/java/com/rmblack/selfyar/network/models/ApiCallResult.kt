@@ -5,7 +5,7 @@ sealed class ApiCallResult<T>(
     val msg: String? = null
 ) {
 
-    class Success<T>(data: T) : ApiCallResult<T>(data)
+    class Success<T>(data: T?) : ApiCallResult<T>(data)
 
     class Error<T>(msg: String, data: T? = null) : ApiCallResult<T>(data, msg)
 

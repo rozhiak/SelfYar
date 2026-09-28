@@ -7,7 +7,7 @@
 
         <variable
             name="vm"
-            type="com.rmblack.selfyar.viewmodels.SaleViewModel" />
+            type="com.rmblack.selfyar.viewmodels.SellViewModel" />
     </data>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
-        tools:context=".fragments.SaleFragment">
+        tools:context=".fragments.SellFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -74,6 +74,55 @@
                 android:paddingHorizontal="32dp"
                 app:layout_constraintTop_toBottomOf="@id/btn_right" />
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cv_no_reserved_food"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="42dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="?colorSecondary"
+                app:cardCornerRadius="24dp"
+                app:layout_constraintEnd_toEndOf="@id/rv_salable_foods"
+                app:layout_constraintStart_toStartOf="@id/rv_salable_foods"
+                app:layout_constraintTop_toTopOf="@id/rv_salable_foods">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/iv_no_reserved_food"
+                        android:layout_width="130dp"
+                        android:layout_height="130dp"
+                        android:layout_marginTop="40dp"
+                        android:tint="?colorOnSecondary"
+                        app:layout_constraintBottom_toTopOf="@id/tv_no_reserved_food"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_serving_dish"
+                        tools:visibility="visible" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tv_no_reserved_food"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:layout_marginBottom="28dp"
+                        android:fontFamily="@font/irsans"
+                        android:text="@string/no_reserved_food_in_this_day"
+                        android:textColor="?colorOnSecondary"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@id/iv_no_reserved_food"
+                        app:layout_constraintStart_toStartOf="@id/iv_no_reserved_food"
+                        app:layout_constraintTop_toBottomOf="@id/iv_no_reserved_food"
+                        tools:visibility="visible" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
             <com.facebook.shimmer.ShimmerFrameLayout
                 android:id="@+id/rv_salable_foods_shimmer"
                 android:layout_width="match_parent"
@@ -93,7 +142,7 @@
                 android:layout_height="0dp"
                 android:layout_marginTop="50dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rv_salable_foods" />
+                app:layout_constraintTop_toBottomOf="@id/rv_salable_foods_shimmer" />
 
             <com.facebook.shimmer.ShimmerFrameLayout
                 android:id="@+id/rv_foods_on_sale_shimmer"
@@ -116,6 +165,31 @@
                 </LinearLayout>
 
             </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/iv_empty"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginBottom="60dp"
+                android:tint="?colorPrimary"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/rv_foods_on_sale_shimmer"
+                app:srcCompat="@drawable/ic_empty_box" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/irsans"
+                android:text="@string/no_item_to_show"
+                android:textColor="?colorPrimary"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/iv_empty" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

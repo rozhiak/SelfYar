@@ -8,7 +8,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -21,6 +23,7 @@ import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsAdapter
 import com.rmblack.selfyar.recyclerviews.adapters.OnExchangeFoodsItemClickCallBack
 import com.rmblack.selfyar.recyclerviews.layoutmanagers.ProminentLayoutManager
 import com.rmblack.selfyar.utils.PersianNum
+import com.rmblack.selfyar.utils.SnackBarUtil
 import com.rmblack.selfyar.utils.Utilities
 import com.rmblack.selfyar.viewmodels.ExchangeViewModel
 import com.rmblack.selfyar.viewmodels.data.ButtonState
@@ -59,12 +62,13 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         binding.vm = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
         setUpRefreshLayout()
-        setUpExchangeableFoodsRV()
+//        setUpExchangeableFoodsRV()
         setUpOnExchangeFoodsRec()
         setUpRightBtn()
         setUpLeftBtn()
         setUpExchangeBtn()
         observeSelectedDate()
+        observeErrorMsg()
     }
 
     private fun setUpRefreshLayout() {
@@ -83,34 +87,34 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
         }
     }
 
-    private fun setUpExchangeableFoodsRV() {
-        binding.rvExchangableFoods.layoutManager =
-            ProminentLayoutManager(requireContext(), 1f, 0.25f)
-        val exchangeAdapter = ExchangeFoodAdapter()
-        binding.rvExchangableFoods.adapter = exchangeAdapter
-        LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
-
-        viewModel.exchangeableFoods.observe(viewLifecycleOwner) { dataState ->
-            when (dataState) {
-                is DataState.Success -> {
-                    binding.rvExchangableFoods.visibility = View.VISIBLE
-                    exchangeAdapter.submitList(dataState.data)
-                    binding.exchableFoodsShimmer.stopShimmer()
-                    binding.exchableFoodsShimmer.visibility = View.GONE
-                }
-
-                is DataState.Loading -> {
-                    binding.rvExchangableFoods.visibility = View.INVISIBLE
-                    binding.exchableFoodsShimmer.visibility = View.VISIBLE
-                    binding.exchableFoodsShimmer.startShimmer()
-                }
-
-                is DataState.NotDefined -> {}
-            }
-        }
-
-        disableRefreshOnScrolling()
-    }
+//    private fun setUpExchangeableFoodsRV() {
+//        binding.rvExchangableFoods.layoutManager =
+//            ProminentLayoutManager(requireContext(), 1f, 0.25f)
+//        val exchangeAdapter = ExchangeFoodAdapter()
+//        binding.rvExchangableFoods.adapter = exchangeAdapter
+//        LinearSnapHelper().attachToRecyclerView(binding.rvExchangableFoods)
+//
+//        viewModel.exchangeableFoods.observe(viewLifecycleOwner) { dataState ->
+//            when (dataState) {
+//                is DataState.Success -> {
+//                    binding.rvExchangableFoods.visibility = View.VISIBLE
+//                    exchangeAdapter.submitList(dataState.data)
+//                    binding.exchableFoodsShimmer.stopShimmer()
+//                    binding.exchableFoodsShimmer.visibility = View.GONE
+//                }
+//
+//                is DataState.Loading -> {
+//                    binding.rvExchangableFoods.visibility = View.INVISIBLE
+//                    binding.exchableFoodsShimmer.visibility = View.VISIBLE
+//                    binding.exchableFoodsShimmer.startShimmer()
+//                }
+//
+//                is DataState.NotDefined -> {}
+//            }
+//        }
+//
+//        disableRefreshOnScrolling()
+//    }
 
     private fun disableRefreshOnScrolling() {
         binding.rvExchangableFoods.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -150,13 +154,13 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
 
     private fun setUpRightBtn() {
         binding.btnRight.setOnClickListener {
-            // TODO change current day to next day
+            viewModel.goToNextDay()
         }
     }
 
     private fun setUpLeftBtn() {
         binding.btnLeft.setOnClickListener {
-            // TODO change current day to previous day
+            viewModel.goToPreviousDay()
         }
     }
 
@@ -184,6 +188,20 @@ class ExchangeFragment : Fragment(), OnExchangeFoodsItemClickCallBack {
             viewModel.day.value = it.dayName()
             viewModel.month.value = it.monthName()
             viewModel.dayOfMonth.value = PersianNum.convert(it.shDay.toString())
+        }
+    }
+
+    private fun observeErrorMsg() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorMsg.collect {
+                    SnackBarUtil.showSnackBar(
+                        binding.root,
+                        layoutInflater,
+                        SnackBarUtil.SnackData(it ?: "", R.drawable.ic_error)
+                    )
+                }
+            }
         }
     }
 
